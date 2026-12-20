@@ -1,0 +1,3457 @@
+/* ==========================================================================
+   Ngân hàng 230 câu Trắc nghiệm Cuối Kỳ – Mạng Máy Tính Căn Bản (NEES330380)
+   Đã kiểm chứng toán học tự động (IPv4 Subnet, VLSM, Supernet, IPv6, EUI-64)
+   ========================================================================== */
+
+window.MMT_QUESTIONS = [
+  {
+    "id": "c1-01",
+    "chapter": 1,
+    "topic": "Phân loại mạng",
+    "tag": "Lý thuyết",
+    "prompt": "Mạng kết nối các thiết bị cá nhân trong phạm vi vài mét như tai nghe Bluetooth nối với điện thoại thuộc loại mạng nào?",
+    "options": [
+      "LAN (Local Area Network)",
+      "WAN (Wide Area Network)",
+      "MAN (Metropolitan Area Network)",
+      "PAN (Personal Area Network)"
+    ],
+    "answer": 3,
+    "explanation": "PAN là mạng cá nhân phạm vi vài mét (Bluetooth, NFC, USB tethering). LAN là quy mô phòng/tòa nhà, MAN quy mô đô thị, WAN quy mô quốc gia/toàn cầu."
+  },
+  {
+    "id": "c1-02",
+    "chapter": 1,
+    "topic": "Phân loại mạng",
+    "tag": "Lý thuyết",
+    "prompt": "Hệ thống mạng kết nối nhiều chi nhánh của một trường đại học nằm rải rác trong cùng một thành phố thường được xếp vào loại nào?",
+    "options": [
+      "PAN",
+      "SAN",
+      "LAN",
+      "MAN"
+    ],
+    "answer": 3,
+    "explanation": "MAN (Metropolitan Area Network) bao phủ phạm vi một đô thị hoặc thành phố, lớn hơn LAN và nhỏ hơn WAN."
+  },
+  {
+    "id": "c1-03",
+    "chapter": 1,
+    "topic": "Phân loại mạng",
+    "tag": "Lý thuyết",
+    "prompt": "Mạng Internet toàn cầu là ví dụ điển hình nhất của loại hình mạng nào?",
+    "options": [
+      "LAN",
+      "PAN",
+      "WAN",
+      "MAN"
+    ],
+    "answer": 2,
+    "explanation": "WAN (Wide Area Network) kết nối các mạng LAN/MAN trên phạm vi quốc gia, lục địa và toàn cầu; Internet là mạng WAN lớn nhất."
+  },
+  {
+    "id": "c1-04",
+    "chapter": 1,
+    "topic": "Thiết bị mạng",
+    "tag": "Lý thuyết",
+    "prompt": "Thiết bị nào hoạt động ở tầng 1 (Physical) của mô hình OSI và phát lại tín hiệu ra tất cả các cổng còn lại?",
+    "options": [
+      "Router",
+      "Access Point",
+      "Hub / Repeater",
+      "Switch Layer 2"
+    ],
+    "answer": 2,
+    "explanation": "Hub và Repeater hoạt động ở tầng 1 (Physical), không đọc MAC hay IP mà lặp lại tín hiệu điện ra mọi cổng."
+  },
+  {
+    "id": "c1-05",
+    "chapter": 1,
+    "topic": "Thiết bị mạng",
+    "tag": "Lý thuyết",
+    "prompt": "Switch Layer 2 sử dụng loại địa chỉ nào để quyết định cổng chuyển tiếp khung dữ liệu (Frame)?",
+    "options": [
+      "Tên miền DNS",
+      "Địa chỉ MAC (48-bit)",
+      "Số hiệu Port (16-bit)",
+      "Địa chỉ IP (32-bit)"
+    ],
+    "answer": 1,
+    "explanation": "Switch Layer 2 hoạt động ở tầng Data Link, học và tra cứu địa chỉ MAC nguồn/đích trong bảng MAC Table."
+  },
+  {
+    "id": "c1-06",
+    "chapter": 1,
+    "topic": "Miền va chạm & Quảng bá",
+    "tag": "Tình huống",
+    "prompt": "Một Switch 24 cổng (chưa chia VLAN) kết nối tới 24 máy tính sẽ tạo ra bao nhiêu Collision Domain và Broadcast Domain?",
+    "options": [
+      "1 Collision Domain và 24 Broadcast Domain",
+      "24 Collision Domain và 24 Broadcast Domain",
+      "1 Collision Domain và 1 Broadcast Domain",
+      "24 Collision Domain và 1 Broadcast Domain"
+    ],
+    "answer": 3,
+    "explanation": "Trên Switch L2, mỗi cổng là một Collision Domain độc lập (24 CD), nhưng tất cả các cổng vẫn nằm chung 1 Broadcast Domain khi chưa chia VLAN."
+  },
+  {
+    "id": "c1-07",
+    "chapter": 1,
+    "topic": "Miền va chạm & Quảng bá",
+    "tag": "Tình huống",
+    "prompt": "Một Hub 16 cổng kết nối 16 máy tính tạo ra bao nhiêu Collision Domain và Broadcast Domain?",
+    "options": [
+      "16 Collision Domain và 1 Broadcast Domain",
+      "16 Collision Domain và 16 Broadcast Domain",
+      "1 Collision Domain và 1 Broadcast Domain",
+      "1 Collision Domain và 16 Broadcast Domain"
+    ],
+    "answer": 2,
+    "explanation": "Toàn bộ các cổng trên Hub chia sẻ chung đường truyền vật lý nên chỉ có 1 Collision Domain và 1 Broadcast Domain."
+  },
+  {
+    "id": "c1-08",
+    "chapter": 1,
+    "topic": "Miền va chạm & Quảng bá",
+    "tag": "Tình huống",
+    "prompt": "Một Router có 3 cổng Ethernet đang hoạt động, mỗi cổng nối tới một Switch 8 cổng (không chia VLAN). Toàn hệ thống có bao nhiêu Broadcast Domain?",
+    "options": [
+      "3 Broadcast Domain",
+      "24 Broadcast Domain",
+      "1 Broadcast Domain",
+      "27 Broadcast Domain"
+    ],
+    "answer": 0,
+    "explanation": "Router chặn gói Broadcast tầng 2/3, vì vậy mỗi cổng của Router tạo thành một Broadcast Domain riêng biệt → 3 cổng = 3 Broadcast Domain."
+  },
+  {
+    "id": "c1-09",
+    "chapter": 1,
+    "topic": "Thiết bị mạng",
+    "tag": "Lý thuyết",
+    "prompt": "Thiết bị nào làm cầu nối chuyển đổi khung giữa mạng không dây (IEEE 802.11) và mạng LAN có dây (IEEE 802.3)?",
+    "options": [
+      "Repeater",
+      "Modem quay số",
+      "Access Point (AP)",
+      "Hub"
+    ],
+    "answer": 2,
+    "explanation": "Access Point (AP) hoạt động ở tầng 2, cung cấp điểm truy cập Wi-Fi và nối thiết bị không dây vào hạ tầng LAN có dây."
+  },
+  {
+    "id": "c1-10",
+    "chapter": 1,
+    "topic": "Môi trường truyền dẫn",
+    "tag": "Lý thuyết",
+    "prompt": "Vì sao các sợi dây đồng trong cáp mạng UTP/STP được xoắn lại thành từng cặp?",
+    "options": [
+      "Để giảm chiều dài sợi đồng bên trong",
+      "Để tăng điện áp truyền tải",
+      "Để tăng độ bền cơ học chống đứt",
+      "Để triệt tiêu nhiễu điện từ (EMI) và nhiễu xuyên âm (Crosstalk)"
+    ],
+    "answer": 3,
+    "explanation": "Việc xoắn đôi (Twisted Pair) giúp từ trường nhiễu tác động đều lên cả hai dây và tự triệt tiêu nhau, giảm EMI và Crosstalk."
+  },
+  {
+    "id": "c1-11",
+    "chapter": 1,
+    "topic": "Môi trường truyền dẫn",
+    "tag": "Lý thuyết",
+    "prompt": "Điểm khác biệt chính giữa cáp STP và cáp UTP là gì?",
+    "options": [
+      "STP chỉ có 2 cặp dây còn UTP có 4 cặp dây",
+      "UTP truyền xa hơn STP gấp 10 lần",
+      "STP có thêm lớp vỏ bọc kim loại chống nhiễu, còn UTP không có",
+      "STP có lõi bằng sợi thủy tinh, UTP bằng đồng"
+    ],
+    "answer": 2,
+    "explanation": "STP (Shielded Twisted Pair) có lớp lá chắn kim loại chống nhiễu phù hợp môi trường công nghiệp nhiễu mạnh; UTP (Unshielded) không có lớp bọc, giá rẻ và phổ biến trong văn phòng."
+  },
+  {
+    "id": "c1-12",
+    "chapter": 1,
+    "topic": "Môi trường truyền dẫn",
+    "tag": "Lý thuyết",
+    "prompt": "Chuẩn cáp đồng xoắn đôi nào có lõi nhựa hình chữ thập tách 4 cặp dây, hỗ trợ 10 Gbps ở cự ly tối đa 55 m (hoặc 1 Gbps ở 100 m)?",
+    "options": [
+      "Cat5e",
+      "Cat6",
+      "Cat3",
+      "Cat5"
+    ],
+    "answer": 1,
+    "explanation": "Cat6 có băng thông 250 MHz, lõi nhựa chữ thập giảm xuyên âm, chạy 1 Gbps tới 100 m và 10 Gbps tối đa 55 m. Muốn 10 Gbps đủ 100 m cần Cat6a (500 MHz)."
+  },
+  {
+    "id": "c1-13",
+    "chapter": 1,
+    "topic": "Môi trường truyền dẫn",
+    "tag": "Lý thuyết",
+    "prompt": "Chuẩn cáp đồng nào hỗ trợ tốc độ 10 Gbps ở đủ khoảng cách chuẩn 100 mét với băng thông 500 MHz?",
+    "options": [
+      "Cat6a",
+      "Cat5e",
+      "RG-6",
+      "Cat6"
+    ],
+    "answer": 0,
+    "explanation": "Cat6a (Augmented Category 6) nâng băng thông lên 500 MHz, đảm bảo tốc độ 10 Gbps trên trọn vẹn cự ly 100 mét."
+  },
+  {
+    "id": "c1-14",
+    "chapter": 1,
+    "topic": "Môi trường truyền dẫn",
+    "tag": "Lý thuyết",
+    "prompt": "Theo chuẩn bấm cáp mạng RJ-45 cổ điển (chưa xét Auto-MDIX), loại cáp nào dùng để nối trực tiếp từ PC tới Switch?",
+    "options": [
+      "Cáp đồng trục BNC",
+      "Cáp chéo (Crossover: T568A – T568B)",
+      "Cáp thẳng (Straight-through: hai đầu cùng chuẩn T568B)",
+      "Cáp Console Rollover"
+    ],
+    "answer": 2,
+    "explanation": "Nối thiết bị khác loại (PC–Switch, Switch–Router) dùng cáp thẳng; nối thiết bị cùng loại (PC–PC, Switch–Switch, Router–Router) dùng cáp chéo."
+  },
+  {
+    "id": "c1-15",
+    "chapter": 1,
+    "topic": "Môi trường truyền dẫn",
+    "tag": "Lý thuyết",
+    "prompt": "Cáp quang Single Mode (đơn mốt) khác với Multi Mode (đa mốt) ở đặc điểm nào sau đây?",
+    "options": [
+      "Thường có vỏ màu cam hoặc xanh ngọc Aqua",
+      "Lõi rất nhỏ (~9 µm), dùng nguồn Laser, truyền xa hàng chục đến hàng trăm km",
+      "Lõi lớn 50–62.5 µm, dùng đèn LED, truyền tối đa vài trăm mét",
+      "Truyền bằng xung điện nên dễ bị nhiễu điện từ"
+    ],
+    "answer": 1,
+    "explanation": "Single Mode có lõi ~9 µm chỉ cho 1 tia sáng đi thẳng nhờ nguồn Laser, ít tán sắc, truyền hàng chục–trăm km, vỏ thường màu vàng."
+  },
+  {
+    "id": "c1-16",
+    "chapter": 1,
+    "topic": "Môi trường truyền dẫn",
+    "tag": "Lý thuyết",
+    "prompt": "Cáp quang Multi Mode (MMF) thường được sử dụng phổ biến nhất trong trường hợp nào?",
+    "options": [
+      "Truyền tín hiệu truyền hình cáp đồng trục",
+      "Nối trục đứng (backbone) trong tòa nhà hoặc trung tâm dữ liệu cự ly vài trăm mét",
+      "Nối trực tiếp giữa chuột máy tính và PC",
+      "Kéo tuyến cáp biển xuyên đại dương"
+    ],
+    "answer": 1,
+    "explanation": "Multi Mode (lõi 50/62.5 µm, nguồn LED/VCSEL) rẻ hơn Single Mode về thiết bị thu phát, lý tưởng cho cự ly vài trăm mét trong tòa nhà/datacenter."
+  },
+  {
+    "id": "c1-17",
+    "chapter": 1,
+    "topic": "Mô hình OSI & TCP/IP",
+    "tag": "Lý thuyết",
+    "prompt": "Trong mô hình OSI 7 tầng, thứ tự đúng từ tầng 1 (thấp nhất) lên tầng 7 (cao nhất) là gì?",
+    "options": [
+      "Data Link → Physical → Network → Transport → Session → Presentation → Application",
+      "Physical → Data Link → Network → Transport → Session → Presentation → Application",
+      "Application → Presentation → Session → Transport → Network → Data Link → Physical",
+      "Physical → Network → Data Link → Transport → Presentation → Session → Application"
+    ],
+    "answer": 1,
+    "explanation": "Thứ tự 7 tầng OSI từ dưới lên (1→7): Physical, Data Link, Network, Transport, Session, Presentation, Application."
+  },
+  {
+    "id": "c1-18",
+    "chapter": 1,
+    "topic": "Mô hình OSI & TCP/IP",
+    "tag": "Lý thuyết",
+    "prompt": "Ba tầng Application, Presentation và Session của mô hình OSI được gộp thành tầng nào trong mô hình TCP/IP 4 tầng?",
+    "options": [
+      "Application",
+      "Network Access",
+      "Internet",
+      "Transport"
+    ],
+    "answer": 0,
+    "explanation": "Trong mô hình TCP/IP 4 tầng, tầng Application đảm nhận toàn bộ vai trò của 3 tầng trên cùng (5, 6, 7) trong OSI."
+  },
+  {
+    "id": "c1-19",
+    "chapter": 1,
+    "topic": "Mô hình OSI & TCP/IP",
+    "tag": "Lý thuyết",
+    "prompt": "Hai tầng Physical và Data Link của mô hình OSI tương ứng với tầng nào trong mô hình TCP/IP 4 tầng?",
+    "options": [
+      "Internet",
+      "Transport",
+      "Application",
+      "Network Access (Link)"
+    ],
+    "answer": 3,
+    "explanation": "Tầng Network Access của TCP/IP gộp cả tầng 1 (Physical) và tầng 2 (Data Link) của mô hình OSI."
+  },
+  {
+    "id": "c1-20",
+    "chapter": 1,
+    "topic": "Mô hình OSI & TCP/IP",
+    "tag": "Lý thuyết",
+    "prompt": "Tầng nào trong mô hình OSI chịu trách nhiệm mã hóa, nén dữ liệu và định dạng dữ liệu (như JPEG, UTF-8)?",
+    "options": [
+      "Network (Tầng 3)",
+      "Session (Tầng 5)",
+      "Presentation (Tầng 6)",
+      "Transport (Tầng 4)"
+    ],
+    "answer": 2,
+    "explanation": "Tầng 6 (Presentation – Trình diễn) xử lý định dạng, mã hóa/giải mã và nén dữ liệu trước khi đưa lên tầng Application hoặc xuống tầng Session."
+  },
+  {
+    "id": "c1-21",
+    "chapter": 1,
+    "topic": "PDU & Đóng gói",
+    "tag": "Lý thuyết",
+    "prompt": "Đơn vị dữ liệu giao thức (PDU) lần lượt tại các tầng Transport (TCP), Network, Data Link và Physical là gì?",
+    "options": [
+      "Frame → Packet → Segment → Bit",
+      "Packet → Segment → Frame → Bit",
+      "Data → Frame → Packet → Bit",
+      "Segment → Packet → Frame → Bit"
+    ],
+    "answer": 3,
+    "explanation": "Thứ tự PDU từ tầng 4 xuống tầng 1: Segment (TCP)/Datagram (UDP) → Packet (L3) → Frame (L2) → Bit (L1)."
+  },
+  {
+    "id": "c1-22",
+    "chapter": 1,
+    "topic": "PDU & Đóng gói",
+    "tag": "Lý thuyết",
+    "prompt": "Quá trình thiết bị gửi thêm lần lượt các tiêu đề (Header) từ tầng trên xuống tầng dưới gọi là gì?",
+    "options": [
+      "Multiplexing (Ghép kênh)",
+      "Decapsulation (Giải đóng gói)",
+      "Encapsulation (Đóng gói)",
+      "Fragmentation (Phân mảnh)"
+    ],
+    "answer": 2,
+    "explanation": "Encapsulation là quá trình đóng gói dữ liệu từ tầng 7 xuống tầng 1 ở máy gửi; Decapsulation là quá trình bóc tách từ tầng 1 lên tầng 7 ở máy nhận."
+  },
+  {
+    "id": "c1-23",
+    "chapter": 1,
+    "topic": "PDU & Đóng gói",
+    "tag": "Lý thuyết",
+    "prompt": "Tầng nào trong mô hình OSI gắn thêm cả phần đầu (Header) và phần đuôi (Trailer – FCS/CRC) vào dữ liệu?",
+    "options": [
+      "Tầng 3 (Network)",
+      "Tầng 7 (Application)",
+      "Tầng 4 (Transport)",
+      "Tầng 2 (Data Link)"
+    ],
+    "answer": 3,
+    "explanation": "Chỉ tầng 2 (Data Link) gắn thêm cả Header (chứa MAC nguồn/đích) và Trailer (chứa trường kiểm lỗi FCS/CRC) để tạo thành Frame."
+  },
+  {
+    "id": "c1-24",
+    "chapter": 1,
+    "topic": "TCP vs UDP",
+    "tag": "Lý thuyết",
+    "prompt": "Giao thức TCP thiết lập kết nối tin cậy trước khi truyền dữ liệu bằng cơ chế nào?",
+    "options": [
+      "Bắt tay 3 bước (SYN → SYN-ACK → ACK)",
+      "Bắt tay 2 bước (SYN → ACK)",
+      "Không cần bắt tay, gửi thẳng dữ liệu",
+      "Bắt tay 4 bước (FIN → ACK → FIN → ACK)"
+    ],
+    "answer": 0,
+    "explanation": "TCP dùng cơ chế 3-Way Handshake: Client gửi SYN → Server trả SYN-ACK → Client xác nhận ACK. Đóng kết nối dùng cờ FIN."
+  },
+  {
+    "id": "c1-25",
+    "chapter": 1,
+    "topic": "TCP vs UDP",
+    "tag": "Lý thuyết",
+    "prompt": "Kích thước phần Header cố định của giao thức UDP và kích thước Header tối thiểu của giao thức TCP lần lượt là bao nhiêu?",
+    "options": [
+      "UDP 8 byte; TCP tối thiểu 20 byte",
+      "UDP 4 byte; TCP 40 byte",
+      "Cả hai đều cố định 20 byte",
+      "UDP 20 byte; TCP 8 byte"
+    ],
+    "answer": 0,
+    "explanation": "UDP có Header cực gọn cố định 8 byte (Src Port, Dst Port, Length, Checksum); TCP có Header tối thiểu 20 byte để hỗ trợ số thứ tự, ACK, Window Size."
+  },
+  {
+    "id": "c1-26",
+    "chapter": 1,
+    "topic": "TCP vs UDP",
+    "tag": "Tình huống",
+    "prompt": "Nhóm ứng dụng nào sau đây thường ưu tiên sử dụng giao thức UDP thay vì TCP?",
+    "options": [
+      "Sao lưu cơ sở dữ liệu ngân hàng yêu cầu không mất byte nào",
+      "Truy cập từ xa SSH và nhận thư IMAP",
+      "Truyền tệp FTP, gửi thư SMTP và duyệt web HTTPS",
+      "Gọi thoại VoIP, phát trực tiếp Live Stream, Game online, DHCP và truy vấn DNS"
+    ],
+    "answer": 3,
+    "explanation": "VoIP, Live Stream, Game online cần độ trễ cực thấp (chấp nhận mất vài gói nhỏ hơn là dừng hình chờ gửi lại); DHCP và DNS thường cần gói tin nhẹ, nhanh nên dùng UDP."
+  },
+  {
+    "id": "c1-27",
+    "chapter": 1,
+    "topic": "TCP vs UDP",
+    "tag": "Lý thuyết",
+    "prompt": "Chức năng nào sau đây CÓ ở TCP nhưng KHÔNG CÓ ở UDP?",
+    "options": [
+      "Đóng gói bên trong gói tin IP",
+      "Truyền dữ liệu giữa các tiến trình ứng dụng",
+      "Sử dụng số hiệu cổng nguồn và cổng đích (16-bit)",
+      "Xác nhận ACK, truyền lại gói mất và kiểm soát luồng / tắc nghẽn"
+    ],
+    "answer": 3,
+    "explanation": "Cả TCP và UDP đều dùng số cổng 16-bit và chạy trên IP, nhưng chỉ TCP có ACK, Retransmission, Flow Control và Congestion Control."
+  },
+  {
+    "id": "c1-28",
+    "chapter": 1,
+    "topic": "Ethernet & MAC",
+    "tag": "Lý thuyết",
+    "prompt": "Chuẩn mạng LAN có dây Ethernet (IEEE 802.3) hoạt động ở những tầng nào của mô hình OSI?",
+    "options": [
+      "Tầng 2 và Tầng 3",
+      "Tầng 3 và Tầng 4",
+      "Tầng 1 (Physical) và Tầng 2 (Data Link)",
+      "Chỉ ở Tầng 1"
+    ],
+    "answer": 2,
+    "explanation": "Chuẩn IEEE 802.3 (Ethernet) định nghĩa cả chuẩn cáp/tín hiệu ở tầng 1 và định dạng khung MAC/CSMA-CD ở tầng 2."
+  },
+  {
+    "id": "c1-29",
+    "chapter": 1,
+    "topic": "Ethernet & MAC",
+    "tag": "Lý thuyết",
+    "prompt": "Một địa chỉ MAC chuẩn Ethernet dài bao nhiêu bit và gồm hai phần gì?",
+    "options": [
+      "128 bit (8 nhóm Hex)",
+      "48 bit (24 bit OUI mã nhà sản xuất + 24 bit định danh thiết bị)",
+      "32 bit (Network ID + Host ID)",
+      "64 bit (Prefix + Interface ID)"
+    ],
+    "answer": 1,
+    "explanation": "Địa chỉ MAC dài 48 bit (6 byte = 12 ký tự Hex), trong đó 24 bit đầu là OUI do IEEE cấp cho nhà sản xuất card mạng."
+  },
+  {
+    "id": "c1-30",
+    "chapter": 1,
+    "topic": "Ethernet & MAC",
+    "tag": "Lý thuyết",
+    "prompt": "Kích thước phần dữ liệu (Payload) hợp lệ của một khung Ethernet chuẩn IEEE 802.3 nằm trong khoảng nào?",
+    "options": [
+      "64 – 1518 byte",
+      "46 – 1500 byte",
+      "8 – 512 byte",
+      "100 – 9000 byte"
+    ],
+    "answer": 1,
+    "explanation": "Payload của khung Ethernet từ 46 đến 1500 byte (MTU chuẩn = 1500 byte). Cộng 18 byte Header+FCS sẽ ra tổng kích thước khung 64–1518 byte."
+  },
+  {
+    "id": "c1-31",
+    "chapter": 1,
+    "topic": "CSMA/CD",
+    "tag": "Lý thuyết",
+    "prompt": "Trong cơ chế CSMA/CD của Ethernet bán song công (Half-Duplex), khi phát hiện va chạm, trạm truyền sẽ gửi tín hiệu gì để báo cho mọi trạm khác biết?",
+    "options": [
+      "Gói ARP Request",
+      "Tín hiệu gây nhiễu Jamming dài 32 bit",
+      "Khung RTS/CTS",
+      "Gói ICMP Echo Reply"
+    ],
+    "answer": 1,
+    "explanation": "Khi xảy ra va chạm, trạm dừng gửi dữ liệu và phát tín hiệu Jamming 32 bit đảm bảo mọi máy trên đường truyền đều nhận biết va chạm."
+  },
+  {
+    "id": "c1-32",
+    "chapter": 1,
+    "topic": "CSMA/CD",
+    "tag": "Lý thuyết",
+    "prompt": "Trong thuật toán lùi mũ nhị phân (Truncated Binary Exponential Backoff) của CSMA/CD, nếu số lần va chạm liên tiếp vượt quá bao nhiêu lần thì trạm sẽ hủy bỏ khung?",
+    "options": [
+      "8 lần",
+      "4 lần",
+      "16 lần",
+      "32 lần"
+    ],
+    "answer": 2,
+    "explanation": "Sau mỗi lần va chạm n, trạm chọn ngẫu nhiên k ∈ [0, 2ⁿ−1] slot time; nếu va chạm quá 16 lần liên tiếp sẽ hủy khung và báo lỗi lên tầng trên."
+  },
+  {
+    "id": "c1-33",
+    "chapter": 1,
+    "topic": "CSMA/CD",
+    "tag": "Lý thuyết",
+    "prompt": "Vì sao trong mạng LAN hiện đại sử dụng Switch hoạt động ở chế độ Full-Duplex, cơ chế CSMA/CD không còn cần kích hoạt nữa?",
+    "options": [
+      "Vì Switch hoạt động bằng sóng vô tuyến",
+      "Vì Switch mã hóa toàn bộ gói tin",
+      "Vì mỗi cổng Switch là một miền va chạm riêng và đường gửi/nhận tách biệt nên không thể xảy ra va chạm",
+      "Vì Switch thay thế CSMA/CD bằng định tuyến OSPF"
+    ],
+    "answer": 2,
+    "explanation": "Switch Full-Duplex cho phép truyền và nhận đồng thời trên hai cặp dây riêng biệt trên liên kết điểm–điểm tới mỗi máy, loại bỏ hoàn toàn va chạm."
+  },
+  {
+    "id": "c1-34",
+    "chapter": 1,
+    "topic": "ARP",
+    "tag": "Lý thuyết",
+    "prompt": "Giao thức ARP (Address Resolution Protocol) được dùng để thực hiện nhiệm vụ gì?",
+    "options": [
+      "Phân giải tên miền sang địa chỉ IP",
+      "Tìm đường đi ngắn nhất giữa các Router",
+      "Tìm địa chỉ MAC tương ứng khi đã biết địa chỉ IP trong cùng mạng LAN",
+      "Cấp phát địa chỉ IP động tự động cho máy trạm"
+    ],
+    "answer": 2,
+    "explanation": "ARP đóng vai trò cầu nối tầng 3–tầng 2: phân giải IP đích (trong cùng LAN) thành địa chỉ MAC để đóng khung Ethernet."
+  },
+  {
+    "id": "c1-35",
+    "chapter": 1,
+    "topic": "ARP",
+    "tag": "Lý thuyết",
+    "prompt": "Hai bản tin ARP Request và ARP Reply được truyền lần lượt theo phương thức nào?",
+    "options": [
+      "Cả hai đều gửi Broadcast",
+      "ARP Request: Broadcast (FF:FF:FF:FF:FF:FF) · ARP Reply: Unicast",
+      "Cả hai đều gửi Multicast",
+      "ARP Request: Unicast · ARP Reply: Broadcast"
+    ],
+    "answer": 1,
+    "explanation": "Máy hỏi chưa biết MAC đích nên phải gửi ARP Request dạng Broadcast tới cả LAN; chỉ máy có IP khớp mới trả lời trực tiếp ARP Reply dạng Unicast."
+  },
+  {
+    "id": "c1-36",
+    "chapter": 1,
+    "topic": "WLAN 802.11",
+    "tag": "Lý thuyết",
+    "prompt": "Mạng không dây Wi-Fi chuẩn IEEE 802.11 sử dụng cơ chế truy cập đường truyền nào thay cho CSMA/CD?",
+    "options": [
+      "ALOHA thuần túy",
+      "Spanning Tree Protocol",
+      "Token Ring",
+      "CSMA/CA (Collision Avoidance) kết hợp ACK và tùy chọn RTS/CTS"
+    ],
+    "answer": 3,
+    "explanation": "Trên sóng vô tuyến không thể vừa phát vừa phát hiện va chạm hiệu quả (và có bài toán nút ẩn), nên 802.11 dùng CSMA/CA để phòng tránh va chạm."
+  },
+  {
+    "id": "c1-37",
+    "chapter": 1,
+    "topic": "WLAN 802.11",
+    "tag": "Lý thuyết",
+    "prompt": "Khi một công ty triển khai 5 Access Point ở các tầng khác nhau nhưng dùng chung một tên Wi-Fi (SSID) để nhân viên di chuyển không bị ngắt kết nối, kiến trúc đó gọi là gì?",
+    "options": [
+      "IBSS (Ad-hoc)",
+      "ESS (Extended Service Set)",
+      "VLAN Native",
+      "BSS (Basic Service Set)"
+    ],
+    "answer": 1,
+    "explanation": "BSS chỉ là vùng phủ của 1 AP đơn lẻ; nhiều AP liên kết qua hệ thống phân phối chung SSID tạo thành ESS (Extended Service Set)."
+  },
+  {
+    "id": "c1-38",
+    "chapter": 1,
+    "topic": "WLAN 802.11",
+    "tag": "Lý thuyết",
+    "prompt": "So sánh băng tần Wi-Fi 2.4 GHz và 5 GHz, nhận định nào sau đây là ĐÚNG?",
+    "options": [
+      "2.4 GHz phủ sóng xa và xuyên tường tốt hơn, nhưng tốc độ thấp hơn và dễ nhiễu hơn 5 GHz",
+      "5 GHz chỉ có 3 kênh không chồng lấn giống 2.4 GHz",
+      "5 GHz xuyên tường tốt hơn 2.4 GHz",
+      "2.4 GHz có tốc độ cao hơn nhưng xuyên tường kém hơn 5 GHz"
+    ],
+    "answer": 0,
+    "explanation": "Tần số thấp (2.4 GHz) bước sóng dài nên truyền xa và xuyên tường tốt hơn nhưng ít kênh (chỉ kênh 1, 6, 11 không chồng lấn) và dễ nhiễu hơn 5 GHz."
+  },
+  {
+    "id": "c1-39",
+    "chapter": 1,
+    "topic": "Truyền gói Hop-by-Hop",
+    "tag": "Tình huống",
+    "prompt": "PC-A (192.168.1.10/24) muốn gửi gói tin tới Server-B (10.0.0.50/24) đi qua Default Gateway R1 (192.168.1.1). Khi đóng khung rời khỏi PC-A, địa chỉ IP đích và MAC đích trong khung là gì?",
+    "options": [
+      "Dst IP = 10.0.0.50 · Dst MAC = MAC cổng 192.168.1.1 của Router R1",
+      "Dst IP = 10.0.0.50 · Dst MAC = MAC của Server-B",
+      "Dst IP = 192.168.1.1 · Dst MAC = MAC của Server-B",
+      "Dst IP = 192.168.1.1 · Dst MAC = FF:FF:FF:FF:FF:FF"
+    ],
+    "answer": 0,
+    "explanation": "Vì khác subnet, PC-A vẫn giữ Dst IP là Server-B (10.0.0.50), nhưng hỏi ARP cho Default Gateway để điền Dst MAC là MAC cổng R1."
+  },
+  {
+    "id": "c1-40",
+    "chapter": 1,
+    "topic": "Truyền gói Hop-by-Hop",
+    "tag": "Tình huống",
+    "prompt": "Khi một gói tin IP đi từ PC nguồn sang PC đích xuyên qua 3 Router (không chạy NAT), điều gì xảy ra với địa chỉ IP và địa chỉ MAC của gói tin?",
+    "options": [
+      "Cả IP và MAC đều giữ nguyên từ đầu đến cuối",
+      "IP nguồn và IP đích giữ nguyên; MAC nguồn và MAC đích thay đổi ở mỗi chặng qua từng Router",
+      "Cả IP và MAC đều bị thay đổi bởi Switch Layer 2",
+      "IP thay đổi qua mỗi Router, còn MAC giữ nguyên"
+    ],
+    "answer": 1,
+    "explanation": "Quy tắc vàng Hop-by-Hop: IP đầu-cuối (End-to-End) giữ nguyên; mỗi Router bóc khung L2 cũ và đóng khung L2 mới nên MAC nguồn/đích đổi theo từng chặng."
+  },
+  {
+    "id": "c2-01",
+    "chapter": 2,
+    "topic": "Cấu trúc IPv4",
+    "tag": "Tính toán",
+    "prompt": "Giá trị thập phân của octet nhị phân 11001010 là bao nhiêu?",
+    "options": [
+      "202",
+      "198",
+      "210",
+      "206"
+    ],
+    "answer": 0,
+    "explanation": "11001010₂ = 128 + 64 + 8 + 2 = 202."
+  },
+  {
+    "id": "c2-02",
+    "chapter": 2,
+    "topic": "Cấu trúc IPv4",
+    "tag": "Tính toán",
+    "prompt": "Dạng nhị phân 8 bit của số thập phân 192 là gì?",
+    "options": [
+      "11100000",
+      "11000000",
+      "10100000",
+      "11000001"
+    ],
+    "answer": 1,
+    "explanation": "192 = 128 + 64 = 11000000₂."
+  },
+  {
+    "id": "c2-03",
+    "chapter": 2,
+    "topic": "Phân lớp IPv4",
+    "tag": "Lý thuyết",
+    "prompt": "Trong phân lớp địa chỉ IPv4 truyền thống (Classful), địa chỉ nào sau đây thuộc lớp B?",
+    "options": [
+      "172.20.5.1",
+      "127.0.0.1",
+      "126.255.0.1",
+      "192.168.1.1"
+    ],
+    "answer": 0,
+    "explanation": "Lớp A: 1–126 (127 dành riêng cho Loopback); Lớp B: 128–191 (bit đầu 10) → 172.20.5.1 thuộc lớp B; Lớp C: 192–223."
+  },
+  {
+    "id": "c2-04",
+    "chapter": 2,
+    "topic": "Phân lớp IPv4",
+    "tag": "Lý thuyết",
+    "prompt": "Số bit đầu tiên đặc trưng của các lớp địa chỉ IPv4 A, B, C, D lần lượt là gì?",
+    "options": [
+      "0 · 10 · 110 · 1110",
+      "0 · 11 · 110 · 1111",
+      "1 · 01 · 001 · 0001",
+      "00 · 01 · 10 · 11"
+    ],
+    "answer": 0,
+    "explanation": "Quy ước bit đầu: Lớp A bắt đầu bằng 0; Lớp B: 10; Lớp C: 110; Lớp D (Multicast): 1110; Lớp E: 1111."
+  },
+  {
+    "id": "c2-05",
+    "chapter": 2,
+    "topic": "Phân lớp IPv4",
+    "tag": "Tính toán",
+    "prompt": "Một mạng lớp B chuẩn (/16) có tối đa bao nhiêu địa chỉ host có thể gán cho thiết bị?",
+    "options": [
+      "65.536",
+      "16.384",
+      "254",
+      "65.534"
+    ],
+    "answer": 3,
+    "explanation": "Mạng lớp B (/16) còn 16 bit host → số host dùng được = 2¹⁶ − 2 = 65.536 − 2 = 65.534 (trừ Network và Broadcast)."
+  },
+  {
+    "id": "c2-06",
+    "chapter": 2,
+    "topic": "Phân lớp IPv4",
+    "tag": "Lý thuyết",
+    "prompt": "Dải địa chỉ IPv4 từ 224.0.0.0 đến 239.255.255.255 (Lớp D) được sử dụng cho mục đích gì?",
+    "options": [
+      "Truyền thông theo nhóm Multicast (như OSPF 224.0.0.5, RIPv2 224.0.0.9)",
+      "Địa chỉ tự cấp APIPA khi mất DHCP",
+      "Địa chỉ Loopback nội bộ máy",
+      "Cấp cho máy trạm trong mạng nội bộ doanh nghiệp"
+    ],
+    "answer": 0,
+    "explanation": "Lớp D (224–239) dành cho Multicast — gửi đồng thời tới một nhóm thiết bị đã đăng ký nhận."
+  },
+  {
+    "id": "c2-07",
+    "chapter": 2,
+    "topic": "Địa chỉ đặc biệt",
+    "tag": "Lý thuyết",
+    "prompt": "Khi một máy Windows để chế độ nhận IP tự động nhưng không liên hệ được DHCP Server, máy sẽ tự gán địa chỉ thuộc dải nào?",
+    "options": [
+      "192.168.0.0/16",
+      "169.254.0.0/16 (APIPA)",
+      "127.0.0.0/8",
+      "100.64.0.0/10"
+    ],
+    "answer": 1,
+    "explanation": "APIPA (Automatic Private IP Addressing) dùng dải 169.254.0.0/16 (169.254.0.1–169.254.255.254) khi máy không nhận được IP từ DHCP."
+  },
+  {
+    "id": "c2-08",
+    "chapter": 2,
+    "topic": "Địa chỉ đặc biệt",
+    "tag": "Lý thuyết",
+    "prompt": "Mục đích của dải địa chỉ Loopback 127.0.0.0/8 (phổ biến là 127.0.0.1) là gì?",
+    "options": [
+      "Làm địa chỉ Default Gateway của mọi Router",
+      "Tự kiểm tra chồng giao thức TCP/IP nội bộ trên chính máy tính (không đẩy gói ra card mạng)",
+      "Cấp cho máy chủ DNS gốc toàn cầu",
+      "Quảng bá tới mọi máy trong mạng LAN"
+    ],
+    "answer": 1,
+    "explanation": "Ping 127.0.0.1 giúp kiểm tra TCP/IP stack trên chính máy cục bộ đang hoạt động bình thường hay không."
+  },
+  {
+    "id": "c2-09",
+    "chapter": 2,
+    "topic": "Địa chỉ đặc biệt",
+    "tag": "Lý thuyết",
+    "prompt": "Trong phân lớp địa chỉ IPv4, vì sao lớp A chỉ có 126 mạng (1–126) thay vì 128 mạng (0–127)?",
+    "options": [
+      "Vì Router không đọc được số 0 và 127",
+      "Vì bit thứ 8 luôn bằng 1",
+      "Vì mạng 10.0.0.0 và 126.0.0.0 bị loại bỏ",
+      "Vì mạng 0.0.0.0/8 dành cho địa chỉ chưa xác định và 127.0.0.0/8 dành cho Loopback"
+    ],
+    "answer": 3,
+    "explanation": "Hai mạng đầu và cuối của dải 0–127 là 0.0.0.0/8 (unspecified/default) và 127.0.0.0/8 (loopback) được dành riêng nên còn 126 mạng lớp A."
+  },
+  {
+    "id": "c2-10",
+    "chapter": 2,
+    "topic": "IP Private & NAT",
+    "tag": "Lý thuyết",
+    "prompt": "Địa chỉ nào sau đây KHÔNG phải là địa chỉ IP Private theo chuẩn RFC 1918?",
+    "options": [
+      "172.31.255.10",
+      "192.168.100.25",
+      "172.32.0.1",
+      "10.254.10.5"
+    ],
+    "answer": 2,
+    "explanation": "Bẫy RFC 1918: Dải Private lớp B là 172.16.0.0/12 (chỉ từ 172.16.x.x đến 172.31.x.x). Địa chỉ 172.32.0.1 là IP Public!"
+  },
+  {
+    "id": "c2-11",
+    "chapter": 2,
+    "topic": "IP Private & NAT",
+    "tag": "Lý thuyết",
+    "prompt": "Dải địa chỉ Private lớp B theo RFC 1918 được viết chuẩn dưới dạng CIDR là gì?",
+    "options": [
+      "172.16.0.0/8",
+      "172.16.0.0/12",
+      "172.0.0.0/12",
+      "172.16.0.0/16"
+    ],
+    "answer": 1,
+    "explanation": "172.16.0.0 đến 172.31.255.255 gồm 16 mạng /16 liên tiếp → viết gọn là 172.16.0.0/12 (Mask 255.240.0.0)."
+  },
+  {
+    "id": "c2-12",
+    "chapter": 2,
+    "topic": "IP Private & NAT",
+    "tag": "Lý thuyết",
+    "prompt": "Dải địa chỉ 100.64.0.0/10 (100.64.0.0 – 100.127.255.255) được dùng cho mục đích gì?",
+    "options": [
+      "Địa chỉ Loopback mở rộng",
+      "CGNAT (Carrier-Grade NAT) của các nhà cung cấp dịch vụ ISP",
+      "APIPA trên Windows",
+      "Multicast của giao thức OSPF"
+    ],
+    "answer": 1,
+    "explanation": "RFC 6598 quy định 100.64.0.0/10 làm không gian chia sẻ cho CGNAT tại nhà mạng ISP để tiết kiệm IPv4 Public."
+  },
+  {
+    "id": "c2-13",
+    "chapter": 2,
+    "topic": "IP Private & NAT",
+    "tag": "Lý thuyết",
+    "prompt": "Kỹ thuật NAT nào cho phép hàng trăm máy tính dùng IP Private cùng chia sẻ duy nhất 1 địa chỉ IP Public để truy cập Internet?",
+    "options": [
+      "Proxy ARP",
+      "PAT (Port Address Translation / NAT Overload)",
+      "Static NAT",
+      "Dynamic NAT không Overload"
+    ],
+    "answer": 1,
+    "explanation": "PAT (NAT Overload) biên dịch đồng thời IP nguồn và số Port nguồn, cho phép nhiều thiết bị nội bộ dùng chung 1 IP Public."
+  },
+  {
+    "id": "c2-14",
+    "chapter": 2,
+    "topic": "IP Private & NAT",
+    "tag": "Tình huống",
+    "prompt": "Doanh nghiệp muốn người dùng ngoài Internet truy cập được vào Web Server nội bộ (192.168.1.100) thông qua một IP Public cố định (203.0.113.10). Cần cấu hình kiểu NAT nào?",
+    "options": [
+      "PAT Overload chỉ chiều ra",
+      "Dynamic NAT",
+      "APIPA",
+      "Static NAT (ánh xạ cố định 1–1)"
+    ],
+    "answer": 3,
+    "explanation": "Static NAT ánh xạ cố định 1 IP Private ↔ 1 IP Public (hoặc Port Forwarding) để máy chủ bên trong luôn có địa chỉ công cộng cố định cho bên ngoài truy cập."
+  },
+  {
+    "id": "c2-15",
+    "chapter": 2,
+    "topic": "Subnetting FLSM",
+    "tag": "Tính toán",
+    "prompt": "Cho địa chỉ IP 192.168.10.75/26. Địa chỉ mạng (Network ID) và địa chỉ quảng bá (Broadcast) của mạng con này là gì?",
+    "options": [
+      "Network: 192.168.10.32 · Broadcast: 192.168.10.95",
+      "Network: 192.168.10.0 · Broadcast: 192.168.10.63",
+      "Network: 192.168.10.64 · Broadcast: 192.168.10.127",
+      "Network: 192.168.10.64 · Broadcast: 192.168.10.128"
+    ],
+    "answer": 2,
+    "explanation": "/26 → Mask 255.255.255.192 → Block Size = 256 − 192 = 64. Các khối: 0, 64, 128, 192. Vì 64 ≤ 75 < 128 nên Network = .64 và Broadcast = .127."
+  },
+  {
+    "id": "c2-16",
+    "chapter": 2,
+    "topic": "Subnetting FLSM",
+    "tag": "Tính toán",
+    "prompt": "Với địa chỉ 192.168.10.75/26, địa chỉ 192.168.10.120/26 có nằm cùng mạng con (subnet) với nó không?",
+    "options": [
+      "Không, vì .120 thuộc subnet 192.168.10.128/26",
+      "Có, vì cả hai đều thuộc subnet 192.168.10.64/26 (.64 → .127)",
+      "Không, vì một cái số lẻ một cái số chẵn",
+      "Chỉ cùng subnet nếu đi qua Router"
+    ],
+    "answer": 1,
+    "explanation": "Subnet chứa .75/26 là 192.168.10.64 – 192.168.10.127; .120 nằm trong dải host (.65–.126) nên cùng subnet."
+  },
+  {
+    "id": "c2-17",
+    "chapter": 2,
+    "topic": "Subnetting FLSM",
+    "tag": "Tính toán",
+    "prompt": "Subnet Mask 255.255.255.224 tương ứng với prefix nào và cho phép tối đa bao nhiêu host dùng được trong mỗi mạng con?",
+    "options": [
+      "/27 — 32 host",
+      "/28 — 14 host",
+      "/27 — 30 host",
+      "/26 — 62 host"
+    ],
+    "answer": 2,
+    "explanation": "224 = 11100000₂ (mượn 3 bit từ /24 → /27), còn 5 bit host → 2⁵ − 2 = 30 host sử dụng được."
+  },
+  {
+    "id": "c2-18",
+    "chapter": 2,
+    "topic": "Subnetting FLSM",
+    "tag": "Tính toán",
+    "prompt": "Cho địa chỉ IP 172.16.35.130/25. Địa chỉ Network ID và Broadcast của mạng con chứa IP này là gì?",
+    "options": [
+      "Network: 172.16.35.128 · Broadcast: 172.16.35.191",
+      "Network: 172.16.35.0 · Broadcast: 172.16.35.127",
+      "Network: 172.16.35.128 · Broadcast: 172.16.35.255",
+      "Network: 172.16.0.0 · Broadcast: 172.16.255.255"
+    ],
+    "answer": 2,
+    "explanation": "/25 có Block Size = 128 ở octet 4 (0–127 và 128–255). Vì 130 ≥ 128 → Network là 172.16.35.128, Broadcast là 172.16.35.255."
+  },
+  {
+    "id": "c2-19",
+    "chapter": 2,
+    "topic": "Subnetting FLSM",
+    "tag": "Tính toán",
+    "prompt": "Địa chỉ 192.168.5.100/27 nằm trong mạng con có dải host dùng được là bao nhiêu?",
+    "options": [
+      "192.168.5.100 – 192.168.5.131",
+      "192.168.5.97 – 192.168.5.126",
+      "192.168.5.96 – 192.168.5.127",
+      "192.168.5.65 – 192.168.5.94"
+    ],
+    "answer": 1,
+    "explanation": "/27 có Block Size = 32 (0, 32, 64, 96, 128...). 100 thuộc khối 96–127 → Network .96, Broadcast .127 → Host dùng được từ .97 đến .126."
+  },
+  {
+    "id": "c2-20",
+    "chapter": 2,
+    "topic": "Subnetting FLSM",
+    "tag": "Tính toán",
+    "prompt": "Tìm địa chỉ Network ID và Broadcast của địa chỉ 10.10.10.205/28.",
+    "options": [
+      "Network: 10.10.10.200 · Broadcast: 10.10.10.215",
+      "Network: 10.10.10.204 · Broadcast: 10.10.10.207",
+      "Network: 10.10.10.192 · Broadcast: 10.10.10.223",
+      "Network: 10.10.10.192 · Broadcast: 10.10.10.207"
+    ],
+    "answer": 3,
+    "explanation": "/28 có Block Size = 16 (..., 176, 192, 208). Vì 192 ≤ 205 < 208 → Network = 10.10.10.192, Broadcast = 10.10.10.207."
+  },
+  {
+    "id": "c2-21",
+    "chapter": 2,
+    "topic": "Subnetting FLSM",
+    "tag": "Tính toán",
+    "prompt": "Hai địa chỉ IP 192.168.1.50/28 và 192.168.1.65/28 có giao tiếp trực tiếp được với nhau không (không qua Router)?",
+    "options": [
+      "Không, vì .50 thuộc mạng 192.168.1.48/28 (.48–.63) còn .65 thuộc mạng 192.168.1.64/28 (.64–.79)",
+      "Không, vì .65 là địa chỉ Broadcast",
+      "Có, vì cả hai đều có Subnet Mask /28",
+      "Có, vì cùng mạng lớp C 192.168.1.0"
+    ],
+    "answer": 0,
+    "explanation": "Với /28 (Block = 16): các khối là 0–15, 16–31, 32–47, 48–63, 64–79. Hai IP nằm ở 2 subnet khác nhau nên bắt buộc phải đi qua Router."
+  },
+  {
+    "id": "c2-22",
+    "chapter": 2,
+    "topic": "Subnetting FLSM",
+    "tag": "Tính toán",
+    "prompt": "Cho địa chỉ 172.16.10.200/22. Địa chỉ mạng (Network ID) và Broadcast của mạng này là gì?",
+    "options": [
+      "Network: 172.16.0.0 · Broadcast: 172.16.15.255",
+      "Network: 172.16.8.0 · Broadcast: 172.16.10.255",
+      "Network: 172.16.10.0 · Broadcast: 172.16.10.255",
+      "Network: 172.16.8.0 · Broadcast: 172.16.11.255"
+    ],
+    "answer": 3,
+    "explanation": "/22 → Mask 255.255.252.0 → Block Size ở octet 3 là 256 − 252 = 4 (0, 4, 8, 12...). Vì 8 ≤ 10 < 12 → Network = 172.16.8.0, Broadcast = 172.16.11.255."
+  },
+  {
+    "id": "c2-23",
+    "chapter": 2,
+    "topic": "Subnetting FLSM",
+    "tag": "Tính toán",
+    "prompt": "Liên kết điểm–điểm (WAN Point-to-Point) giữa 2 Router chỉ cần đúng 2 địa chỉ IP cho 2 đầu cổng. Prefix tiết kiệm nhất (chuẩn giáo trình) là bao nhiêu?",
+    "options": [
+      "/29 (6 host)",
+      "/32 (1 host)",
+      "/28 (14 host)",
+      "/30 (2 host, Mask 255.255.255.252)"
+    ],
+    "answer": 3,
+    "explanation": "/30 còn 2 bit host → 2² − 2 = 2 địa chỉ host dùng được, tối ưu nhất cho đường nối giữa 2 Router."
+  },
+  {
+    "id": "c2-24",
+    "chapter": 2,
+    "topic": "Subnetting FLSM",
+    "tag": "Tính toán",
+    "prompt": "Bạn được cấp mạng 192.168.100.0/24 và cần chia thành ít nhất 6 mạng con bằng nhau (FLSM). Bạn phải mượn bao nhiêu bit, prefix mới là gì và mỗi mạng con còn bao nhiêu host dùng được?",
+    "options": [
+      "Mượn 3 bit → /27 → 30 host/mạng",
+      "Mượn 2 bit → /26 → 62 host/mạng",
+      "Mượn 4 bit → /28 → 14 host/mạng",
+      "Mượn 6 bit → /30 → 2 host/mạng"
+    ],
+    "answer": 0,
+    "explanation": "Cần ≥ 6 mạng → chọn n nhỏ nhất sao cho 2ⁿ ≥ 6 ⇒ n = 3 (2³ = 8 mạng). Prefix mới = 24 + 3 = /27, còn h = 5 bit → 2⁵ − 2 = 30 host."
+  },
+  {
+    "id": "c2-25",
+    "chapter": 2,
+    "topic": "Subnetting FLSM",
+    "tag": "Tính toán",
+    "prompt": "Với một mạng lớp C gốc (192.168.1.0/24), có thể chia bằng FLSM thành 6 mạng con mà MỖI mạng con có 50 host được không?",
+    "options": [
+      "Có, dùng /27 cho cả 6 mạng",
+      "Có, dùng /26 cho cả 6 mạng",
+      "Không thể, vì 6 mạng cần n = 3 bit, 50 host cần h = 6 bit ⇒ n + h = 9 > 8 bit host gốc của /24",
+      "Có, nếu tắt địa chỉ Broadcast"
+    ],
+    "answer": 2,
+    "explanation": "Điều kiện chia FLSM: n + h ≤ tổng bit host gốc. Ở đây 2³ = 8 ≥ 6 (n=3) và 2⁶ − 2 = 62 ≥ 50 (h=6); tổng n + h = 9 > 8 nên bất khả thi từ 1 mạng /24 (tối đa chỉ chứa 256 IP, trong khi 6×64 = 384 IP)."
+  },
+  {
+    "id": "c2-26",
+    "chapter": 2,
+    "topic": "Subnetting FLSM",
+    "tag": "Tính toán",
+    "prompt": "Địa chỉ 192.168.20.191/26 có gán được cho một máy tính (Host) không?",
+    "options": [
+      "Không, vì đây là địa chỉ Network ID",
+      "Có, đây là địa chỉ host hợp lệ",
+      "Có, miễn là đặt Gateway là .190",
+      "Không, vì đây là địa chỉ Broadcast của mạng con 192.168.20.128/26"
+    ],
+    "answer": 3,
+    "explanation": "/26 có Block Size = 64 → khối 128 chạy từ .128 (Network) đến .191 (Broadcast). Không thể gán địa chỉ Broadcast cho host."
+  },
+  {
+    "id": "c2-27",
+    "chapter": 2,
+    "topic": "Subnetting FLSM",
+    "tag": "Tính toán",
+    "prompt": "Địa chỉ 192.168.20.128/26 có gán được cho một máy tính (Host) không?",
+    "options": [
+      "Có, vì 128 là số chẵn ở giữa dải 0–255",
+      "Không, vì 128 chia hết cho 64 nên đây là địa chỉ Network ID của subnet 192.168.20.128/26",
+      "Có, nếu dùng cùng Switch Layer 2",
+      "Không, vì 128 là địa chỉ Broadcast"
+    ],
+    "answer": 1,
+    "explanation": "Với /26 (Block Size = 64), .128 có toàn bộ 6 bit host bằng 0 → là địa chỉ Network ID, không gán được cho host."
+  },
+  {
+    "id": "c2-28",
+    "chapter": 2,
+    "topic": "Subnetting FLSM",
+    "tag": "Tính toán",
+    "prompt": "Phép toán logic nào thiết bị mạng dùng giữa Địa chỉ IP và Subnet Mask để xác định Địa chỉ mạng (Network ID)?",
+    "options": [
+      "AND từng bit",
+      "XOR từng bit",
+      "OR từng bit",
+      "NOT từng bit"
+    ],
+    "answer": 0,
+    "explanation": "Network ID = IP AND Subnet Mask (1 AND 1 = 1; mọi trường hợp có 0 đều cho 0)."
+  },
+  {
+    "id": "c2-29",
+    "chapter": 2,
+    "topic": "Subnetting FLSM",
+    "tag": "Tính toán",
+    "prompt": "Một phòng ban cần cấp IP cho 110 máy tính (kể cả Default Gateway). Prefix nhỏ gọn nhất đáp ứng đủ là gì?",
+    "options": [
+      "/26 (62 host)",
+      "/25 (126 host)",
+      "/27 (30 host)",
+      "/24 (254 host)"
+    ],
+    "answer": 1,
+    "explanation": "Cần 110 địa chỉ → 2⁶ − 2 = 62 (thiếu), 2⁷ − 2 = 126 (đủ) ⇒ h = 7 → Prefix = 32 − 7 = /25."
+  },
+  {
+    "id": "c2-30",
+    "chapter": 2,
+    "topic": "Subnetting FLSM",
+    "tag": "Tính toán",
+    "prompt": "Một mạng con dùng prefix /29 có Subnet Mask và số lượng địa chỉ host sử dụng được là bao nhiêu?",
+    "options": [
+      "255.255.255.248 — 6 host",
+      "255.255.255.248 — 8 host",
+      "255.255.255.240 — 14 host",
+      "255.255.255.252 — 2 host"
+    ],
+    "answer": 0,
+    "explanation": "/29 còn h = 3 bit host → Block Size = 8, Mask = 256 − 8 = 248 (255.255.255.248), số host dùng được = 2³ − 2 = 6."
+  },
+  {
+    "id": "c2-31",
+    "chapter": 2,
+    "topic": "VLSM",
+    "tag": "Lý thuyết",
+    "prompt": "Nguyên tắc bắt buộc đầu tiên khi phân bổ không gian địa chỉ bằng kỹ thuật VLSM là gì?",
+    "options": [
+      "Bắt đầu từ địa chỉ 255 đi ngược về 0",
+      "Sắp xếp các mạng con theo số lượng host GIẢM DẦN (cấp mạng lớn nhất trước)",
+      "Cấp cho các liên kết WAN /30 trước tiên",
+      "Chia đều mọi phòng ban theo kích thước phòng lớn nhất"
+    ],
+    "answer": 1,
+    "explanation": "Sắp xếp giảm dần theo nhu cầu host đảm bảo địa chỉ bắt đầu (Network ID) của mọi mạng con luôn chia hết cho Block Size của nó, tránh chồng lấn và phân mảnh."
+  },
+  {
+    "id": "c2-32",
+    "chapter": 2,
+    "topic": "VLSM",
+    "tag": "Tính toán",
+    "prompt": "Từ 192.168.1.0/24 chia VLSM cho Phòng A (100 host), Phòng B (50 host), Phòng C (20 host) và 1 link WAN (2 host). Mạng con cấp cho Phòng C sẽ là gì?",
+    "options": [
+      "192.168.1.192/27",
+      "192.168.1.224/27",
+      "192.168.1.192/26",
+      "192.168.1.128/27"
+    ],
+    "answer": 0,
+    "explanation": "A (100 host) → /25: .0–.127; B (50 host) → /26: .128–.191; C (20 host, cần 30) → /27 bắt đầu tiếp tại 192.168.1.192/27 (.192–.223)."
+  },
+  {
+    "id": "c2-33",
+    "chapter": 2,
+    "topic": "VLSM",
+    "tag": "Tính toán",
+    "prompt": "Tiếp nối bài VLSM trên (A: .0/25, B: .128/26, C: .192/27), liên kết WAN (2 host) sẽ nhận dải mạng con nào tiếp theo?",
+    "options": [
+      "192.168.1.223/30",
+      "192.168.1.228/30",
+      "192.168.1.220/30",
+      "192.168.1.224/30 (.224–.227)"
+    ],
+    "answer": 3,
+    "explanation": "Phòng C kết thúc tại .223 → mạng kế tiếp bắt đầu từ .224 (chia hết cho 4), cấp /30 là 192.168.1.224/30 (.224 Network, .225–.226 Host, .227 Broadcast)."
+  },
+  {
+    "id": "c2-34",
+    "chapter": 2,
+    "topic": "VLSM",
+    "tag": "Tình huống",
+    "prompt": "Vì sao không thể gán địa chỉ mạng 192.168.1.32/26 làm một mạng con hợp lệ?",
+    "options": [
+      "Vì 192.168.1.x chỉ dùng cho /24",
+      "Vì /26 không tồn tại trong IPv4",
+      "Vì 32 là số quá nhỏ",
+      "Vì /26 có Block Size = 64 nên Network ID phải là bội số của 64 (0, 64, 128, 192), số 32 không chia hết cho 64"
+    ],
+    "answer": 3,
+    "explanation": "Địa chỉ mạng của một khối /26 bắt buộc 6 bit cuối bằng 0 (bội của 64). Giá trị .32 thực chất là một địa chỉ Host nằm trong mạng 192.168.1.0/26."
+  },
+  {
+    "id": "c2-35",
+    "chapter": 2,
+    "topic": "Classful vs Classless",
+    "tag": "Lý thuyết",
+    "prompt": "Điểm khác biệt cốt lõi khiến các giao thức định tuyến Classless (RIPv2, OSPF, EIGRP) hỗ trợ VLSM còn Classful (RIPv1) thì không là gì?",
+    "options": [
+      "Classful có AD nhỏ hơn Classless",
+      "Classless gửi kèm thông tin Subnet Mask trong các bản tin cập nhật định tuyến, còn Classful không gửi",
+      "Classless chỉ dùng IPv6",
+      "Classless chạy trên cáp quang còn Classful chạy cáp đồng"
+    ],
+    "answer": 1,
+    "explanation": "RIPv1 (Classful) không mang theo Subnet Mask trong gói tin quảng bá nên không thể hiểu các mạng con có độ dài mask khác nhau (VLSM)."
+  },
+  {
+    "id": "c2-36",
+    "chapter": 2,
+    "topic": "Supernetting / CIDR",
+    "tag": "Tính toán",
+    "prompt": "Gộp (Summarize) 4 mạng liền kề 192.168.4.0/24, 192.168.5.0/24, 192.168.6.0/24 và 192.168.7.0/24 thành một tuyến duy nhất sẽ được mạng nào?",
+    "options": [
+      "192.168.4.0/21",
+      "192.168.0.0/22",
+      "192.168.4.0/23",
+      "192.168.4.0/22"
+    ],
+    "answer": 3,
+    "explanation": "4 mạng /24 liên tiếp (2²) giảm prefix đi 2 bit → /22; số 4 chia hết cho 4 nên khớp chính xác 192.168.4.0/22 (Mask 255.255.252.0)."
+  },
+  {
+    "id": "c2-37",
+    "chapter": 2,
+    "topic": "Supernetting / CIDR",
+    "tag": "Tính toán",
+    "prompt": "Tuyến gộp chính xác cho 8 mạng liền kề từ 10.1.16.0/24 đến 10.1.23.0/24 là gì?",
+    "options": [
+      "10.1.16.0/21",
+      "10.1.16.0/23",
+      "10.1.16.0/20",
+      "10.1.16.0/22"
+    ],
+    "answer": 0,
+    "explanation": "8 mạng = 2³ mạng /24 liên tiếp (và 16 chia hết cho 8) → giảm 3 bit: 24 − 3 = /21 ⇒ 10.1.16.0/21 (Mask 255.255.248.0)."
+  },
+  {
+    "id": "c2-38",
+    "chapter": 2,
+    "topic": "Supernetting / CIDR",
+    "tag": "Tình huống",
+    "prompt": "Có thể gộp chính xác 4 mạng 192.168.5.0/24, 192.168.6.0/24, 192.168.7.0/24 và 192.168.8.0/24 thành duy nhất một tuyến 192.168.5.0/22 không?",
+    "options": [
+      "Có, nếu dùng RIPv1",
+      "Không, vì octet bắt đầu là 5 không chia hết cho 4 (các mạng /22 bắt đầu tại 4 và 8 nên 5–8 vắt ngang hai khối /22 khác nhau)",
+      "Có, vì đủ 4 mạng liên tiếp",
+      "Có, nếu đổi thành /23"
+    ],
+    "answer": 1,
+    "explanation": "Muốn gộp 4 mạng /24 thành 1 mạng /22, octet thứ 3 đầu tiên PHẢI là bội của 4 (0, 4, 8, 12...). Dải 5..8 vắt qua khối 4..7 và khối 8..11."
+  },
+  {
+    "id": "c2-39",
+    "chapter": 2,
+    "topic": "IPv6 Cấu trúc",
+    "tag": "Lý thuyết",
+    "prompt": "Địa chỉ IPv6 có độ dài bao nhiêu bit và được biểu diễn như thế nào?",
+    "options": [
+      "48 bit, gồm 6 nhóm Hex",
+      "128 bit, gồm 4 nhóm thập phân ngăn cách bằng dấu chấm",
+      "128 bit, gồm 8 nhóm × 4 chữ số thập lục phân (Hex) ngăn cách bằng dấu hai chấm (:)",
+      "64 bit, gồm 4 nhóm thập phân"
+    ],
+    "answer": 2,
+    "explanation": "IPv6 dài 128 bit (2¹²⁸ ≈ 3.4×10³⁸ địa chỉ), chia thành 8 nhóm 16-bit (mỗi nhóm 4 ký tự Hex)."
+  },
+  {
+    "id": "c2-40",
+    "chapter": 2,
+    "topic": "IPv6 Cấu trúc",
+    "tag": "Lý thuyết",
+    "prompt": "Điểm khác biệt nổi bật giữa IPv6 và IPv4 về cách truyền thông quảng bá và chuyển dịch địa chỉ là gì?",
+    "options": [
+      "IPv6 không còn địa chỉ Broadcast (thay bằng Multicast/Anycast) và không cần dùng NAT nhờ không gian địa chỉ khổng lồ",
+      "IPv6 vẫn bắt buộc dùng NAT và Broadcast như IPv4",
+      "IPv6 có kích thước Header thay đổi phức tạp hơn IPv4",
+      "IPv6 không hỗ trợ địa chỉ Unicast"
+    ],
+    "answer": 0,
+    "explanation": "IPv6 bỏ hoàn toàn Broadcast (dùng Multicast thay thế), loại bỏ nhu cầu NAT và dùng Header cố định 40 byte tối ưu xử lý ở Router."
+  },
+  {
+    "id": "c2-41",
+    "chapter": 2,
+    "topic": "IPv6 Cấu trúc",
+    "tag": "Lý thuyết",
+    "prompt": "Trong một địa chỉ IPv6 Global Unicast chuẩn (/64), 128 bit thường được phân chia thành những phần nào?",
+    "options": [
+      "96 bit Prefix + 32 bit MAC",
+      "48 bit Global Routing Prefix + 16 bit Subnet ID + 64 bit Interface ID",
+      "32 bit Network + 96 bit Host",
+      "64 bit Global Routing Prefix + 64 bit Subnet ID"
+    ],
+    "answer": 1,
+    "explanation": "Cấu trúc kinh điển của IPv6 Global Unicast: 48 bit Global Routing Prefix + 16 bit Subnet ID (= 64 bit Network Prefix) + 64 bit Interface ID."
+  },
+  {
+    "id": "c2-42",
+    "chapter": 2,
+    "topic": "IPv6 Rút gọn",
+    "tag": "Tính toán",
+    "prompt": "Dạng rút gọn đúng chuẩn nhất của địa chỉ IPv6 2001:0db8:0000:0000:0000:ff00:0042:8329 là gì?",
+    "options": [
+      "2001:0db8::ff00:42:8329",
+      "2001:db8::ff00:42:8329",
+      "2001:db8:0::ff00:42:8329",
+      "2001:db8::ff:42:8329"
+    ],
+    "answer": 1,
+    "explanation": "Bỏ 0 đầu mỗi nhóm (0db8→db8, 0042→42; GIỮ nguyên 00 ở cuối ff00!) và thay 3 nhóm 0000 liên tiếp bằng :: → 2001:db8::ff00:42:8329."
+  },
+  {
+    "id": "c2-43",
+    "chapter": 2,
+    "topic": "IPv6 Rút gọn",
+    "tag": "Tính toán",
+    "prompt": "Rút gọn địa chỉ IPv6 fe80:0000:0000:0000:020c:29ff:fe1a:00b0 thành dạng ngắn gọn nhất:",
+    "options": [
+      "fe8::20c:29ff:fe1a:b",
+      "fe80::20c:29ff:fe1a:b0",
+      "fe80:0::20c:29ff:fe1a:b0",
+      "fe80::2c:29ff:fe1a:b0"
+    ],
+    "answer": 1,
+    "explanation": "Chỉ bỏ số 0 ĐỨNG ĐẦU mỗi nhóm: 020c→20c (giữ 0 giữa), 00b0→b0 (giữ 0 cuối), fe80 giữ nguyên 0 cuối; 3 nhóm 0000 thành :: → fe80::20c:29ff:fe1a:b0."
+  },
+  {
+    "id": "c2-44",
+    "chapter": 2,
+    "topic": "IPv6 Rút gọn",
+    "tag": "Tình huống",
+    "prompt": "Vì sao cách viết IPv6 `2001:db8::1::5` là KHÔNG HỢP LỆ?",
+    "options": [
+      "Vì thiếu prefix /64",
+      "Vì thiếu số 0 đứng đầu",
+      "Vì IPv6 không cho phép chữ cái d và b",
+      "Vì ký hiệu :: chỉ được phép xuất hiện TỐI ĐA 1 LẦN trong một địa chỉ IPv6 (xuất hiện 2 lần sẽ không biết mỗi chỗ có bao nhiêu nhóm 0)"
+    ],
+    "answer": 3,
+    "explanation": "Nếu có 2 dấu :: sẽ không thể khôi phục chính xác số lượng nhóm 0000 bị rút gọn ở từng vị trí, nên chuẩn cấm tuyệt đối dùng :: quá 1 lần."
+  },
+  {
+    "id": "c2-45",
+    "chapter": 2,
+    "topic": "IPv6 Rút gọn",
+    "tag": "Tính toán",
+    "prompt": "Dạng đầy đủ (khai triển 8 nhóm) của địa chỉ IPv6 `2001:db8:0:a00::1` là gì?",
+    "options": [
+      "2001:0db8:0000:000a:0000:0000:0000:0001",
+      "2001:0db8:0000:a000:0000:0000:0000:0001",
+      "2001:0db8:0000:0a00:0000:0000:0000:0001",
+      "2001:0db8:0000:0a00:0000:0000:0001"
+    ],
+    "answer": 2,
+    "explanation": "Địa chỉ có sẵn 5 nhóm (2001, db8, 0, a00, 1) → dấu :: đại diện cho 8 − 5 = 3 nhóm 0000; nhóm a00 bù 0 vào bên trái thành 0a00."
+  },
+  {
+    "id": "c2-46",
+    "chapter": 2,
+    "topic": "IPv6 EUI-64",
+    "tag": "Tính toán",
+    "prompt": "Áp dụng thuật toán EUI-64 cho địa chỉ MAC `00:1A:2B:3C:4D:5E`, phần Interface ID 64-bit thu được là gì?",
+    "options": [
+      "001a:2bff:fe3c:4d5e",
+      "021a:2bfe:ff3c:4d5e",
+      "011a:2bff:fe3c:4d5e",
+      "21a:2bff:fe3c:4d5e (021a:2bff:fe3c:4d5e)"
+    ],
+    "answer": 3,
+    "explanation": "B1: Tách đôi & chèn FFFE → 001A:2BFF:FE3C:4D5E. B2: Đảo bit thứ 7 (trọng số 2) của byte đầu 00₁₆ (0000 0000₂ → 0000 0010₂ = 02₁₆) → 021a:2bff:fe3c:4d5e = 21a:2bff:fe3c:4d5e."
+  },
+  {
+    "id": "c2-47",
+    "chapter": 2,
+    "topic": "IPv6 EUI-64",
+    "tag": "Tính toán",
+    "prompt": "Cho địa chỉ MAC `5C:26:0A:11:22:33`. Sau khi chèn FFFE và đảo bit thứ 7 (U/L) theo EUI-64, byte đầu tiên `5C` sẽ biến đổi thành giá trị Hex nào?",
+    "options": [
+      "5A",
+      "5E",
+      "5D",
+      "7C"
+    ],
+    "answer": 1,
+    "explanation": "C₁₆ = 1100₂; bit thứ 7 (trọng số 2 từ phải sang) đang là 0 → đảo thành 1 → 1110₂ = E₁₆ ⇒ 5C → 5E (Mẹo: 5C XOR 02 = 5E)."
+  },
+  {
+    "id": "c2-48",
+    "chapter": 2,
+    "topic": "IPv6 EUI-64",
+    "tag": "Tính toán",
+    "prompt": "Cho địa chỉ MAC `AA:BB:CC:11:22:33`. Kết quả Interface ID 64-bit tạo bởi EUI-64 là gì?",
+    "options": [
+      "abbb:ccff:fe11:2233",
+      "a8bb:ccff:fe11:2233",
+      "acbb:ccff:fe11:2233",
+      "aabb:ccff:fe11:2233"
+    ],
+    "answer": 1,
+    "explanation": "Byte đầu AA₁₆ có chữ số thứ hai là A = 1010₂ (bit trọng số 2 đang là 1) → đảo thành 0 → 1000₂ = 8 ⇒ AA → A8. Kết quả: a8bb:ccff:fe11:2233."
+  },
+  {
+    "id": "c2-49",
+    "chapter": 2,
+    "topic": "Phân loại IPv6",
+    "tag": "Lý thuyết",
+    "prompt": "Ghép đúng prefix IPv6 tương ứng với 3 loại địa chỉ: Global Unicast, Link-Local và Unique Local (ULA):",
+    "options": [
+      "Global: FE80::/10 · Link-Local: 2000::/3 · ULA: FC00::/7",
+      "Global: FF00::/8 · Link-Local: FE80::/10 · ULA: 2000::/3",
+      "Global: FC00::/7 · Link-Local: ::1/128 · ULA: FE80::/10",
+      "Global: 2000::/3 · Link-Local: FE80::/10 · ULA: FC00::/7"
+    ],
+    "answer": 3,
+    "explanation": "Global Unicast (Public): 2000::/3; Link-Local (nội bộ liên kết, không qua Router): FE80::/10; Unique Local (Private): FC00::/7."
+  },
+  {
+    "id": "c2-50",
+    "chapter": 2,
+    "topic": "Phân loại IPv6",
+    "tag": "Lý thuyết",
+    "prompt": "Trong IPv6, địa chỉ Loopback (tương đương 127.0.0.1) và tiền tố địa chỉ Multicast lần lượt là gì?",
+    "options": [
+      "::1/128 và FC00::/7",
+      "::/128 và FE80::/10",
+      "::1/128 và FF00::/8",
+      "2001::1 và 224::/4"
+    ],
+    "answer": 2,
+    "explanation": "::1/128 là Loopback; ::/128 là Unspecified (0.0.0.0); FF00::/8 là toàn bộ dải Multicast IPv6."
+  },
+  {
+    "id": "c2-51",
+    "chapter": 2,
+    "topic": "Phân loại IPv6",
+    "tag": "Lý thuyết",
+    "prompt": "Trong IPv6, loại địa chỉ nào được gán chung cho nhiều máy chủ đặt ở các vị trí khác nhau để gói tin tự động được định tuyến tới máy chủ GẦN NHẤT?",
+    "options": [
+      "Unicast",
+      "Link-Local",
+      "Multicast",
+      "Anycast"
+    ],
+    "answer": 3,
+    "explanation": "Anycast lấy từ không gian Unicast và gán cho nhiều nút; Router tự chuyển gói tới nút có khoảng cách định tuyến gần nhất (hay dùng cho DNS Root Server, CDN)."
+  },
+  {
+    "id": "c3-01",
+    "chapter": 3,
+    "topic": "Nguyên lý định tuyến",
+    "tag": "Lý thuyết",
+    "prompt": "Khi Router nhận được gói tin có địa chỉ IP đích KHÔNG khớp bất kỳ tuyến nào trong bảng định tuyến (và không có Default Route), Router sẽ làm gì?",
+    "options": [
+      "Chuyển về cho Switch Layer 2 tự xử lý",
+      "Gửi ARP Broadcast để tìm IP đích",
+      "Hủy gói tin (Drop) và gửi lại thông báo ICMP Destination Unreachable về nguồn",
+      "Flood gói tin ra tất cả các cổng trừ cổng nhận"
+    ],
+    "answer": 2,
+    "explanation": "Khác với Switch (Flood khi gặp MAC lạ), Router sẽ hủy gói không có đường đi và báo lỗi ICMP Destination Unreachable."
+  },
+  {
+    "id": "c3-02",
+    "chapter": 3,
+    "topic": "Nguyên lý định tuyến",
+    "tag": "Lý thuyết",
+    "prompt": "Trong quá trình Router chuyển tiếp gói tin, trường TTL (Time To Live) trong Header IP giảm đi 1 ở mỗi chặng để làm gì? Khi TTL giảm về 0 điều gì xảy ra?",
+    "options": [
+      "Để mã hóa gói tin; TTL=0 thì tăng lại thành 64",
+      "Để đếm số Switch đã đi qua; TTL=0 thì Flood ra mọi cổng",
+      "Để chống vòng lặp gói tin ở lớp 3; TTL=0 thì Router hủy gói và gửi ICMP Time Exceeded về nguồn",
+      "Để tính chi phí đường đi OSPF"
+    ],
+    "answer": 2,
+    "explanation": "TTL ngăn gói tin IP chạy vòng lặp vô tận ở lớp 3. Khi TTL về 0, Router hủy gói và trả bản tin ICMP Time Exceeded (cơ sở hoạt động của lệnh traceroute)."
+  },
+  {
+    "id": "c3-03",
+    "chapter": 3,
+    "topic": "Bảng định tuyến",
+    "tag": "Lý thuyết",
+    "prompt": "Trong kết quả lệnh `show ip route` trên Router Cisco, các ký hiệu `C`, `L`, `S*`, `O`, `R`, `D` lần lượt biểu thị điều gì?",
+    "options": [
+      "Connected, Loopback, Static, OSPF, Redirect, Default",
+      "Cisco, LAN, Summary, Open, Router, Dynamic",
+      "Core, Link, Switch, OSPF, RIP, DHCP",
+      "Connected, Local, Default Static, OSPF, RIP, EIGRP"
+    ],
+    "answer": 3,
+    "explanation": "C = Connected, L = Local (/32 của cổng), S* = Static Candidate Default, O = OSPF, R = RIP, D = EIGRP (Dual), B = BGP."
+  },
+  {
+    "id": "c3-04",
+    "chapter": 3,
+    "topic": "Longest Prefix Match",
+    "tag": "Tình huống",
+    "prompt": "Bảng định tuyến của R1 có 4 tuyến: `S* 0.0.0.0/0` (AD 1), `S 172.16.0.0/16` (AD 1), `O 172.16.10.0/24` (AD 110) và `R 172.16.10.0/26` (AD 120). Gói tin có IP đích `172.16.10.25` sẽ đi theo tuyến nào?",
+    "options": [
+      "S 172.16.0.0/16 (vì AD = 1 nhỏ nhất)",
+      "R 172.16.10.0/26 (vì khớp 26 bit dài nhất — Longest Prefix Match)",
+      "O 172.16.10.0/24",
+      "S* 0.0.0.0/0"
+    ],
+    "answer": 1,
+    "explanation": "Bẫy cực hay ra thi! Khi CHUYỂN GÓI TIN, Longest Prefix Match luôn thắng tuyệt đối bất kể AD hay Metric. 172.16.10.25 nằm trong .0/26 (.0–.63) khớp 26 bit dài nhất nên chọn tuyến RIP /26."
+  },
+  {
+    "id": "c3-05",
+    "chapter": 3,
+    "topic": "Longest Prefix Match",
+    "tag": "Tình huống",
+    "prompt": "Nếu gói tin có IP đích `172.16.10.100` đến cùng Router R1 ở câu trên (`0.0.0.0/0`, `172.16.0.0/16`, `172.16.10.0/24`, `172.16.10.0/26`), tuyến nào được chọn?",
+    "options": [
+      "R 172.16.10.0/26",
+      "S 172.16.0.0/16",
+      "O 172.16.10.0/24",
+      "S* 0.0.0.0/0"
+    ],
+    "answer": 2,
+    "explanation": "172.16.10.100 KHÔNG nằm trong 172.16.10.0/26 (.0–.63), nên tuyến khớp dài nhất tiếp theo là O 172.16.10.0/24 (khớp 24 bit)."
+  },
+  {
+    "id": "c3-06",
+    "chapter": 3,
+    "topic": "AD & Metric",
+    "tag": "Tình huống",
+    "prompt": "Router R1 học được CÙNG MỘT mạng đích `10.5.0.0/24` từ ba nguồn: Static Route, OSPFv2 và RIPv2. Tuyến nào sẽ được nạp vào bảng định tuyến?",
+    "options": [
+      "Static Route (AD = 1)",
+      "Cả ba tuyến cùng chạy cân bằng tải ECMP",
+      "OSPFv2 (AD = 110)",
+      "RIPv2 (AD = 120)"
+    ],
+    "answer": 0,
+    "explanation": "Khi nhiều nguồn quảng bá CÙNG mạng đích và CÙNG prefix, Router chọn nguồn có Administrative Distance (AD) nhỏ nhất: Static (1) < OSPF (110) < RIP (120)."
+  },
+  {
+    "id": "c3-07",
+    "chapter": 3,
+    "topic": "AD & Metric",
+    "tag": "Lý thuyết",
+    "prompt": "Thứ tự giá trị AD (Administrative Distance) mặc định từ đáng tin cậy nhất đến ít tin cậy nhất của các giao thức sau là gì?",
+    "options": [
+      "Static (0) < Connected (1) < RIP (90) < OSPF (110) < EIGRP (120)",
+      "Connected (0) < Static (1) < OSPF (90) < EIGRP (110) < RIP (120) < eBGP (200)",
+      "Connected (0) < Static (1) < eBGP (20) < EIGRP nội bộ (90) < OSPF (110) < RIP (120)",
+      "RIP (15) < eBGP (20) < OSPF (110) < EIGRP (170) < Static (1)"
+    ],
+    "answer": 2,
+    "explanation": "Bảng AD chuẩn Cisco: Connected 0, Static 1, EIGRP Summary 5, eBGP 20, EIGRP nội bộ 90, OSPF 110, IS-IS 115, RIP 120, EIGRP ngoại 170, iBGP 200, Không tin cậy 255."
+  },
+  {
+    "id": "c3-08",
+    "chapter": 3,
+    "topic": "AD & Metric",
+    "tag": "Lý thuyết",
+    "prompt": "Khi một giao thức định tuyến (như OSPF) tìm thấy hai đường đi khác nhau tới cùng mạng đích có CÙNG giá trị AD và CÙNG Metric, Router xử lý thế nào?",
+    "options": [
+      "Báo lỗi vòng lặp và hủy cả hai tuyến",
+      "Đưa cả hai vào bảng định tuyến để cân bằng tải (ECMP – Equal-Cost Multi-Path)",
+      "Tự động tăng AD của tuyến thứ hai lên 255",
+      "Chỉ chọn đường có IP Next-Hop lớn hơn"
+    ],
+    "answer": 1,
+    "explanation": "ECMP cho phép Router tận dụng đồng thời nhiều đường đi có chi phí ngang nhau tới cùng đích."
+  },
+  {
+    "id": "c3-09",
+    "chapter": 3,
+    "topic": "Định tuyến tĩnh",
+    "tag": "Lệnh CLI",
+    "prompt": "Lệnh nào trên Router Cisco dùng để cấu hình Default Static Route đẩy mọi lưu lượng chưa rõ đích tới Next-Hop `203.0.113.1`?",
+    "options": [
+      "route add default 203.0.113.1",
+      "ip route 255.255.255.255 0.0.0.0 203.0.113.1",
+      "ip default-network 203.0.113.1",
+      "ip route 0.0.0.0 0.0.0.0 203.0.113.1"
+    ],
+    "answer": 3,
+    "explanation": "Cú pháp Default Static Route chuẩn Cisco IOS là `ip route 0.0.0.0 0.0.0.0 <next-hop | exit-interface>`."
+  },
+  {
+    "id": "c3-10",
+    "chapter": 3,
+    "topic": "Định tuyến tĩnh",
+    "tag": "Tình huống",
+    "prompt": "Một mạng chạy tuyến chính qua OSPF (AD 110). Quản trị viên muốn cấu hình một Floating Static Route dự phòng chỉ tự kích hoạt khi đường OSPF bị đứt. Giá trị AD cần gắn sau lệnh `ip route` phải là bao nhiêu?",
+    "options": [
+      "AD > 110 (ví dụ 120 hoặc 130)",
+      "AD = 90",
+      "AD = 0",
+      "AD = 1 (mặc định)"
+    ],
+    "answer": 0,
+    "explanation": "Floating Static Route phải có AD lớn hơn AD của tuyến chính (ở đây > 110) để ẩn ở trạng thái chờ và tự hiện lên bảng định tuyến khi tuyến OSPF mất."
+  },
+  {
+    "id": "c3-11",
+    "chapter": 3,
+    "topic": "Bộ nhớ Router & CLI",
+    "tag": "Lý thuyết",
+    "prompt": "Trên Router Cisco, tệp cấu hình đang chạy (`running-config`) và tệp cấu hình khởi động (`startup-config`) lần lượt được lưu trong bộ nhớ nào?",
+    "options": [
+      "Flash và RAM",
+      "ROM và Flash",
+      "RAM (mất khi tắt điện) và NVRAM (không mất khi tắt điện)",
+      "NVRAM và ROM"
+    ],
+    "answer": 2,
+    "explanation": "RAM lưu running-config, bảng định tuyến, bảng ARP (mất khi mất điện); NVRAM lưu startup-config; Flash lưu Cisco IOS; ROM lưu POST/ROMMON."
+  },
+  {
+    "id": "c3-12",
+    "chapter": 3,
+    "topic": "Bộ nhớ Router & CLI",
+    "tag": "Lệnh CLI",
+    "prompt": "Trên Cisco IOS, lệnh nào dùng để lưu cấu hình đang chạy từ RAM sang NVRAM để không bị mất khi khởi động lại thiết bị?",
+    "options": [
+      "reload save",
+      "save config",
+      "copy startup-config running-config",
+      "copy running-config startup-config (hoặc write memory)"
+    ],
+    "answer": 3,
+    "explanation": "`copy running-config startup-config` (viết tắt `copy run start` hoặc `wr`) ghi cấu hình hiện tại vào NVRAM."
+  },
+  {
+    "id": "c3-13",
+    "chapter": 3,
+    "topic": "Bộ nhớ Router & CLI",
+    "tag": "Lệnh CLI",
+    "prompt": "Trong chế độ cấu hình toàn cục `Router(config)#`, tổ hợp phím nào ngắt quá trình tra DNS khi lỡ gõ sai lệnh, và từ khóa nào cho phép chạy lệnh `show` mà không cần thoát ra `Router#`?",
+    "options": [
+      "Alt+F4 và sudo",
+      "Ctrl+Shift+6 và tiền tố `do` (ví dụ `do show ip route`)",
+      "Ctrl+Z và exec",
+      "Ctrl+C và run"
+    ],
+    "answer": 1,
+    "explanation": "`Ctrl+Shift+6` hủy truy vấn DNS/ping đang treo (nên gõ `no ip domain-lookup` từ đầu); từ khóa `do` giúp thực thi lệnh Privileged EXEC ngay trong chế độ Config."
+  },
+  {
+    "id": "c3-14",
+    "chapter": 3,
+    "topic": "IGP / EGP & BGP",
+    "tag": "Lý thuyết",
+    "prompt": "Giao thức định tuyến nào thuộc nhóm EGP (Path Vector), chạy giữa các Hệ tự trị (AS) khác nhau trên Internet, sử dụng TCP port 179 và thuộc tính `AS_PATH` để chống vòng lặp?",
+    "options": [
+      "BGP-4",
+      "RIPv2",
+      "OSPFv2",
+      "EIGRP"
+    ],
+    "answer": 0,
+    "explanation": "BGP-4 (Border Gateway Protocol) là giao thức EGP chuẩn của Internet, thuộc loại Path Vector, dùng TCP 179 và kiểm tra `AS_PATH` để tránh vòng lặp liên AS."
+  },
+  {
+    "id": "c3-15",
+    "chapter": 3,
+    "topic": "IGP / EGP & BGP",
+    "tag": "Lý thuyết",
+    "prompt": "Phân loại đúng nhóm thuật toán của 3 giao thức IGP phổ biến: RIP, OSPF và EIGRP lần lượt là gì?",
+    "options": [
+      "Cả ba đều là Link-State",
+      "Distance Vector · Link-State · Advanced Distance Vector (Hybrid)",
+      "Link-State · Distance Vector · Path Vector",
+      "Path Vector · Distance Vector · Link-State"
+    ],
+    "answer": 1,
+    "explanation": "RIP = Distance Vector; OSPF & IS-IS = Link-State; EIGRP = Advanced Distance Vector (thường gọi là Hybrid)."
+  },
+  {
+    "id": "c3-16",
+    "chapter": 3,
+    "topic": "RIPv1 & RIPv2",
+    "tag": "Lý thuyết",
+    "prompt": "Giao thức RIP sử dụng giao thức tầng giao vận, số cổng và giới hạn số bước nhảy (Hop Count) tối đa hợp lệ là bao nhiêu?",
+    "options": [
+      "UDP 89 — tối đa 255 hop",
+      "TCP 520 — tối đa 16 hop",
+      "UDP 520 — tối đa 15 hop (16 = không thể tới được)",
+      "TCP 179 — không giới hạn hop"
+    ],
+    "answer": 2,
+    "explanation": "RIP chạy trên UDP port 520; Metric là Hop Count tối đa 15 hop, giá trị 16 nghĩa là đích không thể tới được (unreachable)."
+  },
+  {
+    "id": "c3-17",
+    "chapter": 3,
+    "topic": "RIPv1 & RIPv2",
+    "tag": "Lý thuyết",
+    "prompt": "Điểm nâng cấp quan trọng của RIPv2 so với RIPv1 là gì?",
+    "options": [
+      "Nâng giới hạn tối đa từ 15 lên 255 hop",
+      "Giảm AD từ 120 xuống 90",
+      "Hỗ trợ Classless (VLSM/CIDR), gửi Multicast 224.0.0.9 và hỗ trợ xác thực MD5",
+      "Chuyển sang thuật toán Dijkstra như OSPF"
+    ],
+    "answer": 2,
+    "explanation": "RIPv1 là Classful, gửi Broadcast 255.255.255.255 và không xác thực; RIPv2 là Classless, gửi Multicast 224.0.0.9 và hỗ trợ xác thực plaintext/MD5."
+  },
+  {
+    "id": "c3-18",
+    "chapter": 3,
+    "topic": "RIPv1 & RIPv2",
+    "tag": "Lý thuyết",
+    "prompt": "Bốn bộ đếm thời gian (Timers) mặc định của RIP (Update · Invalid · Holddown · Flush) lần lượt là bao nhiêu giây?",
+    "options": [
+      "2s · 15s · 15s · 20s",
+      "15s · 30s · 60s · 120s",
+      "30s · 180s · 180s · 240s",
+      "10s · 40s · 40s · 60s"
+    ],
+    "answer": 2,
+    "explanation": "RIP gửi Update mỗi 30s; sau 180s không thấy cập nhật đánh dấu Invalid; giữ trạng thái Holddown 180s; và xóa hẳn khỏi bảng ở mốc Flush 240s."
+  },
+  {
+    "id": "c3-19",
+    "chapter": 3,
+    "topic": "RIPv1 & RIPv2",
+    "tag": "Lý thuyết",
+    "prompt": "Cơ chế chống vòng lặp nào của RIP quy định: \"Router không được quảng bá thông tin về một mạng ngược trở ra chính cổng mà nó vừa học được mạng đó\"?",
+    "options": [
+      "Triggered Update",
+      "Holddown Timer",
+      "Split Horizon",
+      "Route Poisoning"
+    ],
+    "answer": 2,
+    "explanation": "Split Horizon cấm quảng bá tuyến ngược lại cổng đã học nó, giúp cắt vòng lặp định tuyến 2 bước giữa các router láng giềng."
+  },
+  {
+    "id": "c3-20",
+    "chapter": 3,
+    "topic": "RIPv1 & RIPv2",
+    "tag": "Lý thuyết",
+    "prompt": "Trong RIP, khi một mạng trực tiếp bị đứt, Router ngay lập tức quảng bá mạng đó với Metric = 16 thay vì âm thầm xóa đi. Cơ chế này gọi là gì?",
+    "options": [
+      "Auto-summary",
+      "Route Poisoning (Đầu độc tuyến)",
+      "Passive Interface",
+      "Split Horizon"
+    ],
+    "answer": 1,
+    "explanation": "Route Poisoning gắn metric = 16 (vô cực) báo cho láng giềng biết ngay mạng đã hỏng; láng giềng phản hồi lại metric 16 gọi là Poison Reverse."
+  },
+  {
+    "id": "c3-21",
+    "chapter": 3,
+    "topic": "RIPv1 & RIPv2",
+    "tag": "Lệnh CLI",
+    "prompt": "Khi cấu hình RIPv2 cho mạng có dùng VLSM hoặc các mạng con không liên tục, lệnh nào BẮT BUỘC phải cấu hình trong `router rip`?",
+    "options": [
+      "default-metric 16",
+      "no auto-summary",
+      "ip routing off",
+      "auto-summary"
+    ],
+    "answer": 1,
+    "explanation": "Mặc định RIPv2 vẫn tự động tóm tắt về ranh giới lớp mạng (auto-summary); phải gõ `no auto-summary` để quảng bá chính xác subnet mask của VLSM."
+  },
+  {
+    "id": "c3-22",
+    "chapter": 3,
+    "topic": "RIPv1 & RIPv2",
+    "tag": "Lệnh CLI",
+    "prompt": "Lệnh `passive-interface g0/0` trong cấu hình RIP hoặc OSPF có tác dụng gì?",
+    "options": [
+      "Biến cổng g0/0 thành tuyến mặc định 0.0.0.0/0",
+      "Ngăn không gửi bản tin cập nhật định tuyến ra cổng nối về LAN người dùng, nhưng vẫn quảng bá mạng của cổng đó cho các router khác",
+      "Xóa mật khẩu MD5 trên cổng g0/0",
+      "Tắt hoàn toàn cổng g0/0 giống lệnh shutdown"
+    ],
+    "answer": 1,
+    "explanation": "`passive-interface` vừa tiết kiệm băng thông LAN vừa tăng bảo mật (tránh kẻ tấn công nghe lén/giả mạo bản tin định tuyến từ phía người dùng)."
+  },
+  {
+    "id": "c3-23",
+    "chapter": 3,
+    "topic": "OSPFv2",
+    "tag": "Lý thuyết",
+    "prompt": "Giao thức OSPFv2 sử dụng thuật toán nào để tính cây đường đi ngắn nhất từ cơ sở dữ liệu trạng thái liên kết (LSDB)?",
+    "options": [
+      "Diffie-Hellman",
+      "DUAL",
+      "Bellman-Ford",
+      "Dijkstra (SPF – Shortest Path First)"
+    ],
+    "answer": 3,
+    "explanation": "OSPF là giao thức Link-State: mọi router trong cùng Area đồng bộ chung LSDB và tự chạy thuật toán SPF (Dijkstra) tính đường đi ngắn nhất không lặp."
+  },
+  {
+    "id": "c3-24",
+    "chapter": 3,
+    "topic": "OSPFv2",
+    "tag": "Tính toán",
+    "prompt": "Mặc định Reference Bandwidth của OSPFv2 trên Cisco là 100 Mbps (`Cost = RefBW / BW`). Nếu không chỉnh lại, Cost của các cổng 100 Mbps, 1 Gbps và 10 Gbps sẽ lần lượt là bao nhiêu?",
+    "options": [
+      "10 · 1 · 0.1",
+      "19 · 4 · 2",
+      "1 · 1 · 1 (vì Cost OSPF tối thiểu là 1 nên không phân biệt được cổng 100M và 10G!)",
+      "100 · 10 · 1"
+    ],
+    "answer": 2,
+    "explanation": "Cost OSPF là số nguyên ≥ 1 nên với RefBW mặc định 100 Mbps, cổng 100M, 1G và 10G đều bị làm tròn thành 1! Cần chạy `auto-cost reference-bandwidth 10000` (hoặc cao hơn) trên MỌI router."
+  },
+  {
+    "id": "c3-25",
+    "chapter": 3,
+    "topic": "OSPFv2",
+    "tag": "Lý thuyết",
+    "prompt": "Thứ tự ưu tiên từ cao xuống thấp để Router chọn OSPF Router-ID là gì?",
+    "options": [
+      "Priority cao nhất → Process ID nhỏ nhất",
+      "Địa chỉ MAC nhỏ nhất → IP cổng G0/0",
+      "IP cổng vật lý cao nhất → IP Loopback cao nhất → lệnh `router-id`",
+      "Lệnh cấu hình thủ công `router-id` → IP cao nhất trên cổng Loopback đang up → IP cao nhất trên cổng vật lý đang up/up"
+    ],
+    "answer": 3,
+    "explanation": "Ưu tiên chọn Router-ID: (1) Lệnh `router-id` thủ công → (2) IP cao nhất của Loopback → (3) IP cao nhất của cổng vật lý đang hoạt động."
+  },
+  {
+    "id": "c3-26",
+    "chapter": 3,
+    "topic": "OSPFv2",
+    "tag": "Lý thuyết",
+    "prompt": "Trong kiến trúc OSPF đa vùng (Multi-Area), mọi vùng bình thường đều phải kết nối tới vùng xương sống (Backbone) có số hiệu là bao nhiêu?",
+    "options": [
+      "Area 110",
+      "Area 1",
+      "Area 0",
+      "Area 255"
+    ],
+    "answer": 2,
+    "explanation": "Area 0 là Backbone Area bắt buộc của OSPF; mọi lưu lượng liên vùng đều đi qua Area 0 để chống vòng lặp định tuyến."
+  },
+  {
+    "id": "c3-27",
+    "chapter": 3,
+    "topic": "OSPFv2",
+    "tag": "Lý thuyết",
+    "prompt": "Năm (5) loại gói tin chính thức của giao thức OSPFv2 gồm những gói nào?",
+    "options": [
+      "Hello, DBD (Database Description), LSR (Link-State Request), LSU (Link-State Update), LSAck",
+      "Discover, Offer, Request, ACK, Release",
+      "SYN, SYN-ACK, ACK, FIN, RST",
+      "Query, Reply, Update, Hello, Ack"
+    ],
+    "answer": 0,
+    "explanation": "OSPF chạy trực tiếp trên IP (Protocol 89) và tự đảm bảo tin cậy nhờ 5 gói: Hello, DBD, LSR, LSU và LSAck."
+  },
+  {
+    "id": "c3-28",
+    "chapter": 3,
+    "topic": "OSPFv2",
+    "tag": "Lý thuyết",
+    "prompt": "Thứ tự đúng của 7 trạng thái thiết lập quan hệ láng giềng OSPFv2 là gì?",
+    "options": [
+      "Init → Down → Loading → Exchange → 2-Way → Full",
+      "Down → 2-Way → Init → Exchange → ExStart → Loading → Full",
+      "Blocking → Listening → Learning → Forwarding → Full",
+      "Down → Init → 2-Way → ExStart → Exchange → Loading → Full"
+    ],
+    "answer": 3,
+    "explanation": "7 trạng thái OSPF: Down → Init → 2-Way (bầu DR/BDR tại đây) → ExStart → Exchange (trao đổi DBD) → Loading (LSR/LSU) → Full."
+  },
+  {
+    "id": "c3-29",
+    "chapter": 3,
+    "topic": "OSPFv2",
+    "tag": "Lý thuyết",
+    "prompt": "Trên mạng Ethernet (Broadcast), thời gian Hello Timer và Dead Timer mặc định của OSPFv2 là bao nhiêu?",
+    "options": [
+      "Hello 2s · Dead 20s",
+      "Hello 10s · Dead 40s",
+      "Hello 5s · Dead 15s",
+      "Hello 30s · Dead 180s"
+    ],
+    "answer": 1,
+    "explanation": "Trên mạng Broadcast/Point-to-Point, OSPF gửi Hello mỗi 10 giây và Dead Timer bằng 4 lần Hello = 40 giây (cả hai đầu phải khớp nhau mới lên láng giềng!)."
+  },
+  {
+    "id": "c3-30",
+    "chapter": 3,
+    "topic": "OSPFv2",
+    "tag": "Tình huống",
+    "prompt": "Trong mạng LAN có 4 Router chạy OSPF (R1 là DR, R2 là BDR, R3 và R4 là DROTHER). Trạng thái láng giềng giữa R3 và R4 sẽ dừng ở trạng thái nào?",
+    "options": [
+      "ExStart",
+      "Down (báo lỗi cấu hình)",
+      "2-Way (hoàn toàn bình thường vì DROTHER chỉ lên Full với DR và BDR)",
+      "Init"
+    ],
+    "answer": 2,
+    "explanation": "Đây là câu bẫy OSPF kinh điển: Hai router DROTHER chỉ thiết lập tới trạng thái `2-Way` với nhau để giảm số phiên đồng bộ LSDB, cả hai chỉ lên `Full` với DR và BDR."
+  },
+  {
+    "id": "c3-31",
+    "chapter": 3,
+    "topic": "OSPFv2",
+    "tag": "Tình huống",
+    "prompt": "Router R1 đang làm DR (Priority = 1). Quản trị viên nối thêm Router R5 vào cùng mạng LAN và đặt Priority = 200. Điều gì sẽ xảy ra ngay lập tức?",
+    "options": [
+      "Mạng OSPF bị sập do xung đột Priority",
+      "Cả R1 và R5 cùng làm DR",
+      "R5 lập tức chiếm quyền trở thành DR mới",
+      "R1 vẫn tiếp tục giữ vai trò DR vì quá trình bầu DR/BDR của OSPF KHÔNG chiếm quyền (non-preemptive), trừ khi khởi động lại tiến trình OSPF (`clear ip ospf process`)"
+    ],
+    "answer": 3,
+    "explanation": "Bầu DR/BDR của OSPF là non-preemptive (không cướp ngôi khi DR/BDR hiện tại vẫn còn sống) để tránh xáo trộn mạng."
+  },
+  {
+    "id": "c3-32",
+    "chapter": 3,
+    "topic": "OSPFv2",
+    "tag": "Tình huống",
+    "prompt": "Muốn đảm bảo một Router KHÔNG BAO GIỜ được bầu làm DR hay BDR trên cổng Ethernet đó, ta phải chỉnh OSPF Priority của cổng thành giá trị nào?",
+    "options": [
+      "1",
+      "100",
+      "0",
+      "255"
+    ],
+    "answer": 2,
+    "explanation": "Priority OSPF chạy từ 0 đến 255 (mặc định 1). Giá trị 0 mang ý nghĩa từ chối tham gia bầu DR/BDR (luôn làm DROTHER)."
+  },
+  {
+    "id": "c3-33",
+    "chapter": 3,
+    "topic": "OSPFv2",
+    "tag": "Tính toán",
+    "prompt": "Wildcard Mask tương ứng để khai báo mạng `192.168.10.0/27` trong lệnh `network` của OSPFv2 là gì?",
+    "options": [
+      "0.0.0.255",
+      "0.0.0.63",
+      "255.255.255.224",
+      "0.0.0.31"
+    ],
+    "answer": 3,
+    "explanation": "Mask của /27 là 255.255.255.224 → Wildcard Mask = 255.255.255.255 − 255.255.255.224 = 0.0.0.31."
+  },
+  {
+    "id": "c3-34",
+    "chapter": 3,
+    "topic": "OSPFv2",
+    "tag": "Tính toán",
+    "prompt": "Wildcard Mask tương ứng với mạng `172.16.0.0/22` là gì?",
+    "options": [
+      "0.0.7.255",
+      "0.0.3.255",
+      "0.0.252.0",
+      "0.0.1.255"
+    ],
+    "answer": 1,
+    "explanation": "Mask của /22 là 255.255.252.0 → Wildcard = 255.255.255.255 − 255.255.252.0 = 0.0.3.255."
+  },
+  {
+    "id": "c3-35",
+    "chapter": 3,
+    "topic": "OSPFv2",
+    "tag": "Tình huống",
+    "prompt": "Router R1 cấu hình `router ospf 1` còn Router R2 nối trực tiếp với R1 cấu hình `router ospf 99` (cùng Area 0, cùng subnet, cùng timer). Hai router có thiết lập láng giềng OSPF được không?",
+    "options": [
+      "Có, vì Process ID trong OSPF chỉ có ý nghĩa CỤC BỘ trên từng Router (chỉ Area ID mới bắt buộc khớp)",
+      "Không, vì Process ID bắt buộc phải giống nhau",
+      "Chỉ được nếu đổi sang RIPv2",
+      "Chỉ lên được trạng thái Init"
+    ],
+    "answer": 0,
+    "explanation": "OSPF Process ID là cục bộ (locally significant) nên R1 dùng 1, R2 dùng 99 vẫn lên Full bình thường. Các thông số PHẢI khớp là: Area ID, Subnet/Mask, Hello/Dead timer, Stub flag và Xác thực."
+  },
+  {
+    "id": "c3-36",
+    "chapter": 3,
+    "topic": "EIGRP",
+    "tag": "Lý thuyết",
+    "prompt": "Giao thức EIGRP sử dụng thuật toán nào, AD nội bộ bằng bao nhiêu và duy trì 3 bảng dữ liệu nào?",
+    "options": [
+      "Bellman-Ford · AD 120 · ARP, MAC, Routing",
+      "Dijkstra · AD 110 · Neighbor, LSDB, Routing",
+      "DUAL · AD 90 · Neighbor Table, Topology Table và Routing Table",
+      "DUAL · AD 170 · Port, VLAN, Routing"
+    ],
+    "answer": 2,
+    "explanation": "EIGRP có AD nội bộ = 90 (ngoại vùng 170), dùng thuật toán DUAL (FD/RD, Successor, Feasible Successor) và quản lý 3 bảng: Neighbor, Topology, Routing."
+  },
+  {
+    "id": "c3-37",
+    "chapter": 3,
+    "topic": "VLAN",
+    "tag": "Lý thuyết",
+    "prompt": "Trên Switch Cisco, các VLAN thuộc dải Normal Range (2–1001) được lưu trong tệp nào và muốn xóa sạch VLAN khi reset Switch phải chạy lệnh gì?",
+    "options": [
+      "Lưu trong `flash:vlan.dat`; phải chạy thêm `delete flash:vlan.dat` trước khi reload",
+      "Lưu trong NVRAM (`startup-config`); chỉ cần `erase startup-config`",
+      "Lưu trong ROM",
+      "Lưu trong RAM; tắt nguồn là tự mất"
+    ],
+    "answer": 0,
+    "explanation": "Cấu hình VLAN Normal Range nằm riêng ở `flash:vlan.dat`, không nằm trong `startup-config` — nếu chỉ xóa startup-config thì VLAN cũ vẫn còn nguyên!"
+  },
+  {
+    "id": "c3-38",
+    "chapter": 3,
+    "topic": "VLAN",
+    "tag": "Lý thuyết",
+    "prompt": "Nhận định nào sau đây là ĐÚNG về VLAN 1 trên Switch Cisco?",
+    "options": [
+      "Có thể đổi tên thành Management hoặc xóa đi cho gọn",
+      "Chỉ dùng riêng cho điện thoại VoIP",
+      "Là Extended VLAN thuộc dải 1006–4094",
+      "Là Default VLAN, mặc định chứa tất cả các cổng mới xuất xưởng, KHÔNG thể xóa hoặc đổi tên"
+    ],
+    "answer": 3,
+    "explanation": "VLAN 1 là VLAN mặc định (Default VLAN) không xóa và không đổi tên được; vì lý do bảo mật nên không dùng VLAN 1 cho người dùng và đổi Native VLAN sang VLAN khác."
+  },
+  {
+    "id": "c3-39",
+    "chapter": 3,
+    "topic": "Trunk 802.1Q",
+    "tag": "Lý thuyết",
+    "prompt": "Chuẩn gắn thẻ VLAN mở IEEE 802.1Q chèn thêm thẻ Tag kích thước bao nhiêu byte vào khung Ethernet đi qua đường Trunk?",
+    "options": [
+      "4 byte (chứa TPID 0x8100 và 12-bit VLAN ID)",
+      "2 byte",
+      "26 byte Header + 4 byte Trailer",
+      "20 byte"
+    ],
+    "answer": 0,
+    "explanation": "802.1Q chèn 4 byte Tag vào khung Ethernet (12 bit VLAN ID → tối đa 4096 giá trị: 1–4094 dùng được). Chuẩn cũ độc quyền Cisco là ISL mới thêm 26+4 = 30 byte."
+  },
+  {
+    "id": "c3-40",
+    "chapter": 3,
+    "topic": "Trunk 802.1Q",
+    "tag": "Lý thuyết",
+    "prompt": "Đặc điểm nào là ĐÚNG về Native VLAN trên một đường Trunk IEEE 802.1Q?",
+    "options": [
+      "Chỉ chở dữ liệu của cổng Access",
+      "Không thể thay đổi khỏi VLAN 1",
+      "Là VLAN duy nhất đi qua đường Trunk KHÔNG gắn thẻ Tag (untagged) và phải cấu hình giống nhau ở cả 2 đầu Trunk",
+      "Được gắn 2 lớp thẻ Tag để ưu tiên"
+    ],
+    "answer": 2,
+    "explanation": "Khung thuộc Native VLAN đi qua Trunk không gắn thẻ; nếu 2 đầu khai báo khác nhau (Native VLAN Mismatch) sẽ gây trộn lẫn lưu lượng giữa 2 VLAN và lỗ hổng VLAN Hopping."
+  },
+  {
+    "id": "c3-41",
+    "chapter": 3,
+    "topic": "Trunk 802.1Q",
+    "tag": "Lệnh CLI",
+    "prompt": "Một cổng Trunk đang cho phép VLAN 10, 20, 30. Quản trị viên muốn bổ sung thêm VLAN 40 nhưng lại gõ lệnh `switchport trunk allowed vlan 40`. Hậu quả là gì?",
+    "options": [
+      "Switch báo lỗi cú pháp và bỏ qua",
+      "VLAN 40 bị chặn lại",
+      "Danh sách cũ bị GHI ĐÈ hoàn toàn — cổng Trunk giờ chỉ còn cho phép duy nhất VLAN 40 (mất kết nối VLAN 10, 20, 30!)",
+      "VLAN 40 được cộng thêm vào cùng 10, 20, 30"
+    ],
+    "answer": 2,
+    "explanation": "Phải luôn dùng từ khóa `add` (`switchport trunk allowed vlan add 40`) hoặc `remove` khi chỉnh sửa danh sách VLAN trên cổng Trunk đang chạy."
+  },
+  {
+    "id": "c3-42",
+    "chapter": 3,
+    "topic": "Trunk 802.1Q",
+    "tag": "Lệnh CLI",
+    "prompt": "Lệnh nào trên cổng Trunk của Switch Cisco giúp tắt giao thức tự động thương lượng DTP để phòng chống tấn công giả mạo Trunk?",
+    "options": [
+      "switchport nonegotiate",
+      "spanning-tree portfast",
+      "no switchport",
+      "switchport access vlan 99"
+    ],
+    "answer": 0,
+    "explanation": "Kết hợp `switchport mode trunk` với `switchport nonegotiate` để khóa cứng cổng Trunk và ngừng phát bản tin DTP."
+  },
+  {
+    "id": "c3-43",
+    "chapter": 3,
+    "topic": "Inter-VLAN Routing",
+    "tag": "Lệnh CLI",
+    "prompt": "Khi cấu hình Router-on-a-Stick cho VLAN 20 trên cổng con `g0/0.20`, bộ lệnh nào là BẮT BUỘC và ĐÚNG?",
+    "options": [
+      "Chỉ cần gán IP trên g0/0.20, không cần `encapsulation dot1Q`",
+      "Trên cổng cha g0/0 gán IP chung cho mọi VLAN",
+      "Trên Switch nối với Router phải đặt cổng là `switchport mode access`",
+      "Trên g0/0.20 chạy `encapsulation dot1Q 20` rồi gán `ip address ...`; đồng thời cổng vật lý cha `g0/0` PHẢI chạy `no shutdown`"
+    ],
+    "answer": 3,
+    "explanation": "Router-on-a-Stick yêu cầu cổng Switch là Trunk, cổng con trên Router khai báo `encapsulation dot1Q <VLAN_ID>` trước khi đặt IP, và cổng vật lý cha phải `no shutdown`."
+  },
+  {
+    "id": "c3-44",
+    "chapter": 3,
+    "topic": "Inter-VLAN Routing",
+    "tag": "Lệnh CLI",
+    "prompt": "Để định tuyến giữa các VLAN bằng Switch Layer 3 thông qua cổng ảo SVI (`interface vlan 10`, `interface vlan 20`), lệnh toàn cục nào BẮT BUỘC phải bật trên Switch Layer 3?",
+    "options": [
+      "ip routing",
+      "router vlan",
+      "ip default-gateway",
+      "spanning-tree mode rapid-pvst"
+    ],
+    "answer": 0,
+    "explanation": "Switch Layer 3 mặc định tắt chức năng định tuyến L3 — phải bật `ip routing`, tạo VLAN trong database VLAN và đặt IP + `no shutdown` trên từng `interface vlan <id>`."
+  },
+  {
+    "id": "c3-45",
+    "chapter": 3,
+    "topic": "STP / RSTP",
+    "tag": "Lý thuyết",
+    "prompt": "Vì sao một vòng lặp vật lý giữa các Switch Layer 2 (không bật STP) lại gây ra Broadcast Storm làm tê liệt mạng chỉ sau vài giây?",
+    "options": [
+      "Vì Switch tự xóa hết VLAN",
+      "Vì khung Ethernet tầng 2 KHÔNG có trường TTL nên khung Broadcast bị nhân bản và xoay vòng vô tận",
+      "Vì Switch không đọc được địa chỉ IP",
+      "Vì cáp xoắn đôi bị nóng chảy"
+    ],
+    "answer": 1,
+    "explanation": "Khác với gói IP có trường TTL, khung Ethernet không có TTL nên chỉ cần 1 gói Broadcast (như ARP Request) rơi vào vòng lặp L2 sẽ gây Broadcast Storm, Duplicate Frames và MAC Flapping."
+  },
+  {
+    "id": "c3-46",
+    "chapter": 3,
+    "topic": "STP / RSTP",
+    "tag": "Lý thuyết",
+    "prompt": "Cấu trúc của Bridge ID (BID) trong chuẩn STP mở rộng (PVST+) gồm những thành phần nào và giá trị Priority mặc định (chưa cộng VLAN ID) là bao nhiêu?",
+    "options": [
+      "Chỉ gồm 48-bit MAC",
+      "IP + MAC · mặc định 100",
+      "4-bit Priority (mặc định 32768, bước nhảy 4096) + 12-bit Extended System ID (VLAN ID) + 48-bit MAC",
+      "Port Cost + VLAN ID · mặc định 128"
+    ],
+    "answer": 2,
+    "explanation": "BID = Priority (bội số của 4096, mặc định 32768) + VLAN ID (VD VLAN 1 → 32769) + MAC 48-bit. Switch có BID NHỎ NHẤT trở thành Root Bridge."
+  },
+  {
+    "id": "c3-47",
+    "chapter": 3,
+    "topic": "STP / RSTP",
+    "tag": "Lý thuyết",
+    "prompt": "Theo chuẩn IEEE 802.1D, STP Path Cost tương ứng với các tốc độ cổng 10 Mbps, 100 Mbps, 1 Gbps và 10 Gbps lần lượt là bao nhiêu?",
+    "options": [
+      "10 · 100 · 1000 · 10000",
+      "20 · 15 · 15 · 2",
+      "1 · 4 · 19 · 100",
+      "100 · 19 · 4 · 2"
+    ],
+    "answer": 3,
+    "explanation": "Tốc độ càng cao Cost càng NHỎ: 10M = 100; 100M = 19; 1G = 4; 10G = 2."
+  },
+  {
+    "id": "c3-48",
+    "chapter": 3,
+    "topic": "STP / RSTP",
+    "tag": "Tình huống",
+    "prompt": "Ba Switch nối thành vòng tam giác bằng cáp 100 Mbps (Cost = 19): SW1 (Pri 4096), SW2 (Pri 32768, MAC 0001.1111.1111), SW3 (Pri 32768, MAC 0002.2222.2222). Cổng nào sẽ bị STP chuyển sang trạng thái Blocked (BLK)?",
+    "options": [
+      "Cả hai cổng trên SW1",
+      "Cổng của SW2 nối trực tiếp lên SW1",
+      "Cổng của SW3 nối trực tiếp lên SW1",
+      "Cổng của SW3 nối sang SW2 (vì SW1 là Root, đoạn SW2–SW3 hòa Cost = 19 nên SW2 có MAC nhỏ hơn giữ DP, còn đầu bên SW3 bị BLK)"
+    ],
+    "answer": 3,
+    "explanation": "SW1 (Pri 4096 nhỏ nhất) là Root Bridge (mọi cổng = DP). Cổng trực tiếp về SW1 trên SW2 và SW3 là RP (Cost 19). Trên đoạn cáp SW2–SW3, cả hai có Root Path Cost = 19 bằng nhau → so Sender BID: MAC SW2 < MAC SW3 nên đầu SW2 là DP, đầu SW3 bị Block!"
+  },
+  {
+    "id": "c3-49",
+    "chapter": 3,
+    "topic": "STP / RSTP",
+    "tag": "Lý thuyết",
+    "prompt": "Trong STP chuẩn 802.1D (5 trạng thái), trạng thái nào cổng Switch ĐÃ bắt đầu học địa chỉ MAC vào bảng MAC Table nhưng VẪN CHƯA chuyển tiếp khung dữ liệu người dùng?",
+    "options": [
+      "Learning (15 giây)",
+      "Forwarding",
+      "Listening",
+      "Blocking"
+    ],
+    "answer": 0,
+    "explanation": "Blocking (20s): chỉ nghe BPDU; Listening (15s): tham gia bầu chọn, chưa học MAC; Learning (15s): học MAC để giảm flood, chưa forward data; Forwarding: chuyển dữ liệu bình thường."
+  },
+  {
+    "id": "c3-50",
+    "chapter": 3,
+    "topic": "STP / RSTP",
+    "tag": "Lý thuyết",
+    "prompt": "Chuẩn RSTP (IEEE 802.1w) rút gọn 5 trạng thái của 802.1D thành 3 trạng thái nào, và tính năng nào cho phép cổng nối thẳng PC vào ngay Forwarding không chờ 30 giây?",
+    "options": [
+      "Discarding, Learning, Forwarding · dùng Edge Port (PortFast)",
+      "Down, 2-Way, Full · dùng EtherChannel",
+      "Blocking, Listening, Forwarding · dùng BPDU Guard",
+      "Disabled, Learning, Active · dùng DTP"
+    ],
+    "answer": 0,
+    "explanation": "RSTP gộp Disabled+Blocking+Listening thành Discarding (còn Discarding, Learning, Forwarding), hội tụ trong 1–2s, phát hiện lỗi sau 3 BPDU = 6s, và dùng Edge Port (PortFast) cho cổng nối thiết bị đầu cuối."
+  },
+  {
+    "id": "c4-01",
+    "chapter": 4,
+    "topic": "Socket & Port",
+    "tag": "Lý thuyết",
+    "prompt": "Trong mô hình Client–Server trên TCP/IP, một Socket được định danh duy nhất bởi cặp thông tin nào?",
+    "options": [
+      "Địa chỉ MAC + VLAN ID",
+      "Tên miền DNS + Subnet Mask",
+      "Default Gateway + Lease Time",
+      "Địa chỉ IP + Số hiệu cổng (Port)"
+    ],
+    "answer": 3,
+    "explanation": "Socket = IP + Port (VD 192.168.1.10:51234 ↔ 203.162.1.5:443), giúp xác định đúng tiến trình ứng dụng trên đúng máy chủ/máy khách."
+  },
+  {
+    "id": "c4-02",
+    "chapter": 4,
+    "topic": "Socket & Port",
+    "tag": "Lý thuyết",
+    "prompt": "Dải số hiệu cổng (Port 16-bit) từ 0 đến 1023 được gọi là nhóm cổng nào?",
+    "options": [
+      "Registered Ports",
+      "Private Ports",
+      "Dynamic / Ephemeral Ports",
+      "Well-Known Ports (cổng hệ thống chuẩn)"
+    ],
+    "answer": 3,
+    "explanation": "0–1023: Well-Known Ports (HTTP 80, HTTPS 443, DNS 53, FTP 21...); 1024–49151: Registered; 49152–65535: Dynamic/Ephemeral."
+  },
+  {
+    "id": "c4-03",
+    "chapter": 4,
+    "topic": "DHCP",
+    "tag": "Lý thuyết",
+    "prompt": "Dịch vụ DHCP sử dụng giao thức tầng giao vận và cặp cổng chuẩn nào cho Server và Client?",
+    "options": [
+      "UDP — Server 67, Client 68",
+      "TCP — Server 67, Client 68",
+      "UDP — Server 53, Client 54",
+      "TCP — Server 80, Client 443"
+    ],
+    "answer": 0,
+    "explanation": "DHCP chạy trên UDP: DHCP Server lắng nghe tại cổng 67, DHCP Client lắng nghe tại cổng 68."
+  },
+  {
+    "id": "c4-04",
+    "chapter": 4,
+    "topic": "DHCP",
+    "tag": "Lý thuyết",
+    "prompt": "Thứ tự đúng của 4 bước cấp phát địa chỉ IP động (DORA) trong giao thức DHCP là gì?",
+    "options": [
+      "Request → Offer → Discover → ACK",
+      "Discover → Offer → Request → ACK",
+      "Discover → Request → Offer → ACK",
+      "Offer → Discover → ACK → Request"
+    ],
+    "answer": 1,
+    "explanation": "DORA: (1) Client gửi DHCPDISCOVER (Broadcast) → (2) Server trả DHCPOFFER → (3) Client gửi DHCPREQUEST (Broadcast chốt chọn) → (4) Server gửi DHCPACK."
+  },
+  {
+    "id": "c4-05",
+    "chapter": 4,
+    "topic": "DHCP",
+    "tag": "Lý thuyết",
+    "prompt": "Vì sao bản tin bước 3 (`DHCPREQUEST`) khi mới xin IP lại được Client gửi ở dạng Broadcast dù Client đã biết IP của DHCP Server từ bước Offer?",
+    "options": [
+      "Để kiểm tra file hosts",
+      "Để Router định tuyến gói sang Internet",
+      "Để thông báo đồng thời cho các DHCP Server khác (nếu có nhiều Server cùng gửi Offer) biết Client đã chọn Server nào và thu hồi các đề nghị còn lại",
+      "Vì Client không hỗ trợ gửi Unicast"
+    ],
+    "answer": 2,
+    "explanation": "Gửi DHCPREQUEST dạng Broadcast giúp mọi DHCP Server trong LAN biết máy khách đã chốt thuê IP của Server nào, tránh lãng phí giữ chỗ IP ở các Server khác."
+  },
+  {
+    "id": "c4-06",
+    "chapter": 4,
+    "topic": "DHCP",
+    "tag": "Lý thuyết",
+    "prompt": "Trong quản trị DHCP Server, thuật ngữ nào dùng để gắn cố định một địa chỉ IP luôn cấp cho duy nhất một thiết bị (như máy in mạng) dựa trên địa chỉ MAC của nó?",
+    "options": [
+      "Lease Time",
+      "Reservation (Dành riêng)",
+      "Exclusion Range",
+      "Scope"
+    ],
+    "answer": 1,
+    "explanation": "Scope là cả dải cấp phát; Exclusion là dải loại trừ không cấp qua DHCP; Reservation ánh xạ cố định 1 IP với 1 MAC cụ thể."
+  },
+  {
+    "id": "c4-07",
+    "chapter": 4,
+    "topic": "DHCP",
+    "tag": "Lý thuyết",
+    "prompt": "Hai mốc thời gian gia hạn tự động T1 và T2 trong vòng đời thuê IP (Lease) của DHCP lần lượt là bao nhiêu phần trăm thời hạn thuê?",
+    "options": [
+      "T1 = 50% (Broadcast) · T2 = 100% (trả IP)",
+      "T1 = 25% (Broadcast) · T2 = 75% (Unicast)",
+      "T1 = 75% · T2 = 90%",
+      "T1 = 50% (gửi Unicast gia hạn tới Server cũ) · T2 = 87.5% (gửi Broadcast tìm bất kỳ Server nào)"
+    ],
+    "answer": 3,
+    "explanation": "Mốc T1 (50% Lease): Client gửi DHCPREQUEST Unicast tới đúng Server đã cấp; nếu thất bại đến mốc T2 (87.5%): gửi Broadcast để tái kết nối."
+  },
+  {
+    "id": "c4-08",
+    "chapter": 4,
+    "topic": "DHCP",
+    "tag": "Tình huống",
+    "prompt": "DHCP Server đặt ở VLAN 50 (192.168.50.10), nhưng các máy trạm ở VLAN 10 không nhận được IP dù đã định tuyến liên VLAN thông suốt. Cần cấu hình thêm lệnh gì và ở đâu?",
+    "options": [
+      "Chạy `ipconfig /flushdns` trên DHCP Server",
+      "Đổi Subnet Mask của VLAN 10 sang /8",
+      "Tắt lệnh `ip routing` trên Router",
+      "Cấu hình `ip helper-address 192.168.50.10` trên cổng Gateway của VLAN 10 (DHCP Relay Agent)"
+    ],
+    "answer": 3,
+    "explanation": "Gói DHCPDISCOVER là Broadcast nên bị Router chặn lại giữa các VLAN. Lệnh `ip helper-address` trên Gateway của VLAN 10 chuyển nó thành Unicast gửi tới DHCP Server."
+  },
+  {
+    "id": "c4-09",
+    "chapter": 4,
+    "topic": "DHCP",
+    "tag": "Lý thuyết",
+    "prompt": "Để chống lại hai kiểu tấn công Rogue DHCP (máy chủ DHCP giả mạo) và DHCP Starvation (cạn kiệt dải IP bằng MAC giả), quản trị viên cần bật tính năng gì trên Switch?",
+    "options": [
+      "Passive Interface và Split Horizon",
+      "DNSSEC và DoH",
+      "Spanning Tree PortFast và RIPv2",
+      "DHCP Snooping (đánh dấu cổng Trusted/Untrusted) kết hợp Port Security"
+    ],
+    "answer": 3,
+    "explanation": "DHCP Snooping chỉ cho phép cổng `Trusted` (nối tới DHCP Server thật) gửi bản tin Offer/ACK; Port Security giới hạn số lượng MAC trên mỗi cổng Access để chặn DHCP Starvation."
+  },
+  {
+    "id": "c4-10",
+    "chapter": 4,
+    "topic": "DHCP",
+    "tag": "Lệnh CLI",
+    "prompt": "Trên Windows, bộ lệnh nào dùng để giải phóng địa chỉ IP đang thuê và yêu cầu xin cấp lại IP mới từ DHCP Server?",
+    "options": [
+      "netsh reset và ping 127.0.0.1",
+      "ipconfig /flushdns và ipconfig /displaydns",
+      "ipconfig /release và ipconfig /renew",
+      "arp -d và nslookup"
+    ],
+    "answer": 2,
+    "explanation": "`ipconfig /release` gửi gói DHCPRELEASE trả IP; `ipconfig /renew` thực hiện xin/gia hạn IP mới từ DHCP Server."
+  },
+  {
+    "id": "c4-11",
+    "chapter": 4,
+    "topic": "DNS",
+    "tag": "Lý thuyết",
+    "prompt": "Dịch vụ DNS sử dụng cổng 53 với giao thức tầng giao vận nào?",
+    "options": [
+      "Chỉ dùng TCP 53 trong mọi tình huống",
+      "Dùng UDP 67 và TCP 68",
+      "Chỉ dùng UDP 53 trong mọi tình huống",
+      "Dùng UDP 53 cho các truy vấn phân giải thông thường và TCP 53 cho đồng bộ vùng (Zone Transfer) hoặc gói phản hồi lớn"
+    ],
+    "answer": 3,
+    "explanation": "DNS mặc định dùng UDP 53 để phản hồi siêu nhanh, nhưng chuyển sang TCP 53 khi đồng bộ vùng giữa Primary/Secondary DNS (Zone Transfer) hoặc khi dữ liệu vượt giới hạn UDP."
+  },
+  {
+    "id": "c4-12",
+    "chapter": 4,
+    "topic": "DNS",
+    "tag": "Lý thuyết",
+    "prompt": "Hệ thống DNS toàn cầu hiện có bao nhiêu cụm máy chủ gốc (Root Name Server) đặt tên từ A đến M?",
+    "options": [
+      "13 cụm (A–M)",
+      "26 cụm",
+      "64 cụm",
+      "7 cụm"
+    ],
+    "answer": 0,
+    "explanation": "Có 13 cụm máy chủ gốc (a.root-servers.net đến m.root-servers.net), được nhân bản toàn cầu bằng kỹ thuật Anycast."
+  },
+  {
+    "id": "c4-13",
+    "chapter": 4,
+    "topic": "DNS",
+    "tag": "Lý thuyết",
+    "prompt": "Thứ tự kiểm tra mặc định khi người dùng gõ một tên miền trên trình duyệt máy tính Windows là gì?",
+    "options": [
+      "Root Server → Cache OS → File hosts → Authoritative",
+      "File hosts → Root Server → Cache trình duyệt → TLD",
+      "DNS Resolver → File hosts → Cache OS → Cache trình duyệt",
+      "Cache trình duyệt → Cache hệ điều hành (OS) → File hosts → DNS Resolver"
+    ],
+    "answer": 3,
+    "explanation": "Máy luôn kiểm tra cục bộ trước: Browser Cache → OS DNS Cache → tệp `C:\\Windows\\System32\\drivers\\etc\\hosts` → rồi mới gửi truy vấn ra DNS Resolver."
+  },
+  {
+    "id": "c4-14",
+    "chapter": 4,
+    "topic": "DNS",
+    "tag": "Lý thuyết",
+    "prompt": "Sự khác nhau giữa truy vấn DNS Đệ quy (Recursive) và Tương tác/Lặp (Iterative) là gì?",
+    "options": [
+      "Trong truy vấn Đệ quy (Client → Resolver), Server phải đi tìm bằng được đáp án cuối; trong truy vấn Tương tác (Resolver → Root/TLD), mỗi cấp chỉ trả về địa chỉ máy chủ cấp thấp hơn kế tiếp",
+      "Hai khái niệm hoàn toàn giống nhau",
+      "Client luôn gửi truy vấn Tương tác trực tiếp lên 13 Root Server",
+      "Đệ quy dùng TCP, Tương tác dùng UDP"
+    ],
+    "answer": 0,
+    "explanation": "Client gửi truy vấn Đệ quy tới DNS Resolver (VD 8.8.8.8); Resolver sau đó thực hiện chuỗi truy vấn Tương tác tới Root → TLD → Authoritative để lấy IP trả về Client."
+  },
+  {
+    "id": "c4-15",
+    "chapter": 4,
+    "topic": "DNS",
+    "tag": "Lý thuyết",
+    "prompt": "Bản ghi DNS nào dùng để ánh xạ tên miền sang địa chỉ IPv6 (128-bit)?",
+    "options": [
+      "PTR",
+      "A",
+      "AAAA",
+      "CNAME"
+    ],
+    "answer": 2,
+    "explanation": "Bản ghi `A` trỏ tên miền sang IPv4 (32-bit); `AAAA` (Quad-A) trỏ tên miền sang IPv6 (128-bit = 4 × 32 bit)."
+  },
+  {
+    "id": "c4-16",
+    "chapter": 4,
+    "topic": "DNS",
+    "tag": "Lý thuyết",
+    "prompt": "Bản ghi DNS nào xác định máy chủ nhận thư điện tử (Mail Server) cho một tên miền, và quy tắc chọn mức ưu tiên (Priority) của nó ra sao?",
+    "options": [
+      "Bản ghi MX — số Priority NHỎ hơn được ưu tiên sử dụng trước",
+      "Bản ghi TXT — chọn ngẫu nhiên",
+      "Bản ghi PTR — số lớn ưu tiên trước",
+      "Bản ghi NS — số lớn ưu tiên trước"
+    ],
+    "answer": 0,
+    "explanation": "Ví dụ `MX 10 mail1.abc.vn` và `MX 20 mail2.abc.vn`: Mail Server có Priority = 10 được thử gửi trước, chỉ khi 10 hỏng mới chuyển sang 20."
+  },
+  {
+    "id": "c4-17",
+    "chapter": 4,
+    "topic": "DNS",
+    "tag": "Lý thuyết",
+    "prompt": "Bản ghi nào dùng để phân giải ngược từ địa chỉ IP sang tên miền (Reverse Lookup trong vùng `in-addr.arpa`)?",
+    "options": [
+      "A",
+      "PTR (Pointer)",
+      "SOA",
+      "CNAME"
+    ],
+    "answer": 1,
+    "explanation": "PTR thực hiện Reverse DNS Lookup (IP → Tên miền), thường dùng để xác minh uy tín Mail Server chống spam."
+  },
+  {
+    "id": "c4-18",
+    "chapter": 4,
+    "topic": "DNS",
+    "tag": "Lý thuyết",
+    "prompt": "Bản ghi nào LUÔN là bản ghi đầu tiên trong mỗi vùng DNS (DNS Zone), lưu thông tin máy chủ chính, email quản trị, số Serial và chu kỳ Refresh?",
+    "options": [
+      "CNAME",
+      "MX",
+      "SOA (Start of Authority)",
+      "NS"
+    ],
+    "answer": 2,
+    "explanation": "Mỗi DNS Zone bắt buộc bắt đầu bằng 1 bản ghi SOA xác định quyền quản lý vùng và thông số đồng bộ cho Secondary DNS."
+  },
+  {
+    "id": "c4-19",
+    "chapter": 4,
+    "topic": "DNS",
+    "tag": "Lý thuyết",
+    "prompt": "Bản ghi DNS nào cho phép đặt bí danh (Alias) trỏ một tên miền phụ (ví dụ `shop.ute.vn`) về một tên miền chuẩn khác (`ute.vn`)?",
+    "options": [
+      "SOA",
+      "PTR",
+      "A",
+      "CNAME (Canonical Name)"
+    ],
+    "answer": 3,
+    "explanation": "CNAME ánh xạ tên miền → tên miền khác, giúp dễ quản lý khi nhiều dịch vụ cùng chạy trên 1 máy chủ."
+  },
+  {
+    "id": "c4-20",
+    "chapter": 4,
+    "topic": "DNS",
+    "tag": "Lý thuyết",
+    "prompt": "Cơ chế nào bổ sung chữ ký số mật mã vào các bản ghi DNS để phòng chống tấn công giả mạo DNS (DNS Spoofing / Cache Poisoning)?",
+    "options": [
+      "DNSSEC (và mã hóa đường truyền bằng DoH / DoT)",
+      "NAT Overload",
+      "DHCP Snooping",
+      "ARP Inspection"
+    ],
+    "answer": 0,
+    "explanation": "DNSSEC ký số xác thực nguồn gốc và tính toàn vẹn dữ liệu DNS; còn DoH (DNS over HTTPS) và DoT (DNS over TLS) mã hóa truy vấn chống nghe lén."
+  },
+  {
+    "id": "c4-21",
+    "chapter": 4,
+    "topic": "DNS",
+    "tag": "Lệnh CLI",
+    "prompt": "Lệnh Windows nào giúp xóa sạch bộ nhớ đệm DNS cục bộ trên máy tính khi IP trang web vừa đổi mà trình duyệt vẫn trỏ về IP cũ?",
+    "options": [
+      "nslookup /clear",
+      "ipconfig /flushdns",
+      "ipconfig /release",
+      "arp -d *"
+    ],
+    "answer": 1,
+    "explanation": "`ipconfig /flushdns` xóa toàn bộ DNS Resolver Cache của Windows; xem cache bằng `ipconfig /displaydns`."
+  },
+  {
+    "id": "c4-22",
+    "chapter": 4,
+    "topic": "DNS",
+    "tag": "Lệnh CLI",
+    "prompt": "Lệnh nào dùng trong Command Prompt để truy vấn riêng các bản ghi Mail Server (MX) của tên miền `hcmute.edu.vn`?",
+    "options": [
+      "ipconfig /mx hcmute.edu.vn",
+      "tracert mx hcmute.edu.vn",
+      "nslookup -type=mx hcmute.edu.vn",
+      "ping -mx hcmute.edu.vn"
+    ],
+    "answer": 2,
+    "explanation": "`nslookup -type=mx <domain>` (hoặc `set type=mx` bên trong nslookup) truy vấn trực tiếp các bản ghi MX."
+  },
+  {
+    "id": "c4-23",
+    "chapter": 4,
+    "topic": "Web HTTP/HTTPS",
+    "tag": "Lý thuyết",
+    "prompt": "Hai giao thức HTTP và HTTPS lần lượt sử dụng cổng chuẩn mặc định nào?",
+    "options": [
+      "TCP 8080 và UDP 443",
+      "UDP 80 và UDP 443",
+      "TCP 21 và TCP 22",
+      "TCP 80 và TCP 443"
+    ],
+    "answer": 3,
+    "explanation": "HTTP chạy trên TCP 80 (văn bản rõ); HTTPS chạy trên TCP 443 (mã hóa bằng TLS kèm chứng chỉ số từ CA)."
+  },
+  {
+    "id": "c4-24",
+    "chapter": 4,
+    "topic": "Web HTTP/HTTPS",
+    "tag": "Lý thuyết",
+    "prompt": "Chứng chỉ số (Digital Certificate) do Tổ chức chứng thực (CA) cấp trong HTTPS đảm bảo bộ 3 mục tiêu bảo mật nào?",
+    "options": [
+      "Bí mật (mã hóa đường truyền), Toàn vẹn (chống sửa đổi giữa đường) và Xác thực danh tính máy chủ",
+      "Cấp IP động, chia VLAN và chống vòng lặp",
+      "Diệt virus trên máy chủ Web",
+      "Nén dữ liệu, tăng tốc băng thông, ẩn địa chỉ MAC"
+    ],
+    "answer": 0,
+    "explanation": "HTTPS (HTTP over TLS) cung cấp Encryption (bí mật), Integrity (toàn vẹn) và Authentication (xác thực đúng website qua chữ ký của CA)."
+  },
+  {
+    "id": "c4-25",
+    "chapter": 4,
+    "topic": "Web HTTP/HTTPS",
+    "tag": "Tình huống",
+    "prompt": "Cho URL `https://lms.ute.vn:443/course/view.php?id=5#chuong3`. Thành phần nào trong URL này KHÔNG BAO GIỜ được trình duyệt gửi lên Web Server trong HTTP Request?",
+    "options": [
+      "Query (`?id=5`)",
+      "Path (`/course/view.php`)",
+      "Fragment (`#chuong3`)",
+      "Host (`lms.ute.vn`)"
+    ],
+    "answer": 2,
+    "explanation": "Fragment (phần sau dấu `#`) chỉ dùng nội bộ ở phía trình duyệt để cuộn trang tới thẻ neo tương ứng, không gửi lên Server!"
+  },
+  {
+    "id": "c4-26",
+    "chapter": 4,
+    "topic": "Web HTTP/HTTPS",
+    "tag": "Lý thuyết",
+    "prompt": "Phương thức HTTP (Method) nào chỉ yêu cầu Server trả về phần tiêu đề (Header) mà KHÔNG trả về nội dung thân trang (Body), thường dùng để kiểm tra tồn tại hoặc kích thước tệp?",
+    "options": [
+      "POST",
+      "PATCH",
+      "HEAD",
+      "GET"
+    ],
+    "answer": 2,
+    "explanation": "HEAD giống hệt GET nhưng phản hồi không kèm Body; PUT thay toàn bộ tài nguyên, PATCH sửa một phần, DELETE xóa."
+  },
+  {
+    "id": "c4-27",
+    "chapter": 4,
+    "topic": "Web HTTP/HTTPS",
+    "tag": "Lý thuyết",
+    "prompt": "Sự khác biệt chính xác giữa hai mã trạng thái HTTP `401 Unauthorized` và `403 Forbidden` là gì?",
+    "options": [
+      "Hai mã hoàn toàn giống nghĩa nhau",
+      "401 là không tìm thấy trang, 403 là thành công",
+      "401 là chưa xác thực (chưa đăng nhập / thiếu hoặc sai token); 403 là đã xác thực nhưng không có quyền truy cập tài nguyên đó",
+      "401 là lỗi Server, 403 là lỗi chuyển hướng"
+    ],
+    "answer": 2,
+    "explanation": "401 = Chưa biết bạn là ai (Authentication thiếu/sai); 403 = Biết bạn là ai nhưng bạn bị cấm vào (Authorization bị từ chối)."
+  },
+  {
+    "id": "c4-28",
+    "chapter": 4,
+    "topic": "Web HTTP/HTTPS",
+    "tag": "Lý thuyết",
+    "prompt": "Ý nghĩa đúng của các mã trạng thái HTTP `200`, `301`, `404` và `503` lần lượt là gì?",
+    "options": [
+      "Thông tin · Thành công · Lỗi máy chủ · Lỗi phía Client",
+      "OK · Dùng bộ nhớ đệm · Lỗi máy chủ · Không tìm thấy",
+      "OK · Chuyển hướng vĩnh viễn · Không tìm thấy tài nguyên · Dịch vụ tạm thời quá tải/bảo trì",
+      "Created · Tạm chuyển hướng · Cấm quyền · Lỗi cú pháp"
+    ],
+    "answer": 2,
+    "explanation": "2xx Thành công (200 OK, 201 Created), 3xx Chuyển hướng (301 vĩnh viễn, 302 tạm, 304 cache), 4xx Lỗi Client (404 Not Found), 5xx Lỗi Server (500, 502, 503)."
+  },
+  {
+    "id": "c4-29",
+    "chapter": 4,
+    "topic": "Web HTTP/HTTPS",
+    "tag": "Lý thuyết",
+    "prompt": "Nhóm phần mềm Web Server phổ biến nhất hiện nay (được nêu trong bài giảng) là bộ nào?",
+    "options": [
+      "FileZilla, Outlook và Putty",
+      "Active Directory, DHCP và DNS",
+      "Apache HTTP Server, Nginx và Microsoft IIS",
+      "Wireshark, Packet Tracer và Nmap"
+    ],
+    "answer": 2,
+    "explanation": "Apache, Nginx và Microsoft IIS là 3 phần mềm Web Server kinh điển tiếp nhận và xử lý yêu cầu HTTP/HTTPS."
+  },
+  {
+    "id": "c4-30",
+    "chapter": 4,
+    "topic": "FTP",
+    "tag": "Lý thuyết",
+    "prompt": "Giao thức FTP sử dụng bao nhiêu kết nối TCP song song và chức năng của từng kết nối là gì?",
+    "options": [
+      "2 kết nối TCP: Control Connection (cổng 21 – giữ suốt phiên gửi lệnh) và Data Connection (cổng 20 ở Active / cổng động ở Passive – mở đóng theo từng lần truyền tệp)",
+      "2 kết nối UDP trên cổng 67 và 68",
+      "1 kết nối TCP duy nhất trên cổng 21",
+      "3 kết nối TCP trên cổng 20, 21, 22"
+    ],
+    "answer": 0,
+    "explanation": "FTP tách riêng kênh điều khiển (TCP 21 duy trì suốt phiên) và kênh dữ liệu (mở riêng mỗi khi truyền file hoặc chạy lệnh `ls`)."
+  },
+  {
+    "id": "c4-31",
+    "chapter": 4,
+    "topic": "FTP",
+    "tag": "Tình huống",
+    "prompt": "Vì sao chế độ FTP Active Mode (lệnh `PORT`) thường bị lỗi khi Client đứng sau Router NAT hoặc Firewall gia đình, còn Passive Mode (lệnh `PASV`) lại chạy thông suốt?",
+    "options": [
+      "Vì ở Active Mode, Server (cổng 20) phải chủ động mở kết nối ngược vào cổng động của Client nên bị Firewall/NAT phía Client chặn; ở Passive Mode, Client chủ động kết nối cả 2 kênh ra Server",
+      "Vì Active Mode không hỗ trợ truyền tệp nhị phân",
+      "Vì Active Mode dùng UDP còn Passive Mode dùng TCP",
+      "Vì Passive Mode tự động mã hóa bằng SSH"
+    ],
+    "answer": 0,
+    "explanation": "Firewall/NAT mặc định chặn kết nối lạ chủ động đi TỪ ngoài vào Client. Passive Mode khắc phục bằng cách để Client chủ động kết nối đi ra trên cả kênh Control và Data."
+  },
+  {
+    "id": "c4-32",
+    "chapter": 4,
+    "topic": "FTP",
+    "tag": "Lệnh CLI",
+    "prompt": "Khi dùng dòng lệnh FTP để tải tệp hình ảnh `.jpg`, file nén `.zip` hoặc chương trình `.exe`, cần chuyển sang chế độ truyền nào để tệp không bị hỏng?",
+    "options": [
+      "passive",
+      "ascii",
+      "text",
+      "binary"
+    ],
+    "answer": 3,
+    "explanation": "Chế độ `binary` truyền nguyên vẹn từng byte dữ liệu; chế độ `ascii` tự chuyển đổi ký tự xuống dòng nên sẽ làm hỏng tệp nhị phân."
+  },
+  {
+    "id": "c4-33",
+    "chapter": 4,
+    "topic": "FTP",
+    "tag": "Lý thuyết",
+    "prompt": "So sánh chính xác giữa FTP, FTPS, SFTP và TFTP về giao thức bảo mật và số cổng:",
+    "options": [
+      "FTPS chạy trên SSH 22 · SFTP chạy trên UDP 69",
+      "FTP truyền rõ (21/20) · FTPS là FTP + TLS (21/990) · SFTP chạy trong SSH (TCP 22) · TFTP cực nhẹ không xác thực (UDP 69)",
+      "TFTP bảo mật nhất vì dùng UDP 69",
+      "SFTP chỉ là tên viết tắt khác của FTP Active Mode"
+    ],
+    "answer": 1,
+    "explanation": "Ghi nhớ: SFTP = SSH File Transfer Protocol (TCP 22); FTPS = FTP over TLS (21/990); TFTP = Trivial FTP (UDP 69, không username/pass)."
+  },
+  {
+    "id": "c4-34",
+    "chapter": 4,
+    "topic": "Email",
+    "tag": "Lý thuyết",
+    "prompt": "Trong kiến trúc hệ thống Email, ba thành phần MUA, MTA và MDA đóng vai trò gì?",
+    "options": [
+      "Cả ba đều là tên gọi khác của POP3",
+      "MUA: Máy chủ DNS · MTA: Router · MDA: Switch",
+      "MUA: Giao thức nhận thư · MTA: Giao thức mã hóa · MDA: Tệp đính kèm",
+      "MUA: Ứng dụng đọc/soạn thư của người dùng (Outlook/Webmail) · MTA: Máy chủ chuyển tiếp gửi thư (SMTP) · MDA: Đưa thư vào hộp thư Mailbox người nhận"
+    ],
+    "answer": 3,
+    "explanation": "Hành trình Email: MUA gửi → MTA gửi (SMTP) → tra DNS MX → MTA nhận → MDA lưu Mailbox → MUA nhận đọc qua POP3/IMAP."
+  },
+  {
+    "id": "c4-35",
+    "chapter": 4,
+    "topic": "Email",
+    "tag": "Lý thuyết",
+    "prompt": "Các cổng chuẩn (không mã hóa / có mã hóa SSL-TLS) của 3 giao thức Email: SMTP, POP3 và IMAP lần lượt là gì?",
+    "options": [
+      "SMTP: 143 / 993 · POP3: 110 / 995 · IMAP: 25 / 587",
+      "SMTP: 21 / 22 · POP3: 53 / 853 · IMAP: 67 / 68",
+      "SMTP: 110 / 995 · POP3: 25 / 465 · IMAP: 80 / 443",
+      "SMTP: 25, 587 / 465 · POP3: 110 / 995 · IMAP: 143 / 993"
+    ],
+    "answer": 3,
+    "explanation": "Thuộc lòng bộ cổng Email: Gửi = SMTP (25 server-server, 587 submission, 465 SMTPS); Nhận = POP3 (110 / 995) và IMAP (143 / 993)."
+  },
+  {
+    "id": "c4-36",
+    "chapter": 4,
+    "topic": "Email",
+    "tag": "Tình huống",
+    "prompt": "Một nhân viên muốn đọc và quản lý cùng một hộp thư công ty trên cả laptop, máy tính bảng và điện thoại sao cho trạng thái đã đọc, thư đã gửi và thư mục luôn đồng bộ với nhau. Nên chọn giao thức nhận thư nào?",
+    "options": [
+      "IMAP (cổng 143/993)",
+      "SMTP (cổng 25)",
+      "POP3 (cổng 110/995)",
+      "TFTP (cổng 69)"
+    ],
+    "answer": 0,
+    "explanation": "IMAP lưu giữ thư trên Mail Server và đồng bộ hai chiều trên nhiều thiết bị; còn POP3 tải thư về 1 máy cục bộ và thường xóa trên Server."
+  },
+  {
+    "id": "c4-37",
+    "chapter": 4,
+    "topic": "Email",
+    "tag": "Lý thuyết",
+    "prompt": "Khi Mail Server A gửi thư cho địa chỉ `lan@congtyb.vn`, Mail Server A phải hỏi DNS loại bản ghi nào để biết địa chỉ Mail Server nhận thư của `congtyb.vn`?",
+    "options": [
+      "Bản ghi PTR",
+      "Bản ghi DHCP",
+      "Bản ghi MX",
+      "Bản ghi SOA"
+    ],
+    "answer": 2,
+    "explanation": "MTA gửi luôn truy vấn bản ghi DNS MX của tên miền đích, sau đó mở kết nối SMTP (TCP 25) tới Mail Server đích."
+  },
+  {
+    "id": "c4-38",
+    "chapter": 4,
+    "topic": "Email",
+    "tag": "Lý thuyết",
+    "prompt": "Chuẩn mở rộng nào cho phép Email vốn ban đầu chỉ hỗ trợ ký tự ASCII 7-bit có thể gửi được tiếng Việt có dấu và tệp đính kèm (PDF, ảnh, Word)?",
+    "options": [
+      "MIME (Multipurpose Internet Mail Extensions)",
+      "EUI-64",
+      "DHCP",
+      "CSMA/CA"
+    ],
+    "answer": 0,
+    "explanation": "MIME mở rộng định dạng thư điện tử hỗ trợ Unicode (UTF-8) và mã hóa tệp nhị phân đính kèm (Base64)."
+  },
+  {
+    "id": "c4-39",
+    "chapter": 4,
+    "topic": "Email",
+    "tag": "Lý thuyết",
+    "prompt": "Khi gửi một email cho nhiều người, sự khác biệt giữa trường `Cc` và `Bcc` là gì?",
+    "options": [
+      "Người nhận trong `Cc` nhìn thấy địa chỉ email của nhau, còn người nhận trong `Bcc` (Blind Carbon Copy) bị ẩn danh sách với những người nhận khác",
+      "Cc gửi qua POP3 còn Bcc gửi qua IMAP",
+      "Bcc tự động mã hóa nội dung email bằng TLS",
+      "Cc chỉ gửi cho tối đa 1 người, Bcc gửi không giới hạn"
+    ],
+    "answer": 0,
+    "explanation": "Bcc dùng khi cần bảo mật danh sách địa chỉ người nhận (ví dụ gửi thông báo cho danh sách khách hàng)."
+  },
+  {
+    "id": "c4-40",
+    "chapter": 4,
+    "topic": "Email Bảo mật",
+    "tag": "Lý thuyết",
+    "prompt": "Ba cơ chế xác thực Email khai báo qua bản ghi `DNS TXT` nhằm chống giả mạo tên miền gửi thư và spam gồm những gì?",
+    "options": [
+      "TCP, UDP và ICMP",
+      "NAT, PAT và CGNAT",
+      "SPF (liệt kê IP được phép gửi), DKIM (ký số nội dung) và DMARC (chính sách xử lý khi SPF/DKIM sai)",
+      "STP, RSTP và PVST+"
+    ],
+    "answer": 2,
+    "explanation": "Bộ ba chống giả mạo Email trên DNS TXT: SPF + DKIM + DMARC."
+  },
+  {
+    "id": "c5-01",
+    "chapter": 5,
+    "topic": "Workgroup vs Domain",
+    "tag": "Lý thuyết",
+    "prompt": "Trong mô hình mạng ngang hàng Workgroup (Peer-to-Peer) trên Windows, cơ sở dữ liệu tài khoản người dùng cục bộ được lưu ở đâu và dùng giao thức xác thực chính nào?",
+    "options": [
+      "Lưu trong BIOS · xác thực LDAP",
+      "Lưu tập trung trong NTDS.dit · xác thực Kerberos",
+      "Lưu trên DNS Server · xác thực DHCP",
+      "Lưu phân tán trên từng máy trong tệp SAM (`%SystemRoot%\\System32\\config\\SAM`) · xác thực NTLM"
+    ],
+    "answer": 3,
+    "explanation": "Workgroup không có máy chủ trung tâm: mỗi máy tự giữ bảng tài khoản SAM riêng và xác thực cục bộ bằng NTLM (chỉ phù hợp < 10–20 máy)."
+  },
+  {
+    "id": "c5-02",
+    "chapter": 5,
+    "topic": "Workgroup vs Domain",
+    "tag": "Tính toán",
+    "prompt": "Một doanh nghiệp có 150 nhân viên, mỗi người dùng 1 máy tính cá nhân và cần truy cập thêm 5 máy tính chia sẻ tài nguyên chung. Nếu quản lý bằng Workgroup thì phải tạo tổng cộng bao nhiêu tài khoản cục bộ?",
+    "options": [
+      "150 tài khoản",
+      "155 tài khoản",
+      "750 tài khoản",
+      "900 tài khoản"
+    ],
+    "answer": 3,
+    "explanation": "Bài toán trong slide Chương 5: Mỗi nhân viên cần 1 tài khoản trên máy riêng + 5 tài khoản trên 5 máy dùng chung = 6 tài khoản/người → 150 × 6 = 900 tài khoản! Với Domain chỉ cần 150 tài khoản."
+  },
+  {
+    "id": "c5-03",
+    "chapter": 5,
+    "topic": "Workgroup vs Domain",
+    "tag": "Lệnh CLI",
+    "prompt": "Trong quản trị Windows Workgroup, bộ công cụ nào tương ứng với: mở cửa sổ đổi tên máy/Workgroup, quản lý User/Group cục bộ, và ánh xạ ổ đĩa mạng `Z:` tới thư mục chia sẻ `\\\\PC02\\Data`?",
+    "options": [
+      "`dsa.msc` · `gpmc.msc` · `gpupdate /force`",
+      "`rsop.msc` · `nslookup` · `ipconfig /renew`",
+      "`ping` · `tracert` · `arp -a`",
+      "`sysdm.cpl` · `lusrmgr.msc` · `net use Z: \\\\PC02\\Data`"
+    ],
+    "answer": 3,
+    "explanation": "`sysdm.cpl` (System Properties), `lusrmgr.msc` (Local Users and Groups), `gpedit.msc`/`secpol.msc` (chính sách cục bộ), `net use` (gắn ổ mạng)."
+  },
+  {
+    "id": "c5-04",
+    "chapter": 5,
+    "topic": "Workgroup vs Domain",
+    "tag": "Tình huống",
+    "prompt": "Một nhân viên mới mua laptop cài sẵn **Windows 11 Home** và mang đến công ty yêu cầu IT gia nhập (Join) vào hệ thống Active Directory Domain. Kết quả là gì?",
+    "options": [
+      "Không thể gia nhập Domain vì phiên bản Windows Home không hỗ trợ tính năng Domain Join (cần nâng cấp lên Pro / Enterprise / Education)",
+      "Gia nhập được nếu trỏ DNS về 8.8.8.8",
+      "Gia nhập được nếu tắt tường lửa Windows",
+      "Gia nhập bình thường bằng tài khoản Administrator"
+    ],
+    "answer": 0,
+    "explanation": "Windows Home chỉ hỗ trợ Workgroup (không có tính năng Join Active Directory Domain và không có `gpedit.msc`)."
+  },
+  {
+    "id": "c5-05",
+    "chapter": 5,
+    "topic": "Active Directory",
+    "tag": "Lý thuyết",
+    "prompt": "Toàn bộ cơ sở dữ liệu thư mục của Active Directory Domain Services (AD DS) trên Domain Controller được lưu trữ trong tệp nào?",
+    "options": [
+      "`hosts` trong `drivers\\etc`",
+      "`SAM` trong `System32\\config`",
+      "`vlan.dat` trong Flash",
+      "`NTDS.dit` trong `C:\\Windows\\NTDS`"
+    ],
+    "answer": 3,
+    "explanation": "`NTDS.dit` (New Technology Directory Services – Directory Information Tree) là tệp CSDL trung tâm của AD DS; nên có ít nhất 2 DC chạy Multi-Master Replication."
+  },
+  {
+    "id": "c5-06",
+    "chapter": 5,
+    "topic": "Active Directory",
+    "tag": "Lý thuyết",
+    "prompt": "Active Directory sử dụng giao thức nào (và cổng chuẩn / bảo mật nào) để truy vấn và quản lý các đối tượng trong thư mục theo tên phân biệt DN (Distinguished Name)?",
+    "options": [
+      "HTTP (80 / 443)",
+      "FTP (21 / 20)",
+      "LDAP (TCP/UDP 389) và LDAPS (636)",
+      "SNMP (161 / 162)"
+    ],
+    "answer": 2,
+    "explanation": "LDAP (Lightweight Directory Access Protocol) dùng cổng 389 (LDAPS bảo mật cổng 636), định danh đối tượng dạng `CN=An,OU=KeToan,DC=abc,DC=local`."
+  },
+  {
+    "id": "c5-07",
+    "chapter": 5,
+    "topic": "Active Directory & DNS",
+    "tag": "Tình huống",
+    "prompt": "Một máy Windows 11 Pro ping thành công đến địa chỉ IP của Domain Controller (192.168.1.10), nhưng khi bấm Join Domain `congty.local` thì báo không tìm thấy Domain Controller. Nguyên nhân phổ biến nhất là gì?",
+    "options": [
+      "Cáp mạng bị đứt",
+      "Máy trạm chưa cài Microsoft Office",
+      "Router chưa bật giao thức RIPv2",
+      "Máy trạm đang trỏ DNS Server ra Internet (ví dụ `8.8.8.8`) thay vì trỏ về DNS nội bộ / DC nên không phân giải được bản ghi `SRV` của AD"
+    ],
+    "answer": 3,
+    "explanation": "AD phụ thuộc tuyệt đối vào DNS nội bộ (bản ghi `_ldap._tcp.dc._msdcs.<domain>` kiểu SRV). Trỏ DNS về 8.8.8.8 là lỗi kinh điển nhất khi join Domain."
+  },
+  {
+    "id": "c5-08",
+    "chapter": 5,
+    "topic": "Active Directory & DNS",
+    "tag": "Lý thuyết",
+    "prompt": "Loại bản ghi DNS đặc thù nào giúp máy trạm tự động định vị được Domain Controller (dịch vụ LDAP, Kerberos) trong Active Directory?",
+    "options": [
+      "Bản ghi PTR",
+      "Bản ghi SRV (Service Locator)",
+      "Bản ghi MX",
+      "Bản ghi CNAME"
+    ],
+    "answer": 1,
+    "explanation": "DNS nội bộ của AD lưu hàng loạt bản ghi SRV (như `_ldap._tcp`, `_kerberos._tcp`) chỉ rõ tên máy chủ và cổng cung cấp dịch vụ DC."
+  },
+  {
+    "id": "c5-09",
+    "chapter": 5,
+    "topic": "Kerberos SSO",
+    "tag": "Lý thuyết",
+    "prompt": "Trong cơ chế xác thực Kerberos của Active Directory, khi người dùng đăng nhập lần đầu thành công, KDC cấp loại vé nào để máy trạm xin tiếp vé truy cập dịch vụ (Service Ticket) mà không cần gõ lại mật khẩu (Single Sign-On)?",
+    "options": [
+      "SSL Certificate",
+      "TGT (Ticket Granting Ticket)",
+      "BPDU",
+      "DHCP Lease"
+    ],
+    "answer": 1,
+    "explanation": "Kerberos KDC (trên DC) cấp TGT trước; sau đó mỗi lần người dùng mở File Server hay Print Server, máy tự dùng TGT đổi lấy Service Ticket (TGS) tạo trải nghiệm SSO."
+  },
+  {
+    "id": "c5-10",
+    "chapter": 5,
+    "topic": "Kerberos SSO",
+    "tag": "Tình huống",
+    "prompt": "Một máy trạm trong Domain có đồng hồ hệ thống chạy lệch 15 phút so với Domain Controller. Sự cố nào có thể xảy ra do yêu cầu của giao thức Kerberos?",
+    "options": [
+      "Máy tính bị xóa khỏi nhóm Workgroup",
+      "Card mạng bị chuyển về 10 Mbps",
+      "GPO tự động chuyển thành Preferences",
+      "Xác thực Kerberos thất bại (báo lỗi lệch thời gian) vì Kerberos mặc định chỉ cho phép sai lệch đồng hồ tối đa 5 phút để chống tấn công phát lại (Replay Attack)"
+    ],
+    "answer": 3,
+    "explanation": "Kerberos gắn dấu thời gian vào vé; chênh lệch vượt quá 5 phút sẽ bị từ chối. Đây là lý do vai trò FSMO **PDC Emulator** chịu trách nhiệm đồng bộ giờ toàn Domain."
+  },
+  {
+    "id": "c5-11",
+    "chapter": 5,
+    "topic": "Cấu trúc Logic AD",
+    "tag": "Lý thuyết",
+    "prompt": "Trong cấu trúc Logic của Active Directory, cấp nào là **ranh giới bảo mật cao nhất (Security Boundary)**, nơi mọi Domain bên trong dùng chung một Schema, Configuration và Global Catalog?",
+    "options": [
+      "Forest (Rừng)",
+      "Domain",
+      "Tree",
+      "OU (Organizational Unit)"
+    ],
+    "answer": 0,
+    "explanation": "Forest là cấp cao nhất và là Security Boundary của AD; mọi Domain trong cùng Forest chia sẻ chung Schema, Configuration và Global Catalog."
+  },
+  {
+    "id": "c5-12",
+    "chapter": 5,
+    "topic": "Cấu trúc Logic AD",
+    "tag": "Lý thuyết",
+    "prompt": "Quan hệ tin cậy (Trust) được thiết lập TỰ ĐỘNG giữa các Domain nằm trong cùng một Forest có tính chất gì?",
+    "options": [
+      "Chỉ có tác dụng trong 8 ngày",
+      "2 chiều và có tính bắc cầu (Two-way Transitive Trust)",
+      "1 chiều, không bắc cầu",
+      "Phải cấu hình thủ công từng cặp mới giao tiếp được"
+    ],
+    "answer": 1,
+    "explanation": "Trong cùng Forest, mọi Domain tự động tin cậy nhau 2 chiều và bắc cầu (A tin B, B tin C ⇒ A tin C)."
+  },
+  {
+    "id": "c5-13",
+    "chapter": 5,
+    "topic": "Cấu trúc Logic AD",
+    "tag": "Lý thuyết",
+    "prompt": "Sự khác biệt giữa một Tree (Cây) và một Forest (Rừng) có nhiều Tree trong Active Directory là gì?",
+    "options": [
+      "Các Domain trong cùng một Tree chia sẻ không gian tên DNS liên tục (VD `abc.local` và `hn.abc.local`), còn các Tree khác nhau trong cùng Forest có không gian tên DNS rời rạc (VD `abc.local` và `xyz.local`)",
+      "Các Tree khác nhau trong cùng Forest không có Trust với nhau",
+      "Tree không thể chứa OU",
+      "Tree là cấu trúc vật lý còn Forest là cấu trúc logic"
+    ],
+    "answer": 0,
+    "explanation": "Tree = chuỗi Domain chung hậu tố DNS liên tục; Forest = 1 hoặc nhiều Tree khác tên DNS nhưng chung Schema, GC và có Trust 2 chiều bắc cầu."
+  },
+  {
+    "id": "c5-14",
+    "chapter": 5,
+    "topic": "Cấu trúc Logic AD",
+    "tag": "Lý thuyết",
+    "prompt": "Đơn vị logic nhỏ nhất bên trong một Domain dùng để nhóm đối tượng theo phòng ban, ủy quyền quản trị (Delegation of Control) và liên kết chính sách nhóm GPO là gì?",
+    "options": [
+      "Site",
+      "Global Catalog",
+      "Container mặc định `Users`",
+      "OU (Organizational Unit)"
+    ],
+    "answer": 3,
+    "explanation": "OU là đơn vị cơ bản để phân cấp quản trị, ủy quyền và gắn GPO. Lưu ý các thư mục mặc định `Users` và `Computers` chỉ là Container chứ không phải OU!"
+  },
+  {
+    "id": "c5-15",
+    "chapter": 5,
+    "topic": "Cấu trúc Vật lý AD",
+    "tag": "Lý thuyết",
+    "prompt": "Hai nhiệm vụ quan trọng nhất của máy chủ Global Catalog (GC) trong Active Directory là gì?",
+    "options": [
+      "Thay thế hoàn toàn vai trò của DNS Server",
+      "Hỗ trợ tìm kiếm nhanh mọi đối tượng trên toàn Forest và kiểm tra thành viên nhóm Universal Group trong quá trình đăng nhập",
+      "Cấp phát IP động và định tuyến OSPF",
+      "Lưu trữ bản ghi DHCP và File Web"
+    ],
+    "answer": 1,
+    "explanation": "GC lưu bản sao đầy đủ của Domain mình và bản sao rút gọn (các thuộc tính hay tìm) của mọi Domain khác trong Forest; DC đầu tiên mặc định là GC."
+  },
+  {
+    "id": "c5-16",
+    "chapter": 5,
+    "topic": "Cấu trúc Vật lý AD",
+    "tag": "Lý thuyết",
+    "prompt": "Trong Active Directory, đối tượng vật lý **Site** được định nghĩa là gì và có tác dụng gì?",
+    "options": [
+      "Là một trang web nội bộ trên IIS",
+      "Là bắt buộc 1 Domain chỉ được nằm trong duy nhất 1 Site",
+      "Là tập hợp một hoặc nhiều subnet kết nối tốc độ cao (LAN), dùng để hướng client xác thực với DC gần nhất và tối ưu hóa lịch sao chép qua đường WAN chậm",
+      "Là tên gọi khác của một Domain con"
+    ],
+    "answer": 2,
+    "explanation": "Site là khái niệm vật lý độc lập với cấu trúc logic Domain: giúp giảm lưu lượng đăng nhập và kiểm soát lịch replication qua các liên kết WAN."
+  },
+  {
+    "id": "c5-17",
+    "chapter": 5,
+    "topic": "5 vai trò FSMO",
+    "tag": "Lý thuyết",
+    "prompt": "Trong 5 vai trò FSMO của Active Directory, HAI vai trò nào có phạm vi toàn Forest (duy nhất 1 DC nắm giữ trong cả Forest)?",
+    "options": [
+      "PDC Emulator và Infrastructure Master",
+      "RID Master và PDC Emulator",
+      "Schema Master và Domain Naming Master",
+      "Schema Master và RID Master"
+    ],
+    "answer": 2,
+    "explanation": "2 vai trò cấp Forest: Schema Master & Domain Naming Master. 3 vai trò cấp Domain (mỗi Domain có 1 bộ riêng): RID Master, PDC Emulator và Infrastructure Master."
+  },
+  {
+    "id": "c5-18",
+    "chapter": 5,
+    "topic": "5 vai trò FSMO",
+    "tag": "Lý thuyết",
+    "prompt": "Vai trò FSMO nào chịu trách nhiệm đồng bộ thời gian chuẩn toàn Domain và ưu tiên xử lý đổi mật khẩu / khóa tài khoản?",
+    "options": [
+      "PDC Emulator",
+      "Domain Naming Master",
+      "Schema Master",
+      "RID Master"
+    ],
+    "answer": 0,
+    "explanation": "PDC Emulator giữ vai trò đồng bộ giờ (tránh lỗi Kerberos 5 phút), ưu tiên cập nhật đổi mật khẩu và khóa tài khoản (Account Lockout), xử lý chính sách GPO mặc định."
+  },
+  {
+    "id": "c5-19",
+    "chapter": 5,
+    "topic": "5 vai trò FSMO",
+    "tag": "Lý thuyết",
+    "prompt": "Vai trò FSMO nào cấp phát các khối mã định danh tương đối (RID pool) cho các DC trong Domain nhằm đảm bảo mọi User/Group mới tạo đều có SID duy nhất không trùng lặp?",
+    "options": [
+      "RID Master",
+      "Infrastructure Master",
+      "Domain Naming Master",
+      "Global Catalog"
+    ],
+    "answer": 0,
+    "explanation": "SID của đối tượng = Domain SID + RID. RID Master cấp từng khối RID riêng cho mỗi DC để tránh hai DC tạo ra hai đối tượng trùng SID."
+  },
+  {
+    "id": "c5-20",
+    "chapter": 5,
+    "topic": "5 vai trò FSMO",
+    "tag": "Lệnh CLI",
+    "prompt": "Lệnh dòng lệnh nào trên Windows Server dùng để kiểm tra nhanh máy chủ DC nào đang nắm giữ 5 vai trò FSMO?",
+    "options": [
+      "netdom query fsmo",
+      "gpresult /fsmo",
+      "nslookup fsmo",
+      "ipconfig /fsmo"
+    ],
+    "answer": 0,
+    "explanation": "`netdom query fsmo` liệt kê ngay DC đang giữ cả 5 vai trò: Schema, Domain Naming, PDC, RID và Infrastructure Master."
+  },
+  {
+    "id": "c5-21",
+    "chapter": 5,
+    "topic": "User & Group AD",
+    "tag": "Lý thuyết",
+    "prompt": "Tài khoản Built-in đặc biệt nào trong Active Directory làm tài khoản dịch vụ cốt lõi mã hóa vé của Kerberos, luôn ở trạng thái Disabled và không thể xóa?",
+    "options": [
+      "Administrator",
+      "krbtgt",
+      "Guest",
+      "IUSR"
+    ],
+    "answer": 1,
+    "explanation": "`krbtgt` (Kerberos Ticket Granting Ticket) là tài khoản đặc biệt của KDC dùng để ký và mã hóa mọi vé TGT trong Domain."
+  },
+  {
+    "id": "c5-22",
+    "chapter": 5,
+    "topic": "User & Group AD",
+    "tag": "Lý thuyết",
+    "prompt": "Sự khác biệt giữa **Security Group** và **Distribution Group** trong Active Directory là gì?",
+    "options": [
+      "Hai loại nhóm hoàn toàn giống nhau",
+      "Distribution Group chỉ tồn tại trong Workgroup",
+      "Distribution Group dùng để cấp quyền NTFS, Security Group chỉ dùng gửi Email",
+      "Security Group có SID và dùng được để cấp quyền tài nguyên (NTFS/Share/GPO), còn Distribution Group không có SID và CHỈ dùng cho danh sách gửi Email"
+    ],
+    "answer": 3,
+    "explanation": "Distribution Group không mang định danh bảo mật (SID) nên không bao giờ dùng để phân quyền tệp/thư mục hay lọc GPO."
+  },
+  {
+    "id": "c5-23",
+    "chapter": 5,
+    "topic": "User & Group AD",
+    "tag": "Lý thuyết",
+    "prompt": "Theo chiến lược phân quyền chuẩn **AGDLP** của Microsoft trong một Domain, thứ tự lồng nhóm và gán quyền đúng là gì?",
+    "options": [
+      "Account (User) → Global Group (vai trò/phòng ban) → Domain Local Group (quyền trên tài nguyên) → Permission",
+      "Account → Distribution Group → Permission",
+      "Permission → Account → Global → Domain Local",
+      "Account → Domain Local → Global → Permission"
+    ],
+    "answer": 0,
+    "explanation": "AGDLP: Đưa User (A) vào Global Group (G – ai là ai), đưa Global Group vào Domain Local Group (DL – quyền gì trên tài nguyên nào), rồi cấp quyền (P) cho nhóm DL."
+  },
+  {
+    "id": "c5-24",
+    "chapter": 5,
+    "topic": "Phân quyền Share ∩ NTFS",
+    "tag": "Tình huống",
+    "prompt": "Thư mục `D:\\BaoCao` được chia sẻ với quyền **Share = Read** cho nhóm `Everyone`, còn quyền **NTFS = Full Control** cho nhóm `GG_KeToan`. Khi user thuộc `GG_KeToan` truy cập qua mạng `\\\\Server\\BaoCao`, quyền thực tế là gì?",
+    "options": [
+      "Full Control",
+      "Change (Modify)",
+      "Không truy cập được (Deny)",
+      "Read (vì khi truy cập qua mạng, hệ thống lấy GIAO / quyền chặt hơn giữa Share và NTFS)"
+    ],
+    "answer": 3,
+    "explanation": "Quy tắc vàng Share ∩ NTFS: Truy cập qua mạng phải đi qua cả 2 lớp cửa Share và NTFS → quyền hiệu lực là quyền CHẶT HƠN (Read ∩ Full Control = Read)."
+  },
+  {
+    "id": "c5-25",
+    "chapter": 5,
+    "topic": "Phân quyền Share ∩ NTFS",
+    "tag": "Tình huống",
+    "prompt": "Tiếp tục tình huống trên (`Share = Read`, `NTFS = Full Control`), nếu nhân viên `GG_KeToan` ngồi đăng nhập **trực tiếp tại bàn phím máy chủ** và mở `D:\\BaoCao`, quyền thực tế của họ là gì?",
+    "options": [
+      "Read",
+      "Full Control (vì quyền Share chỉ áp dụng khi truy cập qua mạng, không áp dụng khi truy cập cục bộ)",
+      "Không mở được",
+      "Write only"
+    ],
+    "answer": 1,
+    "explanation": "Quyền Share chỉ kiểm soát kết nối mạng (`\\\\Server\\...`). Ngồi trực tiếp tại máy thì chỉ áp dụng quyền NTFS → Full Control."
+  },
+  {
+    "id": "c5-26",
+    "chapter": 5,
+    "topic": "Phân quyền Share ∩ NTFS",
+    "tag": "Tình huống",
+    "prompt": "User `An` đồng thời thuộc 2 nhóm: `GG_NhanVien` (được cấp **NTFS Read**) và `GG_TruongPhong` (được cấp **NTFS Modify**). Quyền Share là **Full Control**. Khi `An` truy cập qua mạng, quyền thực tế của `An` là gì?",
+    "options": [
+      "Full Control",
+      "Modify (trong NTFS các quyền Allow giữa nhiều nhóm được CỘNG DỒN, rồi lấy giao với Share Full Control)",
+      "Deny",
+      "Read"
+    ],
+    "answer": 1,
+    "explanation": "Trong cùng hệ thống quyền NTFS, các quyền Allow của nhiều nhóm được cộng dồn: `Read + Modify = Modify`. Sau đó giao với `Share Full Control` → kết quả `Modify`."
+  },
+  {
+    "id": "c5-27",
+    "chapter": 5,
+    "topic": "Phân quyền Share ∩ NTFS",
+    "tag": "Tình huống",
+    "prompt": "User `Binh` thuộc nhóm `GG_Dev` (NTFS **Full Control**) nhưng đồng thời nằm trong nhóm `GG_ThucTap` bị gán **NTFS Explicit Deny Write** trên cùng thư mục (Share = Full Control). Khi `Binh` cố gắng sửa tệp trong thư mục đó thì sao?",
+    "options": [
+      "Sửa được nếu truy cập qua mạng",
+      "Vẫn sửa được vì Full Control lớn hơn Write",
+      "Sửa được nếu chạy `gpupdate /force`",
+      "Bị TỪ CHỐI ghi/sửa vì nguyên tắc **Explicit Deny luôn thắng mọi quyền Allow**"
+    ],
+    "answer": 3,
+    "explanation": "Nguyên tắc bất biến của phân quyền Windows: Trong mọi phép tính quyền, **Explicit Deny (Cấm tường minh)** luôn ưu tiên cao nhất và ghi đè toàn bộ quyền Allow."
+  },
+  {
+    "id": "c5-28",
+    "chapter": 5,
+    "topic": "Ủy quyền & PowerShell",
+    "tag": "Lý thuyết",
+    "prompt": "Quản trị viên hệ thống muốn trao quyền cho nhân viên IT Helpdesk chỉ được phép đặt lại mật khẩu (Reset Password) cho riêng nhân viên trong `OU=Sales` mà không có quyền Domain Admin. Cần dùng tính năng gì?",
+    "options": [
+      "Chuyển Helpdesk vào nhóm Domain Admins",
+      "Cấp quyền Share Full Control cho ổ C: của DC",
+      "Delegation of Control (Ủy quyền quản trị) trên `OU=Sales` trong `dsa.msc`",
+      "Chạy `net share` trên máy Helpdesk"
+    ],
+    "answer": 2,
+    "explanation": "Delegation of Control trên OU cho phép phân quyền quản trị tinh gọn theo nguyên tắc đặc quyền tối thiểu (Least Privilege)."
+  },
+  {
+    "id": "c5-29",
+    "chapter": 5,
+    "topic": "Ủy quyền & PowerShell",
+    "tag": "Lệnh CLI",
+    "prompt": "Bộ lệnh PowerShell Active Directory nào dùng để tạo mới OU, tạo mới User và vô hiệu hóa (tạm khóa) một tài khoản nhân viên nghỉ việc?",
+    "options": [
+      "`ipconfig`, `gpresult`, `netdom`",
+      "`New-ADOrganizationalUnit`, `New-ADUser`, `Disable-ADAccount`",
+      "`mkdir`, `net user /add`, `shutdown /s`",
+      "`Create-OU`, `Add-User`, `Drop-Account`"
+    ],
+    "answer": 1,
+    "explanation": "Các cmdlet chuẩn của module ActiveDirectory trên PowerShell: `New-ADOrganizationalUnit`, `New-ADUser`, `New-ADGroup`, `Add-ADGroupMember`, `Disable-ADAccount`."
+  },
+  {
+    "id": "c5-30",
+    "chapter": 5,
+    "topic": "GPO Cơ bản",
+    "tag": "Lý thuyết",
+    "prompt": "Hai nhánh cấu hình chính bên trong một Group Policy Object (GPO) và thời điểm áp dụng tương ứng là gì?",
+    "options": [
+      "Computer Configuration (áp dụng lúc máy tính khởi động) và User Configuration (áp dụng lúc người dùng đăng nhập)",
+      "Local Configuration và Remote Configuration",
+      "NTFS Policy và Share Policy",
+      "Inbound Rules và Outbound Rules"
+    ],
+    "answer": 0,
+    "explanation": "Computer Configuration gắn với đối tượng Computer (có hiệu lực khi boot máy); User Configuration gắn với đối tượng User (có hiệu lực khi logon)."
+  },
+  {
+    "id": "c5-31",
+    "chapter": 5,
+    "topic": "GPO Cơ bản",
+    "tag": "Lý thuyết",
+    "prompt": "Khác biệt giữa **Policies** và **Preferences** trong trình soạn thảo GPO là gì?",
+    "options": [
+      "Policies có tính bắt buộc (người dùng thường bị khóa không sửa được); Preferences mang tính cấu hình gợi ý ban đầu (người dùng vẫn có thể thay đổi lại sau)",
+      "Hai mục hoàn toàn giống nhau",
+      "Policies chỉ áp cho Workgroup, Preferences cho Domain",
+      "Preferences bắt buộc hơn Policies"
+    ],
+    "answer": 0,
+    "explanation": "Policies cưỡng chế tuyệt đối (VD cấm mở Control Panel, khóa USB); Preferences hay dùng cho cấu hình tiện ích như ánh xạ ổ mạng, máy in, cài đặt trình duyệt."
+  },
+  {
+    "id": "c5-32",
+    "chapter": 5,
+    "topic": "GPO LSDOU",
+    "tag": "Lý thuyết",
+    "prompt": "Thứ tự áp dụng chính sách nhóm GPO chuẩn (LSDOU) và nguyên tắc xử lý khi có xung đột (chưa xét ngoại lệ) là gì?",
+    "options": [
+      "Site → OU → Domain → Local; ưu tiên theo thứ tự bảng chữ cái",
+      "Local → Site → Domain → OU cha → OU con; chính sách áp dụng SAU sẽ GHI ĐÈ chính sách áp dụng trước",
+      "Domain → Local → Site → OU; tất cả đều bị hủy khi xung đột",
+      "OU con → OU cha → Domain → Site → Local; áp trước ghi đè áp sau"
+    ],
+    "answer": 1,
+    "explanation": "LSDOU: Local → Site → Domain → OU cha → OU con. Áp dụng sau thắng áp dụng trước (nên GPO ở OU con mặc định ghi đè GPO ở cấp Domain)."
+  },
+  {
+    "id": "c5-33",
+    "chapter": 5,
+    "topic": "GPO LSDOU",
+    "tag": "Tình huống",
+    "prompt": "Trong cùng một `OU=KeToan` có gắn 3 GPO theo Link Order lần lượt là 1 (`GPO_A`), 2 (`GPO_B`) và 3 (`GPO_C`). Cả ba cùng cấu hình hình nền Desktop khác nhau. Hình nền của GPO nào có hiệu lực cuối cùng?",
+    "options": [
+      "`GPO_C` (Link Order 3)",
+      "`GPO_B` (nằm ở giữa)",
+      "`GPO_A` (Link Order 1 — số nhỏ nhất có độ ưu tiên cao nhất)",
+      "Windows chọn ngẫu nhiên mỗi lần khởi động"
+    ],
+    "answer": 2,
+    "explanation": "Trong cùng 1 cấp, Link Order 1 có độ ưu tiên CAO NHẤT (Windows xử lý từ số lớn về số nhỏ để Link Order 1 được áp cuối cùng và thắng các GPO khác)."
+  },
+  {
+    "id": "c5-34",
+    "chapter": 5,
+    "topic": "GPO Ngoại lệ",
+    "tag": "Tình huống",
+    "prompt": "Cấp Domain gắn `GPO_BaoMat` (cấm USB) và bật **Enforced (No Override)**. Dưới `OU=KinhDoanh`, quản trị viên bật **Block Inheritance** và gắn `GPO_MoUSB` (cho phép USB). Kết quả thực tế trên máy ở `OU=KinhDoanh` là gì?",
+    "options": [
+      "Hệ thống báo lỗi không đăng nhập được",
+      "VẪN BỊ CẤM USB vì thuộc tính **Enforced (No Override)** ở cấp trên luôn vượt qua cả Block Inheritance lẫn mọi GPO ở OU con",
+      "Được phép dùng USB vì `OU=KinhDoanh` đã bật Block Inheritance",
+      "Cả hai GPO tự vô hiệu hóa nhau"
+    ],
+    "answer": 1,
+    "explanation": "Quy tắc sắt của GPO: **Enforced (No Override) luôn thắng Block Inheritance** và không thể bị ghi đè bởi cấp con!"
+  },
+  {
+    "id": "c5-35",
+    "chapter": 5,
+    "topic": "GPO Phạm vi & Lọc",
+    "tag": "Lý thuyết",
+    "prompt": "Nếu quản trị viên muốn một GPO gắn ở `OU=NhanVien` chỉ áp dụng cho riêng nhóm bảo mật `GG_ThucTap` (hoặc chỉ áp cho các máy chạy Windows 11), cần cấu hình hai cơ chế lọc nào?",
+    "options": [
+      "NAT Filtering và MAC Filtering",
+      "Block Inheritance và Split Horizon",
+      "ARP Filtering và VLAN Pruning",
+      "Security Filtering (lọc theo nhóm/user) và WMI Filtering (lọc theo phần cứng / phiên bản hệ điều hành)"
+    ],
+    "answer": 3,
+    "explanation": "Security Filtering (mặc định là `Authenticated Users`) giới hạn đối tượng nhận GPO theo nhóm/user; WMI Filtering dùng truy vấn WMI lọc theo OS, RAM, dung lượng đĩa..."
+  },
+  {
+    "id": "c5-36",
+    "chapter": 5,
+    "topic": "GPO Ứng dụng",
+    "tag": "Lý thuyết",
+    "prompt": "Chính sách mật khẩu (Password Policy) và khóa tài khoản (Account Lockout Policy) của Domain mặc định được cấu hình ở GPO nào (và cấp nào mới có hiệu lực cho tài khoản Domain)?",
+    "options": [
+      "Default Domain Controllers Policy ở OU Domain Controllers",
+      "Default Domain Policy ở cấp Domain (cấu hình ở OU con sẽ KHÔNG có hiệu lực với mật khẩu tài khoản Domain, chỉ ảnh hưởng mật khẩu cục bộ máy trạm)",
+      "Bất kỳ OU con nào cũng được",
+      "Local Policy trên từng PC"
+    ],
+    "answer": 1,
+    "explanation": "Trong AD (khi không dùng Fine-Grained Password Policy), chính sách mật khẩu và khóa tài khoản Domain phải cấu hình trong **Default Domain Policy** ở cấp Domain."
+  },
+  {
+    "id": "c5-37",
+    "chapter": 5,
+    "topic": "GPO Ứng dụng",
+    "tag": "Lý thuyết",
+    "prompt": "Khi triển khai cài đặt phần mềm tự động hàng loạt cho máy trạm bằng tính năng Software Installation trong GPO, gói cài đặt bắt buộc phải có định dạng tệp nào?",
+    "options": [
+      "`.exe` bất kỳ",
+      "`.zip`",
+      "`.bat`",
+      "`.msi` (Windows Installer Package)"
+    ],
+    "answer": 3,
+    "explanation": "Tính năng Software Installation tích hợp sẵn trong GPO chỉ hỗ trợ trực tiếp gói cài đặt chuẩn Windows Installer (`.msi`)."
+  },
+  {
+    "id": "c5-38",
+    "chapter": 5,
+    "topic": "GPO Lệnh & Chu kỳ",
+    "tag": "Lý thuyết",
+    "prompt": "Chu kỳ tự động làm mới (background refresh) GPO mặc định trên máy trạm Windows trong Domain là bao lâu, và lệnh nào ép cập nhật GPO ngay lập tức?",
+    "options": [
+      "30 giây · lệnh `rsop /now`",
+      "90 phút ± 30 phút (60 đến 120 phút ngẫu nhiên) · lệnh `gpupdate /force`",
+      "5 phút · lệnh `netdom refresh`",
+      "24 giờ · lệnh `ipconfig /renew`"
+    ],
+    "answer": 1,
+    "explanation": "Máy trạm tự làm mới GPO nền mỗi 90 phút ± 30 phút (offset ngẫu nhiên tránh hàng nghìn máy dội về DC cùng lúc; riêng DC là 5 phút). Chạy `gpupdate /force` để áp ngay."
+  },
+  {
+    "id": "c5-39",
+    "chapter": 5,
+    "topic": "GPO Lệnh & Kiểm tra",
+    "tag": "Lệnh CLI",
+    "prompt": "Để kiểm tra tập hợp chính sách GPO thực tế đang áp dụng lên máy và người dùng hiện tại (hoặc xuất ra báo cáo HTML chi tiết để gửi thầy/kiểm lỗi), ta dùng các lệnh nào?",
+    "options": [
+      "`gpresult /r`, `gpresult /h report.html` hoặc công cụ đồ họa `rsop.msc`",
+      "`show ip route` và `show vlan brief`",
+      "`lusrmgr.msc` và `sysdm.cpl`",
+      "`nslookup -type=gpo` và `ping`"
+    ],
+    "answer": 0,
+    "explanation": "`gpresult /r` tóm tắt nhanh trên CMD; `gpresult /h <file.html>` xuất báo cáo HTML đầy đủ nguồn GPO nào thắng; `rsop.msc` mở giao diện Resultant Set of Policy."
+  },
+  {
+    "id": "c5-40",
+    "chapter": 5,
+    "topic": "GPO Lỗi thực tế",
+    "tag": "Tình huống",
+    "prompt": "Quản trị viên tạo một GPO cấu hình ở nhánh **User Configuration** (đổi hình nền & cấm Control Panel) rồi gắn vào `OU=MayTinh_PhongKeToan` (nơi chỉ chứa các đối tượng Computer, còn tài khoản User nằm ở container mặc định `Users`). Vì sao người dùng đăng nhập vào máy đó KHÔNG bị áp GPO?",
+    "options": [
+      "Vì Windows Pro không hỗ trợ GPO",
+      "Vì phải chờ đủ 8 ngày Lease Time",
+      "Vì máy tính đang dùng cáp Cat5e",
+      "Vì hai lỗi kinh điển: (1) GPO cấu hình nhánh User nhưng lại gắn vào OU chỉ chứa Computer (không bật Loopback), và (2) container mặc định `Users` không phải OU nên cũng không gắn GPO vào đó được"
+    ],
+    "answer": 3,
+    "explanation": "GPO nhánh User chỉ áp dụng khi đối tượng **User** nằm trong phạm vi OU được gắn GPO (trừ khi bật Loopback Processing). Đồng thời phải di chuyển User/Computer ra khỏi container mặc định `Users`/`Computers` vào các **OU** tự tạo."
+  },
+  {
+    "id": "c1-41",
+    "chapter": 1,
+    "topic": "Môi trường truyền dẫn",
+    "tag": "Lý thuyết",
+    "prompt": "Khi bấm cáp chéo (Crossover: một đầu T568A, một đầu T568B) trên chuẩn Ethernet 10/100 Mbps, hai cặp chân tín hiệu nào bị hoán đổi vị trí cho nhau?",
+    "options": [
+      "Tất cả 8 sợi đều đảo ngược từ 1 sang 8",
+      "Cặp 1–2 (Truyền) và cặp 3–6 (Nhận)",
+      "Cặp 4–5 và cặp 7–8",
+      "Cặp 1–8 và cặp 2–7"
+    ],
+    "answer": 1,
+    "explanation": "Trong Ethernet 100BASE-TX, chân 1–2 dùng để phát (TX) và chân 3–6 dùng để thu (RX). Bấm chéo T568A–T568B hoán đổi đúng cặp 1–2 sang 3–6 để 2 thiết bị cùng loại giao tiếp được."
+  },
+  {
+    "id": "c1-42",
+    "chapter": 1,
+    "topic": "Truyền thông mạng",
+    "tag": "Lý thuyết",
+    "prompt": "Chế độ truyền dẫn Full-Duplex (song công toàn phần) khác với Half-Duplex (bán song công) ở điểm nào?",
+    "options": [
+      "Full-Duplex chỉ chạy trên Hub, Half-Duplex chỉ chạy trên Switch",
+      "Full-Duplex bắt buộc dùng giao thức CSMA/CD",
+      "Half-Duplex nhanh gấp đôi Full-Duplex",
+      "Full-Duplex cho phép gửi và nhận dữ liệu ĐỒNG THỜI trên cùng một liên kết; Half-Duplex tại một thời điểm chỉ gửi HOẶC nhận"
+    ],
+    "answer": 3,
+    "explanation": "Full-Duplex gửi và nhận đồng thời nên gấp đôi hiệu suất truyền và triệt tiêu va chạm; Half-Duplex (Hub) chia sẻ đường truyền nên cần CSMA/CD."
+  },
+  {
+    "id": "c2-52",
+    "chapter": 2,
+    "topic": "Địa chỉ đặc biệt",
+    "tag": "Lý thuyết",
+    "prompt": "Sự khác biệt giữa Limited Broadcast (`255.255.255.255`) và Directed Broadcast (ví dụ `192.168.10.255/24`) là gì?",
+    "options": [
+      "Hai địa chỉ hoàn toàn giống nhau",
+      "Limited Broadcast chỉ gửi tới mọi thiết bị trong mạng LAN nội bộ hiện tại (Router luôn chặn); Directed Broadcast nhắm tới toàn bộ host của một mạng đích cụ thể",
+      "Limited Broadcast đi xuyên qua mọi Router trên Internet",
+      "Directed Broadcast dùng để kiểm tra card mạng cục bộ như 127.0.0.1"
+    ],
+    "answer": 1,
+    "explanation": "`255.255.255.255` là Limited Broadcast (hay dùng bởi DHCPDISCOVER), không bao giờ đi qua Router. Directed Broadcast (VD `.255` của `/24`) hướng tới tất cả host của mạng đích cụ thể."
+  },
+  {
+    "id": "c3-51",
+    "chapter": 3,
+    "topic": "STP / RSTP",
+    "tag": "Lệnh CLI",
+    "prompt": "Khi cấu hình dự phòng Root Bridge bằng lệnh `spanning-tree vlan 10 root secondary` trên Switch Cisco, Switch sẽ tự động gán giá trị Priority (chưa cộng VLAN ID) bằng bao nhiêu?",
+    "options": [
+      "24576",
+      "28672",
+      "32768",
+      "4096"
+    ],
+    "answer": 1,
+    "explanation": "`root secondary` đặt Priority cố định = 28672 (nhỏ hơn mặc định 32768 đúng 1 bước 4096) để tự động lên làm Root Bridge nếu Root Primary (thường 24576 hoặc thấp hơn) gặp sự cố."
+  },
+  {
+    "id": "c3-52",
+    "chapter": 3,
+    "topic": "OSPFv2",
+    "tag": "Lệnh CLI",
+    "prompt": "Điểm khác biệt về cách cấu hình xác thực MD5 giữa giao thức RIPv2 và giao thức OSPFv2 trên Router Cisco là gì?",
+    "options": [
+      "RIPv2 tự động bật MD5 mặc định",
+      "Cả hai đều không hỗ trợ xác thực MD5",
+      "OSPFv2 chỉ hỗ trợ xác thực ở chế độ User EXEC",
+      "RIPv2 cấu hình qua `key chain` rồi gắn lên cổng; OSPFv2 cấu hình trực tiếp khóa trên cổng bằng lệnh `ip ospf message-digest-key <id> md5 <pass>`"
+    ],
+    "answer": 3,
+    "explanation": "Slide Chương 3 nhấn mạnh: RIPv2 dùng đối tượng `key chain` toàn cục rồi gọi `ip rip authentication key-chain`; OSPFv2 khai báo trực tiếp `ip ospf message-digest-key` và `ip ospf authentication message-digest` trên cổng."
+  },
+  {
+    "id": "c4-41",
+    "chapter": 4,
+    "topic": "DHCP",
+    "tag": "Lý thuyết",
+    "prompt": "Trên Windows Server DHCP, thời hạn thuê địa chỉ IP (Lease Duration) mặc định cho một Scope mạng có dây thông thường là bao lâu?",
+    "options": [
+      "8 ngày",
+      "1 giờ",
+      "30 ngày",
+      "24 giờ"
+    ],
+    "answer": 0,
+    "explanation": "Mặc định Scope trên Windows Server DHCP có Lease Time là 8 ngày (có thể giảm xuống vài giờ cho mạng Wi-Fi công cộng có nhiều khách vãng lai)."
+  },
+  {
+    "id": "c4-42",
+    "chapter": 4,
+    "topic": "Web HTTP/HTTPS",
+    "tag": "Lý thuyết",
+    "prompt": "Mã trạng thái HTTP `304 Not Modified` mang ý nghĩa gì trong quá trình duyệt Web?",
+    "options": [
+      "Client chưa đăng nhập",
+      "Tài nguyên trên Server không thay đổi so với bản lưu tạm, trình duyệt có thể tái sử dụng ngay dữ liệu trong bộ nhớ đệm (Cache) mà không cần tải lại",
+      "Trang web bị xóa vĩnh viễn",
+      "Máy chủ bị lỗi quá tải"
+    ],
+    "answer": 1,
+    "explanation": "304 Not Modified giúp tiết kiệm đáng kể băng thông và tăng tốc độ tải trang bằng cách xác nhận bản Cache trên trình duyệt vẫn còn mới."
+  },
+  {
+    "id": "c5-41",
+    "chapter": 5,
+    "topic": "Workgroup vs Domain",
+    "tag": "Lý thuyết",
+    "prompt": "Trong các nhóm bảo mật cục bộ (Local Groups) dựng sẵn trên Windows Workgroup, nhóm nào cho phép thành viên đăng nhập từ xa qua Remote Desktop và nhóm nào cho phép sao lưu/khôi phục tệp bất chấp quyền NTFS?",
+    "options": [
+      "`Guests` và `Everyone`",
+      "`Domain Admins` và `Enterprise Admins`",
+      "`Remote Desktop Users` và `Backup Operators`",
+      "`Distribution` và `Universal`"
+    ],
+    "answer": 2,
+    "explanation": "5 nhóm cục bộ phổ biến trên Windows Workgroup gồm: Administrators, Users, Guests, Remote Desktop Users và Backup Operators."
+  },
+  {
+    "id": "c5-42",
+    "chapter": 5,
+    "topic": "5 vai trò FSMO",
+    "tag": "Lý thuyết",
+    "prompt": "Trong một Forest Active Directory có NHIỀU Domain (và không phải mọi DC đều là Global Catalog), vì sao vai trò FSMO **Infrastructure Master** không nên đặt chung trên máy chủ Global Catalog (GC)?",
+    "options": [
+      "Vì Infrastructure Master chỉ chạy trên Windows Home",
+      "Vì GC đã chứa bản sao tham chiếu của mọi đối tượng trong Forest nên Infrastructure Master sẽ cho rằng không có gì cũ để cập nhật, khiến việc cập nhật tham chiếu liên Domain bị bỏ sót",
+      "Vì Windows Server cấm cài chung GC với bất kỳ FSMO nào",
+      "Vì GC không có ổ cứng đủ lớn"
+    ],
+    "answer": 1,
+    "explanation": "Nếu Forest có nhiều Domain và không phải tất cả DC đều là GC, đặt Infrastructure Master chung với GC sẽ làm vô hiệu hóa tiến trình quét cập nhật tham chiếu đối tượng giữa các Domain."
+  }
+];
