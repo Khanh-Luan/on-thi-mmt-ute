@@ -1,6 +1,6 @@
 /* ==========================================================================
    Ngân hàng 230 câu Trắc nghiệm Cuối Kỳ – Mạng Máy Tính Căn Bản (NEES330380)
-   Đã kiểm chứng toán học tự động (IPv4 Subnet, VLSM, Supernet, IPv6, EUI-64)
+   Đã kiểm chứng toán học tự động (IPv4 Subnet, VLSM, Supernet, Wildcard)
    ========================================================================== */
 
 window.MMT_QUESTIONS = [
@@ -431,10 +431,10 @@ window.MMT_QUESTIONS = [
     "tag": "Lý thuyết",
     "prompt": "Một địa chỉ MAC chuẩn Ethernet dài bao nhiêu bit và gồm hai phần gì?",
     "options": [
-      "128 bit (8 nhóm Hex)",
+      "16 bit (số hiệu cổng)",
       "48 bit (24 bit OUI mã nhà sản xuất + 24 bit định danh thiết bị)",
       "32 bit (Network ID + Host ID)",
-      "64 bit (Prefix + Interface ID)"
+      "64 bit (8 byte)"
     ],
     "answer": 1,
     "explanation": "Địa chỉ MAC dài 48 bit (6 byte = 12 ký tự Hex), trong đó 24 bit đầu là OUI do IEEE cấp cho nhà sản xuất card mạng."
@@ -1123,7 +1123,7 @@ window.MMT_QUESTIONS = [
     "options": [
       "Classful có AD nhỏ hơn Classless",
       "Classless gửi kèm thông tin Subnet Mask trong các bản tin cập nhật định tuyến, còn Classful không gửi",
-      "Classless chỉ dùng IPv6",
+      "Classless chỉ dùng cho mạng lớp A",
       "Classless chạy trên cáp quang còn Classful chạy cáp đồng"
     ],
     "answer": 1,
@@ -1177,197 +1177,197 @@ window.MMT_QUESTIONS = [
   {
     "id": "c2-39",
     "chapter": 2,
-    "topic": "IPv6 Cấu trúc",
-    "tag": "Lý thuyết",
-    "prompt": "Địa chỉ IPv6 có độ dài bao nhiêu bit và được biểu diễn như thế nào?",
+    "topic": "Cấu trúc IPv4",
+    "tag": "Tính toán",
+    "prompt": "Giá trị thập phân của octet nhị phân `10101100` (thường gặp ở đầu dải Private lớp B) là bao nhiêu?",
     "options": [
-      "48 bit, gồm 6 nhóm Hex",
-      "128 bit, gồm 4 nhóm thập phân ngăn cách bằng dấu chấm",
-      "128 bit, gồm 8 nhóm × 4 chữ số thập lục phân (Hex) ngăn cách bằng dấu hai chấm (:)",
-      "64 bit, gồm 4 nhóm thập phân"
+      "192",
+      "176",
+      "172",
+      "168"
     ],
     "answer": 2,
-    "explanation": "IPv6 dài 128 bit (2¹²⁸ ≈ 3.4×10³⁸ địa chỉ), chia thành 8 nhóm 16-bit (mỗi nhóm 4 ký tự Hex)."
+    "explanation": "10101100₂ = 128 + 32 + 8 + 4 = 172 (octet đầu của dải Private 172.16.0.0/12)."
   },
   {
     "id": "c2-40",
     "chapter": 2,
-    "topic": "IPv6 Cấu trúc",
+    "topic": "Subnet Mask",
     "tag": "Lý thuyết",
-    "prompt": "Điểm khác biệt nổi bật giữa IPv6 và IPv4 về cách truyền thông quảng bá và chuyển dịch địa chỉ là gì?",
+    "prompt": "Vì sao chuỗi `255.255.255.200` KHÔNG THỂ là một Subnet Mask hợp lệ trong IPv4?",
     "options": [
-      "IPv6 không còn địa chỉ Broadcast (thay bằng Multicast/Anycast) và không cần dùng NAT nhờ không gian địa chỉ khổng lồ",
-      "IPv6 vẫn bắt buộc dùng NAT và Broadcast như IPv4",
-      "IPv6 có kích thước Header thay đổi phức tạp hơn IPv4",
-      "IPv6 không hỗ trợ địa chỉ Unicast"
+      "Vì 200 = 11001000₂ có bit 1 và bit 0 xen kẽ nhau, vi phạm quy tắc Subnet Mask bắt buộc toàn bộ bit 1 nằm liên tiếp bên trái và toàn bộ bit 0 nằm liên tiếp bên phải",
+      "Vì 200 là số chẵn",
+      "Vì mạng lớp C chỉ dùng .0",
+      "Vì Subnet Mask không được vượt quá 192"
     ],
     "answer": 0,
-    "explanation": "IPv6 bỏ hoàn toàn Broadcast (dùng Multicast thay thế), loại bỏ nhu cầu NAT và dùng Header cố định 40 byte tối ưu xử lý ở Router."
+    "explanation": "Giá trị hợp lệ cho một octet Subnet Mask chỉ có 9 số: 0, 128, 192, 224, 240, 248, 252, 254, 255 (bit 1 liên tiếp từ trái sang phải)."
   },
   {
     "id": "c2-41",
     "chapter": 2,
-    "topic": "IPv6 Cấu trúc",
-    "tag": "Lý thuyết",
-    "prompt": "Trong một địa chỉ IPv6 Global Unicast chuẩn (/64), 128 bit thường được phân chia thành những phần nào?",
+    "topic": "Subnetting FLSM",
+    "tag": "Tính toán",
+    "prompt": "Cho địa chỉ `192.168.50.140/27`. Địa chỉ mạng (Network ID), Broadcast và dải Host dùng được là gì?",
     "options": [
-      "96 bit Prefix + 32 bit MAC",
-      "48 bit Global Routing Prefix + 16 bit Subnet ID + 64 bit Interface ID",
-      "32 bit Network + 96 bit Host",
-      "64 bit Global Routing Prefix + 64 bit Subnet ID"
+      "Network: .96 · Broadcast: .127 · Host: .97 – .126",
+      "Network: .128 · Broadcast: .191 · Host: .129 – .190",
+      "Network: .128 · Broadcast: .159 · Host: .129 – .158",
+      "Network: .136 · Broadcast: .143 · Host: .137 – .142"
     ],
-    "answer": 1,
-    "explanation": "Cấu trúc kinh điển của IPv6 Global Unicast: 48 bit Global Routing Prefix + 16 bit Subnet ID (= 64 bit Network Prefix) + 64 bit Interface ID."
+    "answer": 2,
+    "explanation": "/27 có Block Size = 32 (0, 32, 64, 96, 128, 160...). Vì 128 ≤ 140 < 160 nên Network = 192.168.50.128, Broadcast = 192.168.50.159, Host từ .129 đến .158."
   },
   {
     "id": "c2-42",
     "chapter": 2,
-    "topic": "IPv6 Rút gọn",
+    "topic": "Subnetting FLSM",
     "tag": "Tính toán",
-    "prompt": "Dạng rút gọn đúng chuẩn nhất của địa chỉ IPv6 2001:0db8:0000:0000:0000:ff00:0042:8329 là gì?",
+    "prompt": "Tìm địa chỉ Network ID và Broadcast của địa chỉ `10.20.30.99/29`.",
     "options": [
-      "2001:0db8::ff00:42:8329",
-      "2001:db8::ff00:42:8329",
-      "2001:db8:0::ff00:42:8329",
-      "2001:db8::ff:42:8329"
+      "Network: 10.20.30.98 · Broadcast: 10.20.30.101",
+      "Network: 10.20.30.96 · Broadcast: 10.20.30.103",
+      "Network: 10.20.30.64 · Broadcast: 10.20.30.127",
+      "Network: 10.20.30.96 · Broadcast: 10.20.30.111"
     ],
     "answer": 1,
-    "explanation": "Bỏ 0 đầu mỗi nhóm (0db8→db8, 0042→42; GIỮ nguyên 00 ở cuối ff00!) và thay 3 nhóm 0000 liên tiếp bằng :: → 2001:db8::ff00:42:8329."
+    "explanation": "/29 có Block Size = 8 (..., 88, 96, 104). Vì 96 ≤ 99 < 104 → Network = 10.20.30.96, Broadcast = 10.20.30.103 (6 host: .97–.102)."
   },
   {
     "id": "c2-43",
     "chapter": 2,
-    "topic": "IPv6 Rút gọn",
+    "topic": "Subnetting FLSM",
     "tag": "Tính toán",
-    "prompt": "Rút gọn địa chỉ IPv6 fe80:0000:0000:0000:020c:29ff:fe1a:00b0 thành dạng ngắn gọn nhất:",
+    "prompt": "Mạng `172.16.10.0/23` có Subnet Mask, tổng số host sử dụng được và địa chỉ Broadcast là bao nhiêu?",
     "options": [
-      "fe8::20c:29ff:fe1a:b",
-      "fe80::20c:29ff:fe1a:b0",
-      "fe80:0::20c:29ff:fe1a:b0",
-      "fe80::2c:29ff:fe1a:b0"
+      "255.255.254.0 — 512 host — Broadcast: 172.16.10.255",
+      "255.255.254.0 — 510 host — Broadcast: 172.16.11.255",
+      "255.255.255.0 — 254 host — Broadcast: 172.16.10.255",
+      "255.255.252.0 — 1022 host — Broadcast: 172.16.11.255"
     ],
     "answer": 1,
-    "explanation": "Chỉ bỏ số 0 ĐỨNG ĐẦU mỗi nhóm: 020c→20c (giữ 0 giữa), 00b0→b0 (giữ 0 cuối), fe80 giữ nguyên 0 cuối; 3 nhóm 0000 thành :: → fe80::20c:29ff:fe1a:b0."
+    "explanation": "/23 còn h = 32 − 23 = 9 bit host → 2⁹ − 2 = 510 host dùng được; Block Size ở octet 3 = 2 (10 và 11) → Mask 255.255.254.0, Broadcast = 172.16.11.255."
   },
   {
     "id": "c2-44",
     "chapter": 2,
-    "topic": "IPv6 Rút gọn",
+    "topic": "Subnetting FLSM",
     "tag": "Tình huống",
-    "prompt": "Vì sao cách viết IPv6 `2001:db8::1::5` là KHÔNG HỢP LỆ?",
+    "prompt": "Hai máy tính đặt địa chỉ `192.168.88.190/26` và `192.168.88.195/26` cắm chung vào một Switch Layer 2 (không có Router). Hai máy có ping thấy nhau không?",
     "options": [
-      "Vì thiếu prefix /64",
-      "Vì thiếu số 0 đứng đầu",
-      "Vì IPv6 không cho phép chữ cái d và b",
-      "Vì ký hiệu :: chỉ được phép xuất hiện TỐI ĐA 1 LẦN trong một địa chỉ IPv6 (xuất hiện 2 lần sẽ không biết mỗi chỗ có bao nhiêu nhóm 0)"
+      "Không, vì .190 là địa chỉ Broadcast",
+      "Có, vì chênh nhau chỉ 5 đơn vị ở octet cuối",
+      "Có, vì cùng lớp C 192.168.88.0",
+      "Không, vì .190 thuộc subnet 192.168.88.128/26 (.128–.191) còn .195 thuộc subnet 192.168.88.192/26 (.192–.255)"
     ],
     "answer": 3,
-    "explanation": "Nếu có 2 dấu :: sẽ không thể khôi phục chính xác số lượng nhóm 0000 bị rút gọn ở từng vị trí, nên chuẩn cấm tuyệt đối dùng :: quá 1 lần."
+    "explanation": "/26 có Block Size = 64 → ranh giới chia cắt nằm ngay tại .192 (khối .128–.191 và khối .192–.255). Khác subnet nên bắt buộc phải có Router định tuyến."
   },
   {
     "id": "c2-45",
     "chapter": 2,
-    "topic": "IPv6 Rút gọn",
+    "topic": "Subnetting FLSM",
     "tag": "Tính toán",
-    "prompt": "Dạng đầy đủ (khai triển 8 nhóm) của địa chỉ IPv6 `2001:db8:0:a00::1` là gì?",
+    "prompt": "Từ mạng lớp B `172.16.0.0/16`, quản trị viên muốn chia thành các mạng con `/24` (Mask `255.255.255.0`). Số lượng mạng con tạo ra và số host dùng được trên mỗi mạng con là bao nhiêu?",
     "options": [
-      "2001:0db8:0000:000a:0000:0000:0000:0001",
-      "2001:0db8:0000:a000:0000:0000:0000:0001",
-      "2001:0db8:0000:0a00:0000:0000:0000:0001",
-      "2001:0db8:0000:0a00:0000:0000:0001"
+      "254 mạng con — 256 host/mạng",
+      "256 mạng con — 254 host/mạng",
+      "128 mạng con — 510 host/mạng",
+      "64 mạng con — 1022 host/mạng"
     ],
-    "answer": 2,
-    "explanation": "Địa chỉ có sẵn 5 nhóm (2001, db8, 0, a00, 1) → dấu :: đại diện cho 8 − 5 = 3 nhóm 0000; nhóm a00 bù 0 vào bên trái thành 0a00."
+    "answer": 1,
+    "explanation": "Mượn n = 24 − 16 = 8 bit → 2⁸ = 256 mạng con; còn h = 8 bit → 2⁸ − 2 = 254 host/mạng."
   },
   {
     "id": "c2-46",
     "chapter": 2,
-    "topic": "IPv6 EUI-64",
+    "topic": "VLSM",
     "tag": "Tính toán",
-    "prompt": "Áp dụng thuật toán EUI-64 cho địa chỉ MAC `00:1A:2B:3C:4D:5E`, phần Interface ID 64-bit thu được là gì?",
+    "prompt": "Một văn phòng có 3 phòng ban: Kinh doanh (25 máy), Kỹ thuật (12 máy), Kế toán (5 máy). Dùng VLSM từ `192.168.20.0/24`, bộ 3 prefix nhỏ gọn nhất cấp cho 3 phòng lần lượt là gì?",
     "options": [
-      "001a:2bff:fe3c:4d5e",
-      "021a:2bfe:ff3c:4d5e",
-      "011a:2bff:fe3c:4d5e",
-      "21a:2bff:fe3c:4d5e (021a:2bff:fe3c:4d5e)"
+      "/27 (30 host) · /28 (14 host) · /29 (6 host)",
+      "/28 · /29 · /30",
+      "/27 · /27 · /27",
+      "/26 (62 host) · /27 (30 host) · /28 (14 host)"
     ],
-    "answer": 3,
-    "explanation": "B1: Tách đôi & chèn FFFE → 001A:2BFF:FE3C:4D5E. B2: Đảo bit thứ 7 (trọng số 2) của byte đầu 00₁₆ (0000 0000₂ → 0000 0010₂ = 02₁₆) → 021a:2bff:fe3c:4d5e = 21a:2bff:fe3c:4d5e."
+    "answer": 0,
+    "explanation": "25 máy cần 2⁵−2 = 30 (/27); 12 máy cần 2⁴−2 = 14 (/28); 5 máy cần 2³−2 = 6 (/29). Tổng cộng chỉ tốn 32 + 16 + 8 = 56 IP!"
   },
   {
     "id": "c2-47",
     "chapter": 2,
-    "topic": "IPv6 EUI-64",
+    "topic": "VLSM",
     "tag": "Tính toán",
-    "prompt": "Cho địa chỉ MAC `5C:26:0A:11:22:33`. Sau khi chèn FFFE và đảo bit thứ 7 (U/L) theo EUI-64, byte đầu tiên `5C` sẽ biến đổi thành giá trị Hex nào?",
+    "prompt": "Một mạng con có tổng cộng 16 địa chỉ IP (bao gồm cả Network ID và Broadcast) sẽ ứng với prefix và Subnet Mask nào?",
     "options": [
-      "5A",
-      "5E",
-      "5D",
-      "7C"
+      "/29 — 255.255.255.248",
+      "/28 — 255.255.255.240",
+      "/27 — 255.255.255.224",
+      "/26 — 255.255.255.192"
     ],
     "answer": 1,
-    "explanation": "C₁₆ = 1100₂; bit thứ 7 (trọng số 2 từ phải sang) đang là 0 → đảo thành 1 → 1110₂ = E₁₆ ⇒ 5C → 5E (Mẹo: 5C XOR 02 = 5E)."
+    "explanation": "16 = 2⁴ → cần h = 4 bit host → Prefix = 32 − 4 = /28; Mask = 256 − 16 = 240 (255.255.255.240), có 14 host dùng được."
   },
   {
     "id": "c2-48",
     "chapter": 2,
-    "topic": "IPv6 EUI-64",
+    "topic": "Supernetting / CIDR",
     "tag": "Tính toán",
-    "prompt": "Cho địa chỉ MAC `AA:BB:CC:11:22:33`. Kết quả Interface ID 64-bit tạo bởi EUI-64 là gì?",
+    "prompt": "Tuyến gộp (Route Summary) chính xác nhất cho 4 mạng `172.16.8.0/24`, `172.16.9.0/24`, `172.16.10.0/24` và `172.16.11.0/24` là gì?",
     "options": [
-      "abbb:ccff:fe11:2233",
-      "a8bb:ccff:fe11:2233",
-      "acbb:ccff:fe11:2233",
-      "aabb:ccff:fe11:2233"
+      "172.16.0.0/20",
+      "172.16.8.0/21",
+      "172.16.8.0/23",
+      "172.16.8.0/22"
     ],
-    "answer": 1,
-    "explanation": "Byte đầu AA₁₆ có chữ số thứ hai là A = 1010₂ (bit trọng số 2 đang là 1) → đảo thành 0 → 1000₂ = 8 ⇒ AA → A8. Kết quả: a8bb:ccff:fe11:2233."
+    "answer": 3,
+    "explanation": "4 = 2² mạng /24 liên tiếp và 8 chia hết cho 4 → giảm 2 bit: 24 − 2 = /22 ⇒ 172.16.8.0/22 (Mask 255.255.252.0)."
   },
   {
     "id": "c2-49",
     "chapter": 2,
-    "topic": "Phân loại IPv6",
+    "topic": "Địa chỉ đặc biệt",
     "tag": "Lý thuyết",
-    "prompt": "Ghép đúng prefix IPv6 tương ứng với 3 loại địa chỉ: Global Unicast, Link-Local và Unique Local (ULA):",
+    "prompt": "Các địa chỉ Multicast lớp D quen thuộc `224.0.0.5`, `224.0.0.9` và `224.0.0.10` lần lượt được sử dụng bởi những giao thức định tuyến nào?",
     "options": [
-      "Global: FE80::/10 · Link-Local: 2000::/3 · ULA: FC00::/7",
-      "Global: FF00::/8 · Link-Local: FE80::/10 · ULA: 2000::/3",
-      "Global: FC00::/7 · Link-Local: ::1/128 · ULA: FE80::/10",
-      "Global: 2000::/3 · Link-Local: FE80::/10 · ULA: FC00::/7"
+      "OSPF · RIPv2 · EIGRP",
+      "EIGRP · RIPv1 · OSPF",
+      "DHCP · DNS · FTP",
+      "RIPv2 · OSPF · BGP"
     ],
-    "answer": 3,
-    "explanation": "Global Unicast (Public): 2000::/3; Link-Local (nội bộ liên kết, không qua Router): FE80::/10; Unique Local (Private): FC00::/7."
+    "answer": 0,
+    "explanation": "Ghi nhớ các địa chỉ Multicast lớp D hay thi: `.1` all hosts, `.2` all routers, `.5/.6` OSPF, `.9` RIPv2, `.10` EIGRP."
   },
   {
     "id": "c2-50",
     "chapter": 2,
-    "topic": "Phân loại IPv6",
-    "tag": "Lý thuyết",
-    "prompt": "Trong IPv6, địa chỉ Loopback (tương đương 127.0.0.1) và tiền tố địa chỉ Multicast lần lượt là gì?",
+    "topic": "IP Private & NAT",
+    "tag": "Tình huống",
+    "prompt": "Hai máy tính nội bộ `192.168.1.10` và `192.168.1.20` cùng truy cập một trang Web trên Internet thông qua Router chạy PAT (1 IP Public `203.0.113.5`). Khi gói tin phản hồi quay về `203.0.113.5`, Router căn cứ vào thông tin gì để trả về đúng máy nguồn?",
     "options": [
-      "::1/128 và FC00::/7",
-      "::/128 và FE80::/10",
-      "::1/128 và FF00::/8",
-      "2001::1 và 224::/4"
+      "Gửi Broadcast ra toàn bộ mạng nội bộ để cả hai máy tự lọc",
+      "Căn cứ vào bảng ánh xạ NAT/PAT dựa theo số hiệu cổng (Port) đã được Router gán riêng cho từng phiên kết nối",
+      "Căn cứ vào địa chỉ MAC của Web Server",
+      "Chỉ trả về cho máy có IP nhỏ hơn"
     ],
-    "answer": 2,
-    "explanation": "::1/128 là Loopback; ::/128 là Unspecified (0.0.0.0); FF00::/8 là toàn bộ dải Multicast IPv6."
+    "answer": 1,
+    "explanation": "PAT (NAT Overload) lưu bảng ánh xạ `(IP Private : Port nguồn) ↔ (IP Public : Port biên dịch)` nên khi gói trả về đúng Port biên dịch, Router chuyển chính xác về máy nội bộ tương ứng."
   },
   {
     "id": "c2-51",
     "chapter": 2,
-    "topic": "Phân loại IPv6",
-    "tag": "Lý thuyết",
-    "prompt": "Trong IPv6, loại địa chỉ nào được gán chung cho nhiều máy chủ đặt ở các vị trí khác nhau để gói tin tự động được định tuyến tới máy chủ GẦN NHẤT?",
+    "topic": "Subnetting FLSM",
+    "tag": "Tình huống",
+    "prompt": "Một máy trạm được gán IP `192.168.10.70/26` và đặt Default Gateway là `192.168.10.1`. Vì sao máy này vẫn ping được các máy cùng phòng (như `.75/26`) nhưng KHÔNG THỂ truy cập Internet hay các mạng khác?",
     "options": [
-      "Unicast",
-      "Link-Local",
-      "Multicast",
-      "Anycast"
+      "Vì địa chỉ `.70` là địa chỉ Broadcast",
+      "Vì thiếu địa chỉ Loopback 127.0.0.1",
+      "Vì mạng con của máy là `192.168.10.64/26` (.65–.126), còn Default Gateway `.1` nằm ở subnet khác (`192.168.10.0/26`) — Default Gateway BẮT BUỘC phải cùng subnet với host",
+      "Vì mạng lớp C không hỗ trợ Default Gateway"
     ],
-    "answer": 3,
-    "explanation": "Anycast lấy từ không gian Unicast và gán cho nhiều nút; Router tự chuyển gói tới nút có khoảng cách định tuyến gần nhất (hay dùng cho DNS Root Server, CDN)."
+    "answer": 2,
+    "explanation": "Default Gateway luôn phải là một địa chỉ host hợp lệ nằm CÙNG subnet với thiết bị (ở đây phải nằm trong dải `.65`–`.126`, thường là `.65` hoặc `.126`)."
   },
   {
     "id": "c3-01",
@@ -2297,7 +2297,7 @@ window.MMT_QUESTIONS = [
       "7 cụm"
     ],
     "answer": 0,
-    "explanation": "Có 13 cụm máy chủ gốc (a.root-servers.net đến m.root-servers.net), được nhân bản toàn cầu bằng kỹ thuật Anycast."
+    "explanation": "Có 13 cụm máy chủ gốc (a.root-servers.net đến m.root-servers.net), được nhân bản phân tán trên toàn cầu để đảm bảo tốc độ và độ sẵn sàng cao."
   },
   {
     "id": "c4-13",
@@ -2334,15 +2334,15 @@ window.MMT_QUESTIONS = [
     "chapter": 4,
     "topic": "DNS",
     "tag": "Lý thuyết",
-    "prompt": "Bản ghi DNS nào dùng để ánh xạ tên miền sang địa chỉ IPv6 (128-bit)?",
+    "prompt": "Hai bản ghi DNS `A` và `NS` lần lượt thực hiện nhiệm vụ gì trong một vùng tên miền?",
     "options": [
-      "PTR",
-      "A",
-      "AAAA",
-      "CNAME"
+      "`A`: phân giải ngược IP sang tên miền · `NS`: chứa bản ghi SPF",
+      "`A`: ánh xạ tên miền sang địa chỉ IPv4 (32-bit) · `NS`: chỉ định máy chủ DNS có thẩm quyền (Authoritative Name Server) của vùng",
+      "`A`: bí danh tên miền · `NS`: chỉ định Mail Server",
+      "`A`: cấp phát IP động · `NS`: chặn truy vấn DNS"
     ],
-    "answer": 2,
-    "explanation": "Bản ghi `A` trỏ tên miền sang IPv4 (32-bit); `AAAA` (Quad-A) trỏ tên miền sang IPv6 (128-bit = 4 × 32 bit)."
+    "answer": 1,
+    "explanation": "Bản ghi `A` (Address) trỏ tên miền sang địa chỉ IPv4 32-bit; bản ghi `NS` (Name Server) chỉ ra máy chủ DNS quản lý chính thức vùng đó."
   },
   {
     "id": "c4-16",
@@ -2682,7 +2682,7 @@ window.MMT_QUESTIONS = [
     "prompt": "Chuẩn mở rộng nào cho phép Email vốn ban đầu chỉ hỗ trợ ký tự ASCII 7-bit có thể gửi được tiếng Việt có dấu và tệp đính kèm (PDF, ảnh, Word)?",
     "options": [
       "MIME (Multipurpose Internet Mail Extensions)",
-      "EUI-64",
+      "ARP",
       "DHCP",
       "CSMA/CA"
     ],

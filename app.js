@@ -345,7 +345,7 @@
         <button type="button" class="btn btn-secondary" id="btn-clear-search">Quay lại Chương ${activeChapterId}</button>
       </div>
       ${hits.length === 0
-        ? `<div class="card"><p style="margin:0;color:var(--text-muted);">Không tìm thấy nội dung phù hợp. Thử các từ khóa ngắn hơn như <code>VLSM</code>, <code>EUI-64</code>, <code>OSPF</code>, <code>STP</code>, <code>DORA</code>, <code>MX</code>, <code>AGDLP</code>, <code>LSDOU</code>.</p></div>`
+        ? `<div class="card"><p style="margin:0;color:var(--text-muted);">Không tìm thấy nội dung phù hợp. Thử các từ khóa ngắn hơn như <code>VLSM</code>, <code>NAT</code>, <code>OSPF</code>, <code>STP</code>, <code>DORA</code>, <code>MX</code>, <code>AGDLP</code>, <code>LSDOU</code>.</p></div>`
         : `<div class="section-stack">
             ${hits.map(({ ch, sec }) => `
               <details class="theory-section" id="search-${sec.id}" open>

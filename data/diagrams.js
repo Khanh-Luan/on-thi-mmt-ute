@@ -1,5 +1,5 @@
 /* ==========================================================================
-   12 Sơ đồ kỹ thuật SVG sắc nét (tự thích ứng Light / Dark mode qua CSS vars)
+   9 Sơ đồ kỹ thuật SVG sắc nét (tự thích ứng Light / Dark mode qua CSS vars)
    ========================================================================== */
 
 window.MMT_DIAGRAMS = {
@@ -216,7 +216,7 @@ window.MMT_DIAGRAMS = {
   },
 
   subnet_vlsm: {
-    caption: "Hình 2.1: Chia mạng VLSM không chồng lấn từ 192.168.1.0/24 — Luôn xếp phòng lớn nhất trước!",
+    caption: "Hình 2.2: Chia mạng VLSM không chồng lấn từ 192.168.1.0/24 — Luôn xếp phòng lớn nhất trước!",
     svg: `<svg viewBox="0 0 820 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ chia mạng VLSM từ 192.168.1.0/24">
       <text x="410" y="24" text-anchor="middle" font-size="14" font-weight="800" fill="var(--svg-text)">Không gian gốc: 192.168.1.0 /24 (256 địa chỉ: .0 → .255)</text>
 
@@ -263,49 +263,6 @@ window.MMT_DIAGRAMS = {
       <text x="562" y="162" font-size="12" font-weight="800" fill="#d97706">Bước 3: Xác định 4 mốc</text>
       <text x="562" y="180" font-size="11" fill="var(--svg-muted)">Net = đầu khối · Broad = Net + B − 1</text>
       <text x="562" y="195" font-size="11" fill="var(--svg-muted)">Host = [Net+1 .. Broad−1]</text>
-    </svg>`
-  },
-
-  ipv6_eui64: {
-    caption: "Hình 2.2: Cấu trúc địa chỉ IPv6 (128 bit) & Quy trình tạo Interface ID bằng EUI-64 (đảo bit thứ 7)",
-    svg: `<svg viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ cấu trúc IPv6 và thuật toán EUI-64">
-      <!-- Top: IPv6 128-bit structure -->
-      <text x="410" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--svg-text)">Cấu trúc IPv6 Global Unicast (128 bit = 8 nhóm × 4 ký tự Hex)</text>
-
-      <rect x="30" y="34" width="280" height="44" rx="8" fill="#2563eb" fill-opacity="0.2" stroke="#2563eb" stroke-width="1.6"/>
-      <text x="170" y="54" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--svg-text)">Global Routing Prefix (48 bit)</text>
-      <text x="170" y="70" text-anchor="middle" font-size="10.5" font-family="monospace" fill="var(--svg-muted)">VD: 2001:0DB8:ACAD</text>
-
-      <rect x="316" y="34" width="110" height="44" rx="8" fill="#0d9488" fill-opacity="0.2" stroke="#0d9488" stroke-width="1.6"/>
-      <text x="371" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-text)">Subnet (16b)</text>
-      <text x="371" y="70" text-anchor="middle" font-size="10.5" font-family="monospace" fill="var(--svg-muted)">:0001</text>
-
-      <rect x="432" y="34" width="358" height="44" rx="8" fill="#7c3aed" fill-opacity="0.2" stroke="#7c3aed" stroke-width="1.6"/>
-      <text x="611" y="54" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--svg-text)">Interface ID (64 bit — giống phần Host)</text>
-      <text x="611" y="70" text-anchor="middle" font-size="10.5" font-family="monospace" fill="var(--svg-muted)">Thủ công / Ngẫu nhiên / EUI-64</text>
-
-      <!-- Bottom: EUI-64 3 steps -->
-      <rect x="30" y="96" width="760" height="140" rx="12" fill="var(--svg-card)" stroke="var(--svg-stroke)"/>
-      <text x="410" y="118" text-anchor="middle" font-size="13" font-weight="800" fill="var(--svg-text)">3 bước EUI-64 từ MAC 48-bit: 00:1A:2B : 3C:4D:5E</text>
-
-      <rect x="48" y="132" width="215" height="86" rx="8" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb"/>
-      <text x="155" y="152" text-anchor="middle" font-size="12" font-weight="800" fill="#2563eb">B1. Tách đôi + Chèn FFFE</text>
-      <text x="155" y="174" text-anchor="middle" font-size="12" font-family="monospace" font-weight="700" fill="var(--svg-text)">001A:2B<tspan fill="#dc2626">FF:FE</tspan>3C:4D5E</text>
-      <text x="155" y="196" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">48 bit + 16 bit = 64 bit</text>
-
-      <text x="278" y="178" text-anchor="middle" font-size="18" font-weight="800" fill="var(--svg-line)">→</text>
-
-      <rect x="292" y="132" width="236" height="86" rx="8" fill="#d97706" fill-opacity="0.14" stroke="#d97706"/>
-      <text x="410" y="152" text-anchor="middle" font-size="12" font-weight="800" fill="#d97706">B2. Đảo bit thứ 7 (U/L, trọng số 2)</text>
-      <text x="410" y="174" text-anchor="middle" font-size="11.5" font-family="monospace" font-weight="700" fill="var(--svg-text)">00₁₆ = 0000 00<tspan fill="#dc2626">0</tspan>0₂</text>
-      <text x="410" y="194" text-anchor="middle" font-size="11.5" font-family="monospace" font-weight="700" fill="var(--svg-text)">Đảo → 0000 00<tspan fill="#15803d">1</tspan>0₂ = 02₁₆</text>
-
-      <text x="543" y="178" text-anchor="middle" font-size="18" font-weight="800" fill="var(--svg-line)">→</text>
-
-      <rect x="558" y="132" width="214" height="86" rx="8" fill="#15803d" fill-opacity="0.14" stroke="#15803d"/>
-      <text x="665" y="152" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">B3. Kết quả (bỏ 0 đầu)</text>
-      <text x="665" y="176" text-anchor="middle" font-size="12" font-family="monospace" font-weight="800" fill="var(--svg-text)">21A:2BFF:FE3C:4D5E</text>
-      <text x="665" y="198" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">Mẹo: Byte đầu XOR 02₁₆</text>
     </svg>`
   },
 
@@ -701,7 +658,7 @@ window.MMT_DIAGRAMS = {
   },
 
   nat_pat_private: {
-    caption: "Hình 2.3: Ba dải IP Private (RFC 1918) đi ra Internet qua cơ chế PAT / NAT Overload (biên dịch IP + Port)",
+    caption: "Hình 2.1: Ba dải IP Private (RFC 1918) đi ra Internet qua cơ chế PAT / NAT Overload (biên dịch IP + Port)",
     svg: `<svg viewBox="0 0 820 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ NAT PAT từ IP Private ra Public">
       <rect x="16" y="16" width="246" height="172" rx="12" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-dasharray="5 4"/>
       <text x="139" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2563eb">Mạng nội bộ (IP Private – RFC 1918)</text>

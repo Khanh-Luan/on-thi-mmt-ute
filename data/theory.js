@@ -44,7 +44,7 @@ window.MMT_THEORY = [
                 <tr><td><strong>End Device</strong></td><td>Tầng 1–7</td><td>IP + MAC</td><td>Thiết bị đầu cuối tạo/nhận dữ liệu (PC, Server, Smartphone, Máy in mạng)</td></tr>
                 <tr><td><strong>Hub / Repeater</strong></td><td>Tầng 1 (Physical)</td><td>Không đọc địa chỉ</td><td>Khuếch đại &amp; phát lại (<strong>broadcast/flood</strong>) ra mọi cổng; toàn bộ Hub là <strong>1 Collision Domain</strong> &amp; 1 Broadcast Domain; bán song công (half-duplex)</td></tr>
                 <tr><td><strong>Switch (L2)</strong></td><td>Tầng 2 (Data Link)</td><td>Địa chỉ <strong>MAC</strong> (48-bit)</td><td>Học MAC vào bảng MAC Table, chuyển đúng cổng đích; <strong>mỗi cổng là 1 Collision Domain riêng</strong> (full-duplex); <strong>tất cả các cổng chung 1 Broadcast Domain</strong> (khi chưa chia VLAN)</td></tr>
-                <tr><td><strong>Router</strong></td><td>Tầng 3 (Network)</td><td>Địa chỉ <strong>IP</strong> (32/128-bit)</td><td>Kết nối các mạng khác nhau, tìm đường (routing); <strong>mỗi cổng Router phân tách 1 Broadcast Domain riêng</strong> (chặn gói Broadcast)</td></tr>
+                <tr><td><strong>Router</strong></td><td>Tầng 3 (Network)</td><td>Địa chỉ <strong>IPv4</strong> (32-bit)</td><td>Kết nối các mạng khác nhau, tìm đường (routing); <strong>mỗi cổng Router phân tách 1 Broadcast Domain riêng</strong> (chặn gói Broadcast)</td></tr>
                 <tr><td><strong>Access Point (AP)</strong></td><td>Tầng 2 (Data Link)</td><td>MAC (802.11 ↔ 802.3)</td><td>Điểm truy cập phát sóng Wi-Fi, cầu nối thiết bị không dây vào mạng LAN có dây</td></tr>
               </tbody>
             </table>
@@ -117,7 +117,7 @@ window.MMT_THEORY = [
                 <tr><td><strong>6. Presentation</strong></td><td>Định dạng dữ liệu, mã hóa/giải mã (TLS/SSL), nén (JPEG, UTF-8, ASCII)</td></tr>
                 <tr><td><strong>5. Session</strong></td><td>Thiết lập, duy trì, đồng bộ và kết thúc phiên làm việc giữa 2 tiến trình</td></tr>
                 <tr><td><strong>4. Transport</strong></td><td><strong>3. Transport</strong></td><td><strong>Segment</strong> (TCP) / <strong>Datagram</strong> (UDP)</td><td>Truyền tiến trình–tiến trình (cổng <strong>Port</strong>), phân mảnh, kiểm soát lỗi &amp; luồng (TCP, UDP)</td></tr>
-                <tr><td><strong>3. Network</strong></td><td><strong>2. Internet</strong></td><td><strong>Packet</strong> (Gói tin)</td><td>Định địa chỉ logic (<strong>IP</strong>) và định tuyến (Routing) giữa các mạng (IPv4/IPv6, ICMP, OSPF, RIP · Router)</td></tr>
+                <tr><td><strong>3. Network</strong></td><td><strong>2. Internet</strong></td><td><strong>Packet</strong> (Gói tin)</td><td>Định địa chỉ logic (<strong>IP</strong>) và định tuyến (Routing) giữa các mạng (IPv4, ICMP, OSPF, RIP · Router)</td></tr>
                 <tr><td><strong>2. Data Link</strong></td><td rowspan="2"><strong>1. Network Access</strong></td><td><strong>Frame</strong> (Khung)</td><td>Địa chỉ vật lý <strong>MAC</strong>, đóng khung, kiểm lỗi <strong>FCS/CRC</strong>, điều khiển truy cập đường truyền (Ethernet, Wi-Fi · Switch, NIC)</td></tr>
                 <tr><td><strong>1. Physical</strong></td><td><strong>Bit</strong> (0/1)</td><td>Truyền chuỗi bit dưới dạng tín hiệu điện, ánh sáng hoặc sóng vô tuyến (Cáp đồng, quang, Hub)</td></tr>
               </tbody>
@@ -238,16 +238,16 @@ window.MMT_THEORY = [
   },
 
   /* ========================================================================
-     CHƯƠNG 2: ĐỊA CHỈ IP – IPv4, SUBNET, VLSM & IPv6 (113 SLIDES)
+     CHƯƠNG 2: ĐỊA CHỈ IPv4 – PHÂN LỚP, NAT, SUBNET & VLSM
      ======================================================================== */
   {
     id: 2,
-    shortTitle: "Địa chỉ IP (v4 & v6)",
-    title: "Chương 2: Địa chỉ IP (IPv4, NAT, FLSM, VLSM & IPv6)",
-    slides: "113 slides",
+    shortTitle: "Địa chỉ IPv4",
+    title: "Chương 2: Địa chỉ IPv4 (Phân lớp, NAT, FLSM, VLSM & CIDR)",
+    slides: "IPv4 trọng tâm",
     banner: "assets/ch2.jpg",
-    summary: "Làm chủ tuyệt đối IPv4 32-bit, phân lớp A–E, IP Private & NAT/PAT, chia mạng con FLSM, VLSM, gộp mạng CIDR/Supernetting, và trọn bộ IPv6 (rút gọn, thuật toán EUI-64 đảo bit 7, phân loại địa chỉ).",
-    tags: ["Phân lớp A–E", "IP Private & NAT", "Subnetting FLSM", "VLSM & CIDR", "IPv6 rút gọn", "EUI-64"],
+    summary: "Làm chủ tuyệt đối IPv4 32-bit, đổi nhị phân, phân lớp A–E, địa chỉ đặc biệt, IP Private & NAT/PAT, chia mạng con cố định FLSM, chia mạng chiều dài thay đổi VLSM và gộp mạng CIDR / Supernetting.",
+    tags: ["Phân lớp A–E", "Địa chỉ đặc biệt", "IP Private & NAT", "Subnetting FLSM", "VLSM", "CIDR / Supernet"],
     sections: [
       {
         id: "ch2-s1",
@@ -379,51 +379,6 @@ window.MMT_THEORY = [
             <em>Mẹo kiểm tra nhanh:</em> Gộp <code>2ᵏ</code> mạng /24 liên tiếp → prefix giảm <code>k</code> bit, và octet bắt đầu PHẢI chia hết cho <code>2ᵏ</code> (ở đây 4 chia hết cho 4 ✓; còn <code>.5</code>–<code>.8</code> KHÔNG gộp thành 1 mạng /22 được!).</p>
           </div>
         `
-      },
-      {
-        id: "ch2-s5",
-        title: "2.5 Địa chỉ IPv6: Cấu trúc 128-bit, Rút gọn, EUI-64 & Phân loại",
-        badge: "Cuối kỳ có thi!",
-        diagram: "ipv6_eui64",
-        html: `
-          <h3 class="sub-title">IPv4 vs IPv6 (Những điểm thay đổi cốt lõi)</h3>
-          <ul>
-            <li><strong>Độ dài:</strong> IPv6 dài <strong>128 bit</strong> (<code>2¹²⁸ ≈ 3.4 × 10³⁸</code> địa chỉ), viết thành <strong>8 nhóm × 4 chữ số thập lục phân (Hex)</strong> phân cách bằng dấu hai chấm <code>:</code>.</li>
-            <li><strong>Cấu trúc chuẩn Unicast:</strong> <code>64 bit Network Prefix</code> (gồm 48 bit Global Routing Prefix + 16 bit Subnet ID) + <code>64 bit Interface ID</code>.</li>
-            <li><strong>Khác biệt lớn:</strong> IPv6 <strong>KHÔNG cần NAT</strong> (đủ địa chỉ công cộng cho mọi thiết bị), <strong>KHÔNG có địa chỉ Broadcast</strong> (thay bằng Multicast &amp; Anycast), Header đơn giản cố định 40 byte, hỗ trợ tự cấu hình không trạng thái <strong>SLAAC</strong>.</li>
-          </ul>
-
-          <h3 class="sub-title">2 Quy tắc rút gọn IPv6 (Thuộc để làm trắc nghiệm 100%)</h3>
-          <ol>
-            <li><strong>Bỏ các số 0 đứng đầu (leading zeros)</strong> trong mỗi nhóm 4 ký tự (VD: <code>00ab → ab</code>, <code>0000 → 0</code>). <em>KHÔNG bao giờ bỏ số 0 ở cuối nhóm!</em> (<code>0a00 → a00</code>, cấm viết <code>a</code>).</li>
-            <li><strong>Thay thế 1 chuỗi các nhóm <code>0000</code> liên tiếp bằng <code>::</code></strong> — chỉ được dùng <strong>DUY NHẤT 1 LẦN</strong> trong cả địa chỉ (ưu tiên chuỗi dài nhất; nếu dài bằng nhau thì ưu tiên chuỗi bên trái theo RFC 5952).</li>
-          </ol>
-
-          <div class="callout callout-example">
-            <div class="callout-title">✅ Ví dụ Rút gọn &amp; Khai triển IPv6 + Tính EUI-64</div>
-            <p><strong>1. Rút gọn:</strong> <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code> → bỏ 0 đầu: <code>2001:db8:0:0:0:ff00:42:8329</code> → gộp chuỗi 0: <strong><code>2001:db8::ff00:42:8329</code></strong>.<br>
-            <strong>2. Tính EUI-64 từ MAC <code>5C:26:0A:11:22:33</code> với prefix <code>FE80::/64</code>:</strong><br>
-            • Tách đôi + chèn <code>FFFE</code>: <code>5C26:0AFF:FE11:2233</code>.<br>
-            • Đảo bit thứ 7 (U/L, trọng số 2) của byte đầu <code>5C₁₆</code>: <code>C = 1100₂</code> → đảo bit trọng số 2 thành <code>1110₂ = E</code> ⇒ <code>5C → 5E</code>.<br>
-            • Kết quả Link-Local: <strong><code>FE80::5E26:AFF:FE11:2233</code></strong>.</p>
-          </div>
-
-          <h3 class="sub-title">Phân loại các địa chỉ IPv6 quan trọng</h3>
-          <div class="table-wrapper" tabindex="0" role="region" aria-label="Bảng phân loại địa chỉ IPv6">
-            <table class="data-table">
-              <thead><tr><th>Loại địa chỉ IPv6</th><th>Prefix / Dạng</th><th>Tương đương IPv4 &amp; Ý nghĩa</th></tr></thead>
-              <tbody>
-                <tr><td><strong>Global Unicast (GUA)</strong></td><td><code>2000::/3</code> (thường <code>2001:</code>, <code>2400:</code>)</td><td>Tương đương <strong>IP Public</strong>, định tuyến toàn cầu trên Internet</td></tr>
-                <tr><td><strong>Link-Local</strong></td><td><code>FE80::/10</code></td><td>Giao tiếp nội bộ trong 1 liên kết/LAN (không qua Router); mọi cổng IPv6 bắt buộc có</td></tr>
-                <tr><td><strong>Unique Local (ULA)</strong></td><td><code>FC00::/7</code> (<code>FD00::/8</code>)</td><td>Tương đương <strong>IP Private</strong> (RFC 1918), dùng nội bộ doanh nghiệp</td></tr>
-                <tr><td><strong>Loopback</strong></td><td><code>::1/128</code></td><td>Tương đương <code>127.0.0.1</code></td></tr>
-                <tr><td><strong>Unspecified</strong></td><td><code>::/128</code></td><td>Tương đương <code>0.0.0.0</code> (chưa có IP; default route IPv6 là <code>::/0</code>)</td></tr>
-                <tr><td><strong>Multicast</strong></td><td><code>FF00::/8</code></td><td>Thay thế Broadcast (VD: <code>FF02::1</code> all nodes, <code>FF02::2</code> all routers)</td></tr>
-                <tr><td><strong>Anycast</strong></td><td>Lấy từ dải Unicast</td><td>Nhiều máy dùng chung 1 IP, gói tin tự đến <strong>thiết bị gần nhất</strong> theo bảng định tuyến</td></tr>
-              </tbody>
-            </table>
-          </div>
-        `
       }
     ]
   },
@@ -531,7 +486,7 @@ window.MMT_THEORY = [
               <ul>
                 <li><strong>Distance Vector:</strong> RIPv1/v2 (chỉ trao đổi bảng định tuyến với láng giềng trực tiếp, "nghe đồn").</li>
                 <li><strong>Advanced DV / Hybrid:</strong> EIGRP.</li>
-                <li><strong>Link State:</strong> OSPFv2/v3, IS-IS (xây bản đồ toàn mạng LSDB, chạy thuật toán Dijkstra).</li>
+                <li><strong>Link State:</strong> OSPFv2, IS-IS (xây bản đồ toàn mạng LSDB, chạy thuật toán Dijkstra).</li>
               </ul>
             </li>
             <li><strong>EGP (Exterior Gateway Protocol – giữa các AS khác nhau):</strong> Duy nhất hiện dùng là <strong>BGP-4</strong> — thuộc loại <strong>Path Vector</strong>, chạy trên <strong>TCP port 179</strong>, dùng thuộc tính <strong><code>AS_PATH</code></strong> để chống vòng lặp (gồm <strong>eBGP</strong> khác AS có AD=20 và <strong>iBGP</strong> cùng AS có AD=200).</li>
@@ -659,8 +614,8 @@ window.MMT_THEORY = [
     title: "Chương 4: Dịch vụ mạng (DHCP, DNS, Web, FTP & Email)",
     slides: "59 slides",
     banner: "assets/ch4.jpg",
-    summary: "Kiến trúc Client–Server, Socket & toàn bộ bảng Port bắt buộc thuộc, cơ chế DHCP (DORA, T1/T2, Relay, Snooping), phân giải DNS (8 bản ghi, đệ quy/tương tác), HTTP/HTTPS (URL, Status Code), FTP Active/Passive và Email (SMTP/POP3/IMAP, SPF/DKIM/DMARC).",
-    tags: ["Bảng Port", "DHCP DORA", "DNS 8 bản ghi", "HTTP/HTTPS", "FTP Active/Passive", "Email & SPF/DKIM"],
+    summary: "Kiến trúc Client–Server, Socket & toàn bộ bảng Port bắt buộc thuộc, cơ chế DHCP (DORA, T1/T2, Relay, Snooping), phân giải DNS (7 bản ghi trọng tâm, đệ quy/tương tác), HTTP/HTTPS (URL, Status Code), FTP Active/Passive và Email (SMTP/POP3/IMAP, SPF/DKIM/DMARC).",
+    tags: ["Bảng Port", "DHCP DORA", "DNS 7 bản ghi", "HTTP/HTTPS", "FTP Active/Passive", "Email & SPF/DKIM"],
     sections: [
       {
         id: "ch4-s1",
@@ -712,7 +667,7 @@ window.MMT_THEORY = [
       },
       {
         id: "ch4-s3",
-        title: "4.3 Dịch vụ DNS (Phân cấp, Truy vấn Đệ quy/Tương tác & 8 Bản ghi)",
+        title: "4.3 Dịch vụ DNS (Phân cấp, Truy vấn Đệ quy/Tương tác & 7 Bản ghi)",
         badge: "Trọng tâm",
         html: `
           <ul>
@@ -727,12 +682,11 @@ window.MMT_THEORY = [
             </li>
           </ul>
 
-          <div class="table-wrapper" tabindex="0" role="region" aria-label="Bảng 8 loại bản ghi DNS bắt buộc thuộc">
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Bảng 7 loại bản ghi DNS bắt buộc thuộc">
             <table class="data-table">
               <thead><tr><th>Bản ghi</th><th>Chức năng chính</th><th>Ví dụ / Ghi chú hay thi</th></tr></thead>
               <tbody>
                 <tr><td><strong><code>A</code></strong></td><td>Ánh xạ tên miền → <strong>IPv4</strong> (32-bit)</td><td><code>www.ute.edu.vn → 203.162.x.x</code></td></tr>
-                <tr><td><strong><code>AAAA</code></strong></td><td>Ánh xạ tên miền → <strong>IPv6</strong> (128-bit)</td><td>4 chữ A (128 = 4 × 32 bit)</td></tr>
                 <tr><td><strong><code>CNAME</code></strong></td><td>Bí danh (Alias): tên miền → tên miền chuẩn khác</td><td><code>blog.abc.com → abc.com</code></td></tr>
                 <tr><td><strong><code>MX</code></strong></td><td>Chỉ định <strong>Mail Server</strong> nhận thư cho miền</td><td>Có chỉ số ưu tiên (Priority): <strong>số nhỏ ưu tiên trước!</strong></td></tr>
                 <tr><td><strong><code>NS</code></strong></td><td>Chỉ định máy chủ DNS có thẩm quyền (Authoritative) của vùng</td><td><code>ns1.abc.vn</code></td></tr>

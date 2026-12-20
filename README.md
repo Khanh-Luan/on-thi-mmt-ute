@@ -3,9 +3,9 @@
 Ứng dụng web tĩnh (Static Site) tổng hợp trọn bộ kiến thức ôn thi trắc nghiệm cuối kỳ môn **Mạng Máy Tính Căn Bản (NEES330380)** bám sát 100% 5 chương bài giảng của Ths. Đỗ Minh Hậu (HCM-UTE).
 
 ## Tính năng chính (2 Tab gọn gàng)
-1. **Lý thuyết (5 Chương – 28 mục):**
-   - Bao phủ đầy đủ **Chương 1 (Tổng quan)**, **Chương 2 (IPv4, NAT, FLSM, VLSM, CIDR & IPv6/EUI-64)**, **Chương 3 (Routing, LPM, AD, RIPv2, OSPFv2, EIGRP, BGP, VLAN, 802.1Q, Inter-VLAN, STP/RSTP)**, **Chương 4 (DHCP, DNS, HTTP/S, FTP, Email)** và **Chương 5 (Workgroup, Active Directory, Kerberos, FSMO, AGDLP, Share ∩ NTFS, GPO LSDOU)**.
-   - Có **5 ảnh minh họa chương**, **10 sơ đồ kỹ thuật SVG**, bảng so sánh chuẩn, ví dụ giải từng bước và hộp cảnh báo *Bẫy trắc nghiệm*.
+1. **Lý thuyết (5 Chương – 27 mục):**
+   - Bao phủ đầy đủ **Chương 1 (Tổng quan)**, **Chương 2 (IPv4, Phân lớp, NAT, FLSM, VLSM & CIDR)**, **Chương 3 (Routing, LPM, AD, RIPv2, OSPFv2, EIGRP, BGP, VLAN, 802.1Q, Inter-VLAN, STP/RSTP)**, **Chương 4 (DHCP, DNS, HTTP/S, FTP, Email)** và **Chương 5 (Workgroup, Active Directory, Kerberos, FSMO, AGDLP, Share ∩ NTFS, GPO LSDOU)**.
+   - Có **5 ảnh minh họa chương**, **9 sơ đồ kỹ thuật SVG**, bảng so sánh chuẩn, ví dụ giải từng bước và hộp cảnh báo *Bẫy trắc nghiệm*.
    - Tìm kiếm nhanh khái niệm xuyên suốt cả 5 chương, hỗ trợ giao diện Sáng / Tối.
 2. **Trắc nghiệm (230 câu đã kiểm chứng toán học):**
    - Chương 1 (42 câu) · Chương 2 (52 câu) · Chương 3 (52 câu) · Chương 4 (42 câu) · Chương 5 (42 câu).
