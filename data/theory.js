@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Lý thuyết đầy đủ 5 Chương – Mạng Máy Tính Căn Bản (NEES330380 · HCM-UTE)
-   Bám sát 100% slide bài giảng Ths. Đỗ Minh Hậu (không bỏ sót nội dung nào)
+   Lý thuyết đầy đủ 6 Chương – Mạng Máy Tính Căn Bản (NEES330380 · HCM-UTE)
+   Bám sát 100% slide bài giảng Ths. Đỗ Minh Hậu (kèm IPv6, Chương 6 & Video)
    ========================================================================== */
 
 window.MMT_THEORY = [
@@ -13,6 +13,11 @@ window.MMT_THEORY = [
     title: "Chương 1: Tổng quan về Mạng máy tính",
     slides: "38 slides",
     banner: "assets/ch1.jpg",
+    video: {
+      src: "assets/videos/ch1.mp4",
+      title: "Video minh họa Chương 1: Đóng gói OSI ↔ TCP/IP, CSMA/CD & Đường đi gói tin",
+      highlights: ["Hub vs Switch vs Router", "Đóng gói 7 tầng OSI", "TCP 3-Way Handshake vs UDP", "ARP & Hop-by-Hop đổi MAC"]
+    },
     summary: "Nền tảng thiết bị mạng, môi trường truyền dẫn (UTP/STP & Cáp quang), mô hình OSI 7 tầng ↔ TCP/IP 4 tầng, TCP vs UDP, Ethernet 802.3 (CSMA/CD, ARP), Wi-Fi 802.11 (CSMA/CA) và cơ chế truyền gói tin Hop-by-Hop.",
     tags: ["PAN/LAN/MAN/WAN", "Hub/Switch/Router", "UTP/Quang", "OSI ↔ TCP/IP", "TCP vs UDP", "CSMA/CD & ARP", "Wi-Fi 802.11", "Hop-by-Hop"],
     sections: [
@@ -44,7 +49,7 @@ window.MMT_THEORY = [
                 <tr><td><strong>End Device</strong></td><td>Tầng 1–7</td><td>IP + MAC</td><td>Thiết bị đầu cuối tạo/nhận dữ liệu (PC, Server, Smartphone, Máy in mạng)</td></tr>
                 <tr><td><strong>Hub / Repeater</strong></td><td>Tầng 1 (Physical)</td><td>Không đọc địa chỉ</td><td>Khuếch đại &amp; phát lại (<strong>broadcast/flood</strong>) ra mọi cổng; toàn bộ Hub là <strong>1 Collision Domain</strong> &amp; 1 Broadcast Domain; bán song công (half-duplex)</td></tr>
                 <tr><td><strong>Switch (L2)</strong></td><td>Tầng 2 (Data Link)</td><td>Địa chỉ <strong>MAC</strong> (48-bit)</td><td>Học MAC vào bảng MAC Table, chuyển đúng cổng đích; <strong>mỗi cổng là 1 Collision Domain riêng</strong> (full-duplex); <strong>tất cả các cổng chung 1 Broadcast Domain</strong> (khi chưa chia VLAN)</td></tr>
-                <tr><td><strong>Router</strong></td><td>Tầng 3 (Network)</td><td>Địa chỉ <strong>IPv4</strong> (32-bit)</td><td>Kết nối các mạng khác nhau, tìm đường (routing); <strong>mỗi cổng Router phân tách 1 Broadcast Domain riêng</strong> (chặn gói Broadcast)</td></tr>
+                <tr><td><strong>Router</strong></td><td>Tầng 3 (Network)</td><td>Địa chỉ <strong>IP</strong> (32/128-bit)</td><td>Kết nối các mạng khác nhau, tìm đường (routing); <strong>mỗi cổng Router phân tách 1 Broadcast Domain riêng</strong> (chặn gói Broadcast)</td></tr>
                 <tr><td><strong>Access Point (AP)</strong></td><td>Tầng 2 (Data Link)</td><td>MAC (802.11 ↔ 802.3)</td><td>Điểm truy cập phát sóng Wi-Fi, cầu nối thiết bị không dây vào mạng LAN có dây</td></tr>
               </tbody>
             </table>
@@ -117,7 +122,7 @@ window.MMT_THEORY = [
                 <tr><td><strong>6. Presentation</strong></td><td>Định dạng dữ liệu, mã hóa/giải mã (TLS/SSL), nén (JPEG, UTF-8, ASCII)</td></tr>
                 <tr><td><strong>5. Session</strong></td><td>Thiết lập, duy trì, đồng bộ và kết thúc phiên làm việc giữa 2 tiến trình</td></tr>
                 <tr><td><strong>4. Transport</strong></td><td><strong>3. Transport</strong></td><td><strong>Segment</strong> (TCP) / <strong>Datagram</strong> (UDP)</td><td>Truyền tiến trình–tiến trình (cổng <strong>Port</strong>), phân mảnh, kiểm soát lỗi &amp; luồng (TCP, UDP)</td></tr>
-                <tr><td><strong>3. Network</strong></td><td><strong>2. Internet</strong></td><td><strong>Packet</strong> (Gói tin)</td><td>Định địa chỉ logic (<strong>IP</strong>) và định tuyến (Routing) giữa các mạng (IPv4, ICMP, OSPF, RIP · Router)</td></tr>
+                <tr><td><strong>3. Network</strong></td><td><strong>2. Internet</strong></td><td><strong>Packet</strong> (Gói tin)</td><td>Định địa chỉ logic (<strong>IP</strong>) và định tuyến (Routing) giữa các mạng (IPv4/IPv6, ICMP, OSPF, RIP · Router)</td></tr>
                 <tr><td><strong>2. Data Link</strong></td><td rowspan="2"><strong>1. Network Access</strong></td><td><strong>Frame</strong> (Khung)</td><td>Địa chỉ vật lý <strong>MAC</strong>, đóng khung, kiểm lỗi <strong>FCS/CRC</strong>, điều khiển truy cập đường truyền (Ethernet, Wi-Fi · Switch, NIC)</td></tr>
                 <tr><td><strong>1. Physical</strong></td><td><strong>Bit</strong> (0/1)</td><td>Truyền chuỗi bit dưới dạng tín hiệu điện, ánh sáng hoặc sóng vô tuyến (Cáp đồng, quang, Hub)</td></tr>
               </tbody>
@@ -238,16 +243,21 @@ window.MMT_THEORY = [
   },
 
   /* ========================================================================
-     CHƯƠNG 2: ĐỊA CHỈ IPv4 – PHÂN LỚP, NAT, SUBNET & VLSM
+     CHƯƠNG 2: ĐỊA CHỈ IP – IPv4, SUBNET, VLSM & IPv6 (113 SLIDES)
      ======================================================================== */
   {
     id: 2,
-    shortTitle: "Địa chỉ IPv4",
-    title: "Chương 2: Địa chỉ IPv4 (Phân lớp, NAT, FLSM, VLSM & CIDR)",
-    slides: "IPv4 trọng tâm",
+    shortTitle: "Địa chỉ IP (v4 & v6)",
+    title: "Chương 2: Địa chỉ IP (IPv4, NAT, FLSM, VLSM & IPv6)",
+    slides: "113 slides",
     banner: "assets/ch2.jpg",
-    summary: "Làm chủ tuyệt đối IPv4 32-bit, đổi nhị phân, phân lớp A–E, địa chỉ đặc biệt, IP Private & NAT/PAT, chia mạng con cố định FLSM, chia mạng chiều dài thay đổi VLSM và gộp mạng CIDR / Supernetting.",
-    tags: ["Phân lớp A–E", "Địa chỉ đặc biệt", "IP Private & NAT", "Subnetting FLSM", "VLSM", "CIDR / Supernet"],
+    video: {
+      src: "assets/videos/ch2.mp4",
+      title: "Video minh họa Chương 2: Chia mạng VLSM, NAT/PAT & Thuật toán IPv6 EUI-64",
+      highlights: ["Phân lớp IPv4 & Private NAT/PAT", "Chia khối FLSM & VLSM không chồng lấn", "Rút gọn IPv6 2 quy tắc", "Đảo bit 7 EUI-64"]
+    },
+    summary: "Làm chủ tuyệt đối IPv4 32-bit, phân lớp A–E, IP Private & NAT/PAT, chia mạng con FLSM, VLSM, gộp mạng CIDR/Supernetting, và trọn bộ IPv6 (rút gọn, thuật toán EUI-64 đảo bit 7, phân loại địa chỉ).",
+    tags: ["Phân lớp A–E", "IP Private & NAT", "Subnetting FLSM", "VLSM & CIDR", "IPv6 rút gọn", "EUI-64"],
     sections: [
       {
         id: "ch2-s1",
@@ -379,6 +389,51 @@ window.MMT_THEORY = [
             <em>Mẹo kiểm tra nhanh:</em> Gộp <code>2ᵏ</code> mạng /24 liên tiếp → prefix giảm <code>k</code> bit, và octet bắt đầu PHẢI chia hết cho <code>2ᵏ</code> (ở đây 4 chia hết cho 4 ✓; còn <code>.5</code>–<code>.8</code> KHÔNG gộp thành 1 mạng /22 được!).</p>
           </div>
         `
+      },
+      {
+        id: "ch2-s5",
+        title: "2.5 Địa chỉ IPv6: Cấu trúc 128-bit, Rút gọn, EUI-64 & Phân loại",
+        badge: "Cuối kỳ có thi!",
+        diagram: "ipv6_eui64",
+        html: `
+          <h3 class="sub-title">IPv4 vs IPv6 (Những điểm thay đổi cốt lõi)</h3>
+          <ul>
+            <li><strong>Độ dài:</strong> IPv6 dài <strong>128 bit</strong> (<code>2¹²⁸ ≈ 3.4 × 10³⁸</code> địa chỉ), viết thành <strong>8 nhóm × 4 chữ số thập lục phân (Hex)</strong> phân cách bằng dấu hai chấm <code>:</code>.</li>
+            <li><strong>Cấu trúc chuẩn Unicast:</strong> <code>64 bit Network Prefix</code> (gồm 48 bit Global Routing Prefix + 16 bit Subnet ID) + <code>64 bit Interface ID</code>.</li>
+            <li><strong>Khác biệt lớn:</strong> IPv6 <strong>KHÔNG cần NAT</strong> (đủ địa chỉ công cộng cho mọi thiết bị), <strong>KHÔNG có địa chỉ Broadcast</strong> (thay bằng Multicast &amp; Anycast), Header đơn giản cố định 40 byte, hỗ trợ tự cấu hình không trạng thái <strong>SLAAC</strong>.</li>
+          </ul>
+
+          <h3 class="sub-title">2 Quy tắc rút gọn IPv6 (Thuộc để làm trắc nghiệm 100%)</h3>
+          <ol>
+            <li><strong>Bỏ các số 0 đứng đầu (leading zeros)</strong> trong mỗi nhóm 4 ký tự (VD: <code>00ab → ab</code>, <code>0000 → 0</code>). <em>KHÔNG bao giờ bỏ số 0 ở cuối nhóm!</em> (<code>0a00 → a00</code>, cấm viết <code>a</code>).</li>
+            <li><strong>Thay thế 1 chuỗi các nhóm <code>0000</code> liên tiếp bằng <code>::</code></strong> — chỉ được dùng <strong>DUY NHẤT 1 LẦN</strong> trong cả địa chỉ (ưu tiên chuỗi dài nhất; nếu dài bằng nhau thì ưu tiên chuỗi bên trái theo RFC 5952).</li>
+          </ol>
+
+          <div class="callout callout-example">
+            <div class="callout-title">✅ Ví dụ Rút gọn &amp; Khai triển IPv6 + Tính EUI-64</div>
+            <p><strong>1. Rút gọn:</strong> <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code> → bỏ 0 đầu: <code>2001:db8:0:0:0:ff00:42:8329</code> → gộp chuỗi 0: <strong><code>2001:db8::ff00:42:8329</code></strong>.<br>
+            <strong>2. Tính EUI-64 từ MAC <code>5C:26:0A:11:22:33</code> với prefix <code>FE80::/64</code>:</strong><br>
+            • Tách đôi + chèn <code>FFFE</code>: <code>5C26:0AFF:FE11:2233</code>.<br>
+            • Đảo bit thứ 7 (U/L, trọng số 2) của byte đầu <code>5C₁₆</code>: <code>C = 1100₂</code> → đảo bit trọng số 2 thành <code>1110₂ = E</code> ⇒ <code>5C → 5E</code>.<br>
+            • Kết quả Link-Local: <strong><code>FE80::5E26:AFF:FE11:2233</code></strong>.</p>
+          </div>
+
+          <h3 class="sub-title">Phân loại các địa chỉ IPv6 quan trọng</h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Bảng phân loại địa chỉ IPv6">
+            <table class="data-table">
+              <thead><tr><th>Loại địa chỉ IPv6</th><th>Prefix / Dạng</th><th>Tương đương IPv4 &amp; Ý nghĩa</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Global Unicast (GUA)</strong></td><td><code>2000::/3</code> (thường <code>2001:</code>, <code>2400:</code>)</td><td>Tương đương <strong>IP Public</strong>, định tuyến toàn cầu trên Internet</td></tr>
+                <tr><td><strong>Link-Local</strong></td><td><code>FE80::/10</code></td><td>Giao tiếp nội bộ trong 1 liên kết/LAN (không qua Router); mọi cổng IPv6 bắt buộc có</td></tr>
+                <tr><td><strong>Unique Local (ULA)</strong></td><td><code>FC00::/7</code> (<code>FD00::/8</code>)</td><td>Tương đương <strong>IP Private</strong> (RFC 1918), dùng nội bộ doanh nghiệp</td></tr>
+                <tr><td><strong>Loopback</strong></td><td><code>::1/128</code></td><td>Tương đương <code>127.0.0.1</code></td></tr>
+                <tr><td><strong>Unspecified</strong></td><td><code>::/128</code></td><td>Tương đương <code>0.0.0.0</code> (chưa có IP; default route IPv6 là <code>::/0</code>)</td></tr>
+                <tr><td><strong>Multicast</strong></td><td><code>FF00::/8</code></td><td>Thay thế Broadcast (VD: <code>FF02::1</code> all nodes, <code>FF02::2</code> all routers)</td></tr>
+                <tr><td><strong>Anycast</strong></td><td>Lấy từ dải Unicast</td><td>Nhiều máy dùng chung 1 IP, gói tin tự đến <strong>thiết bị gần nhất</strong> theo bảng định tuyến</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `
       }
     ]
   },
@@ -392,6 +447,11 @@ window.MMT_THEORY = [
     title: "Chương 3: Kỹ thuật hạ tầng mạng (Routing, RIP, OSPF, VLAN, STP)",
     slides: "221 slides",
     banner: "assets/ch3.jpg",
+    video: {
+      src: "assets/videos/ch3.mp4",
+      title: "Video minh họa Chương 3: Longest Prefix Match, OSPF, Trunk 802.1Q & Vòng STP",
+      highlights: ["LPM thắng AD thế nào?", "OSPF 7 trạng thái & DR/BDR", "VLAN & Thẻ 802.1Q 4 byte", "Vòng 3 Switch bầu Root & Block"]
+    },
     summary: "Chương dài và nặng điểm nhất: Nguyên lý định tuyến, Longest Prefix Match & AD, Static Route, CLI Cisco IOS, RIPv1/v2, OSPFv2, EIGRP, BGP, VLAN, Trunk 802.1Q, Native VLAN, Inter-VLAN Routing và STP/RSTP.",
     tags: ["LPM & AD", "Static Route", "RIPv2", "OSPFv2", "EIGRP & BGP", "VLAN & 802.1Q", "Inter-VLAN", "STP & RSTP"],
     sections: [
@@ -486,7 +546,7 @@ window.MMT_THEORY = [
               <ul>
                 <li><strong>Distance Vector:</strong> RIPv1/v2 (chỉ trao đổi bảng định tuyến với láng giềng trực tiếp, "nghe đồn").</li>
                 <li><strong>Advanced DV / Hybrid:</strong> EIGRP.</li>
-                <li><strong>Link State:</strong> OSPFv2, IS-IS (xây bản đồ toàn mạng LSDB, chạy thuật toán Dijkstra).</li>
+                <li><strong>Link State:</strong> OSPFv2/v3, IS-IS (xây bản đồ toàn mạng LSDB, chạy thuật toán Dijkstra).</li>
               </ul>
             </li>
             <li><strong>EGP (Exterior Gateway Protocol – giữa các AS khác nhau):</strong> Duy nhất hiện dùng là <strong>BGP-4</strong> — thuộc loại <strong>Path Vector</strong>, chạy trên <strong>TCP port 179</strong>, dùng thuộc tính <strong><code>AS_PATH</code></strong> để chống vòng lặp (gồm <strong>eBGP</strong> khác AS có AD=20 và <strong>iBGP</strong> cùng AS có AD=200).</li>
@@ -614,8 +674,13 @@ window.MMT_THEORY = [
     title: "Chương 4: Dịch vụ mạng (DHCP, DNS, Web, FTP & Email)",
     slides: "59 slides",
     banner: "assets/ch4.jpg",
-    summary: "Kiến trúc Client–Server, Socket & toàn bộ bảng Port bắt buộc thuộc, cơ chế DHCP (DORA, T1/T2, Relay, Snooping), phân giải DNS (7 bản ghi trọng tâm, đệ quy/tương tác), HTTP/HTTPS (URL, Status Code), FTP Active/Passive và Email (SMTP/POP3/IMAP, SPF/DKIM/DMARC).",
-    tags: ["Bảng Port", "DHCP DORA", "DNS 7 bản ghi", "HTTP/HTTPS", "FTP Active/Passive", "Email & SPF/DKIM"],
+    video: {
+      src: "assets/videos/ch4.mp4",
+      title: "Video minh họa Chương 4: DHCP DORA, Phân giải DNS, FTP Active/Passive & Email",
+      highlights: ["4 bước DORA & DHCP Relay", "DNS Đệ quy vs Tương tác", "FTP Active vs Passive vượt NAT", "Đường đi Email SMTP/MX/IMAP"]
+    },
+    summary: "Kiến trúc Client–Server, Socket & toàn bộ bảng Port bắt buộc thuộc, cơ chế DHCP (DORA, T1/T2, Relay, Snooping), phân giải DNS (8 bản ghi, đệ quy/tương tác), HTTP/HTTPS (URL, Status Code), FTP Active/Passive và Email (SMTP/POP3/IMAP, SPF/DKIM/DMARC).",
+    tags: ["Bảng Port", "DHCP DORA", "DNS 8 bản ghi", "HTTP/HTTPS", "FTP Active/Passive", "Email & SPF/DKIM"],
     sections: [
       {
         id: "ch4-s1",
@@ -667,7 +732,7 @@ window.MMT_THEORY = [
       },
       {
         id: "ch4-s3",
-        title: "4.3 Dịch vụ DNS (Phân cấp, Truy vấn Đệ quy/Tương tác & 7 Bản ghi)",
+        title: "4.3 Dịch vụ DNS (Phân cấp, Truy vấn Đệ quy/Tương tác & 8 Bản ghi)",
         badge: "Trọng tâm",
         html: `
           <ul>
@@ -682,11 +747,12 @@ window.MMT_THEORY = [
             </li>
           </ul>
 
-          <div class="table-wrapper" tabindex="0" role="region" aria-label="Bảng 7 loại bản ghi DNS bắt buộc thuộc">
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Bảng 8 loại bản ghi DNS bắt buộc thuộc">
             <table class="data-table">
               <thead><tr><th>Bản ghi</th><th>Chức năng chính</th><th>Ví dụ / Ghi chú hay thi</th></tr></thead>
               <tbody>
                 <tr><td><strong><code>A</code></strong></td><td>Ánh xạ tên miền → <strong>IPv4</strong> (32-bit)</td><td><code>www.ute.edu.vn → 203.162.x.x</code></td></tr>
+                <tr><td><strong><code>AAAA</code></strong></td><td>Ánh xạ tên miền → <strong>IPv6</strong> (128-bit)</td><td>4 chữ A (128 = 4 × 32 bit)</td></tr>
                 <tr><td><strong><code>CNAME</code></strong></td><td>Bí danh (Alias): tên miền → tên miền chuẩn khác</td><td><code>blog.abc.com → abc.com</code></td></tr>
                 <tr><td><strong><code>MX</code></strong></td><td>Chỉ định <strong>Mail Server</strong> nhận thư cho miền</td><td>Có chỉ số ưu tiên (Priority): <strong>số nhỏ ưu tiên trước!</strong></td></tr>
                 <tr><td><strong><code>NS</code></strong></td><td>Chỉ định máy chủ DNS có thẩm quyền (Authoritative) của vùng</td><td><code>ns1.abc.vn</code></td></tr>
@@ -768,6 +834,11 @@ window.MMT_THEORY = [
     title: "Chương 5: Các mô hình quản trị hệ thống mạng (Workgroup, AD & GPO)",
     slides: "44 slides",
     banner: "assets/ch5.jpg",
+    video: {
+      src: "assets/videos/ch5.mp4",
+      title: "Video minh họa Chương 5: Active Directory, Kerberos SSO, AGDLP & GPO LSDOU",
+      highlights: ["Workgroup vs Domain & Kerberos", "Cây Forest/OU & 5 FSMO", "Phân quyền AGDLP & Share ∩ NTFS", "GPO LSDOU & Enforced thắng Block"]
+    },
     summary: "So sánh Workgroup (SAM/NTLM) vs Domain (Active Directory, NTDS.dit, LDAP, Kerberos SSO), cấu trúc Logic (Forest/Tree/Domain/OU) & Vật lý (DC/GC/Site), 5 vai trò FSMO, AGDLP, tính quyền Share ∩ NTFS và chính sách nhóm GPO (LSDOU, Block Inheritance vs Enforced).",
     tags: ["Workgroup vs Domain", "AD & Kerberos", "Forest/OU/Site", "5 FSMO", "AGDLP", "Share ∩ NTFS", "GPO LSDOU"],
     sections: [
@@ -903,6 +974,221 @@ window.MMT_THEORY = [
               <li><strong>2 lỗi kinh điển khiến GPO "không ăn":</strong> (1) Chỉnh nhánh <strong>User Configuration</strong> nhưng lại gắn GPO vào <strong>OU chỉ chứa Computer</strong> (hoặc ngược lại); (2) Để User/Computer nằm trong thư mục mặc định <strong><code>Users</code> hoặc <code>Computers</code></strong> — đó là <strong>Container (không phải OU)</strong> nên <strong>KHÔNG gắn được GPO!</strong></li>
             </ul>
           </div>
+        `
+      }
+    ]
+  },
+
+  /* ========================================================================
+     CHƯƠNG 6: AN NINH MẠNG (46 SLIDES)
+     ======================================================================== */
+  {
+    id: 6,
+    shortTitle: "An ninh mạng",
+    title: "Chương 6: An ninh mạng (CIA, AAA, Tấn công, Firewall/IDS & SIEM/SOC)",
+    slides: "46 slides",
+    banner: "assets/ch6.jpg",
+    video: {
+      src: "assets/videos/ch6.mp4",
+      title: "Video minh họa Chương 6: CIA/AAA, Tấn công mạng, Firewall DMZ, IDS/IPS & SIEM/SOC",
+      highlights: ["Bộ ba CIA & Mô hình AAA", "Tấn công Tầng 2–7 & Kill Chain", "Firewall 3 cổng, DMZ & IDS vs IPS", "SIEM tương quan log & SOC 3 tầng"]
+    },
+    summary: "Trọn bộ Chương 6 An ninh mạng: Bộ ba CIA, AAA, 8 nguyên tắc thiết kế an toàn (Zero Trust, Defense in Depth), Malware, Social Engineering, 11 kiểu tấn công theo tầng 2–7, Cyber Kill Chain, Firewall & DMZ, IDS/IPS, VPN/LAN Security, Sao lưu 3-2-1, NSM, SIEM và SOC 3 tầng.",
+    tags: ["CIA & AAA", "8 Nguyên tắc", "Malware & Phishing", "Tấn công L2–L7", "Firewall & DMZ", "IDS vs IPS", "SIEM & SOC"],
+    sections: [
+      {
+        id: "ch6-s1",
+        title: "6.1 Các nguyên lý an toàn: Khái niệm, Bộ ba CIA, AAA & 8 Nguyên tắc thiết kế",
+        badge: "Nền tảng",
+        html: `
+          <h3 class="sub-title">5 khái niệm cơ bản về an toàn thông tin</h3>
+          <ul>
+            <li><strong>Tài sản (Asset):</strong> Thứ có giá trị cần bảo vệ — dữ liệu, máy chủ, thiết bị mạng, uy tín tổ chức.</li>
+            <li><strong>Lỗ hổng (Vulnerability):</strong> Điểm yếu có thể bị lợi dụng — mật khẩu mặc định, phần mềm chưa vá, cấu hình sai.</li>
+            <li><strong>Mối đe dọa (Threat):</strong> Khả năng một tác nhân lợi dụng lỗ hổng để gây hại.</li>
+            <li><strong>Tấn công (Attack):</strong> Hành động cụ thể hiện thực hóa mối đe dọa.</li>
+            <li><strong>Rủi ro (Risk) = Khả năng xảy ra × Mức độ tác động.</strong> Nếu không có lỗ hổng hoặc không có mối đe dọa thì rủi ro gần như bằng 0.</li>
+          </ul>
+
+          <h3 class="sub-title">Bộ ba CIA (+ Xác thực &amp; Chống chối bỏ)</h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Bảng Bộ ba CIA">
+            <table class="data-table">
+              <thead><tr><th>Thuộc tính</th><th>Ý nghĩa cốt lõi</th><th>Ví dụ vi phạm</th><th>Cơ chế bảo vệ điển hình</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Bảo mật (Confidentiality)</strong></td><td>Chỉ người được phép mới đọc được thông tin</td><td>Nghe lén Wi-Fi, lộ bảng điểm 2.000 sinh viên</td><td>Mã hóa, kiểm soát truy cập, đặc quyền tối thiểu</td></tr>
+                <tr><td><strong>Toàn vẹn (Integrity)</strong></td><td>Thông tin không bị sửa trái phép</td><td>Sinh viên sửa điểm D lên A, sửa gói tin trên đường truyền</td><td>Hàm băm (Hash), chữ ký số, phân quyền ghi, ghi log</td></tr>
+                <tr><td><strong>Sẵn sàng (Availability)</strong></td><td>Người dùng hợp lệ truy cập được khi cần</td><td>DDoS làm sập trang đăng ký môn 3 giờ, Ransomware, mất điện</td><td>Dự phòng (Redundancy), sao lưu, chống DDoS, phòng thủ nhiều lớp</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Mở rộng CIA:</strong> <strong>Tính xác thực (Authenticity)</strong> và <strong>Chống chối bỏ (Non-repudiation)</strong> — người gửi không thể phủ nhận đã gửi, thực hiện nhờ <strong>chữ ký số</strong> và <strong>nhật ký (log)</strong>.</p>
+
+          <h3 class="sub-title">Mô hình AAA &amp; 8 Nguyên tắc thiết kế an toàn</h3>
+          <ul>
+            <li><strong>AAA:</strong> <strong>Authentication</strong> (Xác thực: <em>"Bạn là ai?"</em> — mật khẩu, thẻ, sinh trắc học; <strong>MFA</strong> kết hợp ít nhất 2 loại yếu tố) · <strong>Authorization</strong> (Phân quyền: <em>"Bạn được làm gì?"</em> — ACL, RBAC theo vai trò) · <strong>Accounting</strong> (Kiểm toán: <em>"Bạn đã làm gì?"</em> — ghi nhật ký truy vết). Giao thức triển khai AAA phổ biến: <strong>RADIUS</strong> và <strong>TACACS+</strong>.</li>
+            <li><strong>8 Nguyên tắc thiết kế an toàn bắt buộc thuộc:</strong>
+              <ol>
+                <li><strong>Đặc quyền tối thiểu (Least Privilege):</strong> Chỉ cấp đúng quyền cần thiết.</li>
+                <li><strong>Phòng thủ nhiều lớp (Defense in Depth):</strong> Vượt qua 1 lớp vẫn còn các lớp sau bảo vệ.</li>
+                <li><strong>Mặc định từ chối (Default Deny):</strong> Cái gì không cho phép rõ ràng thì chặn hết.</li>
+                <li><strong>Phân tách nhiệm vụ (Separation of Duties):</strong> Không để 1 người nắm trọn quy trình quan trọng.</li>
+                <li><strong>Giảm bề mặt tấn công:</strong> Tắt dịch vụ, cổng, tài khoản không dùng.</li>
+                <li><strong>An toàn khi lỗi (Fail-Safe):</strong> Hệ thống lỗi thì tự rơi về trạng thái an toàn (chặn thay vì mở toang).</li>
+                <li><strong>Không dựa vào sự che giấu (No Security through Obscurity):</strong> An toàn phải dựa vào thiết kế &amp; khóa mạnh, không chỉ giấu cổng/giấu thuật toán.</li>
+                <li><strong>Không tin mặc định (Zero Trust):</strong> Không tin thiết bị chỉ vì nó nằm trong mạng LAN nội bộ — mọi truy cập đều phải xác thực &amp; kiểm tra.</li>
+              </ol>
+            </li>
+          </ul>
+        `
+      },
+      {
+        id: "ch6-s2",
+        title: "6.2 Mối đe dọa, Malware, Social Engineering, Tấn công Tầng 2–7 & Cyber Kill Chain",
+        badge: "Hay ra thi",
+        html: `
+          <ul>
+            <li><strong>Phân loại mối đe dọa:</strong>
+              <ul>
+                <li><em>Theo nguồn:</em> Bên ngoài vs <strong>Bên trong</strong> (nhân viên bất mãn, bất cẩn — <strong>khó phát hiện hơn</strong> vì đã có quyền truy cập hợp lệ!).</li>
+                <li><em>Theo cách thức:</em> <strong>Tấn công thụ động</strong> (nghe lén, phân tích lưu lượng — khó phát hiện, vi phạm <em>Bảo mật</em>) vs <strong>Tấn công chủ động</strong> (sửa, giả mạo, gián đoạn — vi phạm <em>Toàn vẹn, Sẵn sàng</em>).</li>
+                <li><em>Theo mục đích:</em> Tài chính (Ransomware, lừa đảo), gián điệp (<strong>APT</strong> – tấn công có chủ đích, kéo dài nhiều tháng), phá hoại, "thể hiện".</li>
+              </ul>
+            </li>
+            <li><strong>6 loại Phần mềm độc hại (Malware):</strong> <strong>Virus</strong> (gắn vào tệp, cần người chạy để lây) · <strong>Worm / Sâu</strong> (tự lây lan qua mạng, không cần người dùng) · <strong>Trojan</strong> (giả phần mềm hợp lệ, mở backdoor) · <strong>Ransomware</strong> (mã hóa dữ liệu đòi tiền chuộc) · <strong>Botnet</strong> (mạng máy bị chiếm quyền, điều khiển bởi <strong>máy chủ C&amp;C</strong> để DDoS/spam) · <strong>Spyware / Keylogger</strong> (âm thầm thu thập thông tin/gõ phím).</li>
+            <li><strong>Tấn công phi kỹ thuật (Social Engineering):</strong> Lợi dụng con người (<em>mắt xích yếu nhất</em>): <strong>Phishing</strong> (email giả), <strong>Spear Phishing</strong> (nhắm 1 người cụ thể), <strong>Smishing</strong> (tin nhắn SMS), <strong>Vishing</strong> (điện thoại), <strong>Pretexting</strong> (giả danh để xin thông tin).</li>
+          </ul>
+
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Bảng 11 kiểu tấn công theo tầng OSI">
+            <table class="data-table">
+              <thead><tr><th>Tấn công</th><th>Tầng</th><th>Cơ chế ngắn gọn</th><th>Vi phạm CIA</th></tr></thead>
+              <tbody>
+                <tr><td><strong>MAC Flooding</strong></td><td>2</td><td>Làm tràn bảng CAM → Switch phát mọi khung ra mọi cổng như Hub</td><td>Bảo mật</td></tr>
+                <tr><td><strong>ARP Spoofing</strong></td><td>2</td><td>Gửi ARP Reply giả để đứng giữa (MITM) nạn nhân và Gateway</td><td>Bảo mật, Toàn vẹn</td></tr>
+                <tr><td><strong>DHCP Starvation / Rogue DHCP</strong></td><td>2–7</td><td>Vét hết dải IP thật rồi dựng DHCP giả cấp Gateway &amp; DNS độc</td><td>Sẵn sàng, Toàn vẹn</td></tr>
+                <tr><td><strong>VLAN Hopping</strong></td><td>2</td><td>Lợi dụng Trunk tự động (DTP) hoặc gắn 2 thẻ 802.1Q nhảy sang VLAN khác</td><td>Bảo mật</td></tr>
+                <tr><td><strong>IP Spoofing</strong></td><td>3</td><td>Giả địa chỉ IP nguồn để che giấu danh tính hoặc tấn công phản xạ</td><td>Toàn vẹn</td></tr>
+                <tr><td><strong>ICMP Flood, Smurf</strong></td><td>3</td><td>Dội gói ICMP hoặc gửi ping tới địa chỉ Broadcast với IP nguồn giả</td><td>Sẵn sàng</td></tr>
+                <tr><td><strong>Port Scan (Quét cổng)</strong></td><td>4</td><td>Gửi SYN tới nhiều cổng tìm dịch vụ đang mở</td><td><em>(Bước Trinh sát)</em></td></tr>
+                <tr><td><strong>SYN Flood</strong></td><td>4</td><td>Gửi SYN liên tục không hoàn tất bắt tay 3 bước, cạn hàng đợi <code>SYN_RECV</code></td><td>Sẵn sàng</td></tr>
+                <tr><td><strong>DNS Spoofing / Cache Poisoning</strong></td><td>7</td><td>Trả lời DNS giả, chuyển hướng người dùng sang trang lừa đảo</td><td>Toàn vẹn</td></tr>
+                <tr><td><strong>Brute Force (Dò mật khẩu)</strong></td><td>7</td><td>Thử hàng loạt mật khẩu vào SSH, RDP, Web</td><td>Bảo mật</td></tr>
+                <tr><td><strong>SQL Injection, XSS</strong></td><td>7</td><td>Chèn mã độc vào dữ liệu đầu vào của ứng dụng Web</td><td>Bảo mật, Toàn vẹn</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-formula">
+            <div class="callout-title">🔗 7 bước Cyber Kill Chain &amp; Tấn công tổng hợp (MITM / DoS / DDoS / APT)</div>
+            <p><strong>1. Trinh sát</strong> (quét mạng) → <strong>2. Vũ khí hóa</strong> (tạo mã/tài liệu độc) → <strong>3. Phát tán</strong> (gửi email phishing, USB, web độc) → <strong>4. Khai thác</strong> (lợi dụng lỗ hổng chạy mã) → <strong>5. Cài đặt</strong> (cài backdoor duy trì) → <strong>6. Điều khiển C&amp;C</strong> (kết nối về máy chủ kẻ tấn công) → <strong>7. Hành động</strong> (đánh cắp, mã hóa, phá hoại).<br>
+            <em>Lưu ý:</em> <strong>MITM</strong> thường dựa trên ARP spoofing, DNS spoofing hoặc Wi-Fi giả; <strong>DDoS</strong> dùng Botnet phân tán nên rất khó chặn chỉ bằng vài IP đơn lẻ; Email phishing giả Phòng Đào tạo (<code>daotao.support@gmail-edu.net</code>, tạo áp lực "khóa trong 24h") ứng với bước <strong>3. Phát tán</strong>.</p>
+          </div>
+        `
+      },
+      {
+        id: "ch6-s3",
+        title: "6.3 Giải pháp Phòng chống & Phát hiện: Firewall, Vùng DMZ & IDS/IPS",
+        badge: "Trọng tâm thi",
+        diagram: "sec_dmz_ids",
+        html: `
+          <p><strong>Phòng chống (Prevention)</strong> chặn tấn công trước khi thành công; <strong>Phát hiện (Detection)</strong> nhận ra tấn công đang hoặc đã xảy ra. Vì không biện pháp nào chặn được 100% nên phải kết hợp <strong>7 lớp phòng thủ nhiều lớp</strong>: <code>Chính sách → Vật lý → Vành đai → Mạng nội bộ → Máy chủ → Ứng dụng → Dữ liệu</code>.</p>
+
+          <h3 class="sub-title">5 loại Tường lửa (Firewall) – Mặc định từ chối (Default Deny)</h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Bảng phân loại 5 kiểu Tường lửa">
+            <table class="data-table">
+              <thead><tr><th>Loại Tường lửa</th><th>Tầng</th><th>Cách quyết định</th><th>Ưu / Nhược điểm</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Lọc gói (Packet Filter / ACL)</strong></td><td>3–4</td><td>Xét từng gói độc lập theo IP, cổng, giao thức</td><td>Nhanh, rẻ; <strong>không biết ngữ cảnh kết nối</strong></td></tr>
+                <tr><td><strong>Trạng thái (Stateful)</strong></td><td>3–4</td><td>Theo dõi bảng trạng thái kết nối, tự cho gói trả lời hợp lệ đi qua</td><td>Chặt hơn ACL; vẫn chưa hiểu nội dung ứng dụng</td></tr>
+                <tr><td><strong>Ứng dụng / Proxy</strong></td><td>7</td><td>Hiểu giao thức ứng dụng (HTTP, DNS...)</td><td>Kiểm soát sâu; xử lý chậm hơn</td></tr>
+                <tr><td><strong>Thế hệ mới (NGFW)</strong></td><td>3–7</td><td>Kết hợp Stateful + nhận diện ứng dụng, người dùng + <strong>IPS tích hợp</strong></td><td>Rất mạnh; chi phí cao</td></tr>
+                <tr><td><strong>WAF (Web Application Firewall)</strong></td><td>7</td><td>Chuyên lọc tấn công Web: <strong>SQLi, XSS</strong></td><td>Bảo vệ Web tốt; chỉ xử lý HTTP/HTTPS</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-title">Hệ thống Phát hiện (IDS) &amp; Ngăn chặn (IPS) Xâm nhập</h3>
+          <ul>
+            <li><strong>Theo vị trí:</strong> <strong>NIDS</strong> giám sát lưu lượng mạng (đặt song song ở cổng <strong>SPAN</strong> hoặc <strong>TAP</strong>); <strong>HIDS</strong> cài trên từng máy chủ, theo dõi log, tệp hệ thống, tiến trình.</li>
+            <li><strong>Theo phương pháp:</strong> <strong>Chữ ký (Signature)</strong> — so khớp mẫu tấn công đã biết (chính xác cao nhưng <em>không phát hiện tấn công mới/zero-day</em>); <strong>Bất thường (Anomaly)</strong> — học hành vi bình thường rồi cảnh báo khi lệch (phát hiện được tấn công mới nhưng <em>nhiều cảnh báo nhầm</em>).</li>
+            <li><strong>Hai loại sai số quan trọng:</strong> <strong>Dương tính giả (False Positive)</strong> = báo động nhầm; <strong>Âm tính giả (False Negative)</strong> = bỏ sót tấn công thật (<strong>nguy hiểm hơn</strong>, nhưng quá nhiều False Positive lại khiến vận hành viên bỏ qua cảnh báo!).</li>
+            <li><strong>Công cụ mã nguồn mở nổi tiếng:</strong> <strong>Snort, Suricata</strong> (NIDS/NIPS), <strong>Wazuh</strong> (HIDS).</li>
+          </ul>
+
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Bảng so sánh Tường lửa IDS và IPS">
+            <table class="data-table">
+              <thead><tr><th>Tiêu chí</th><th>Tường lửa (Firewall)</th><th>IDS</th><th>IPS</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Vị trí đặt</strong></td><td>Nối tiếp (Inline), ranh giới vùng</td><td><strong>Song song</strong>, nhận bản sao (SPAN/TAP)</td><td><strong>Nối tiếp (Inline)</strong> trên đường đi gói</td></tr>
+                <tr><td><strong>Chức năng</strong></td><td>Cho phép / chặn theo tập luật</td><td>Phát hiện và <strong>chỉ cảnh báo</strong></td><td>Phát hiện và <strong>chặn ngay lập tức</strong></td></tr>
+                <tr><td><strong>Xem nội dung gói</strong></td><td>Thường không (trừ NGFW, WAF)</td><td>Có</td><td>Có</td></tr>
+                <tr><td><strong>Ảnh hưởng khi thiết bị lỗi</strong></td><td>Mất kết nối</td><td><strong>Không ảnh hưởng lưu lượng</strong></td><td>Có thể gây mất kết nối / chặn nhầm</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+      {
+        id: "ch6-s4",
+        title: "6.4 Mã hóa, VPN, Bảo vệ LAN, Sao lưu 3-2-1 & Tình huống Web/SSH thực tế",
+        badge: "Thực tế",
+        html: `
+          <ul>
+            <li><strong>Mã hóa &amp; VPN:</strong> Dùng <strong>TLS</strong> bảo vệ Web (HTTPS) và Mail; dùng <strong>SSH</strong> thay Telnet khi quản trị thiết bị; dùng <strong>IPsec VPN</strong> hoặc <strong>SSL VPN</strong> để nối chi nhánh hoặc cho nhân viên làm việc từ xa vào mạng nội bộ an toàn.</li>
+            <li><strong>Kiểm soát truy cập &amp; Bảo vệ hạ tầng LAN (Ghép cặp tấn công ↔ phòng thủ!):</strong>
+              <ul>
+                <li><strong>MFA</strong> → vô hiệu phần lớn mật khẩu bị lộ do phishing.</li>
+                <li><strong>IEEE 802.1X / NAC</strong> → thiết bị phải xác thực trước khi được cấp quyền cắm vào mạng.</li>
+                <li><strong>Port Security</strong> (giới hạn số MAC trên cổng Switch) → chống <strong>MAC Flooding</strong>.</li>
+                <li><strong>DHCP Snooping</strong> → chống <strong>Rogue DHCP / DHCP Starvation</strong>.</li>
+                <li><strong>DAI (Dynamic ARP Inspection)</strong> → chống <strong>ARP Spoofing</strong>.</li>
+                <li><strong>Tắt DTP (<code>nonegotiate</code>) + đổi Native VLAN khỏi VLAN 1</strong> → chống <strong>VLAN Hopping</strong>.</li>
+                <li>Phân đoạn mạng bằng <strong>VLAN</strong> và <strong>ACL</strong> giữa các VLAN.</li>
+              </ul>
+            </li>
+            <li><strong>Bảo vệ máy chủ, máy trạm &amp; con người:</strong> Cập nhật bản vá, cài <strong>EDR</strong>/chống mã độc, tắt dịch vụ thừa &amp; đổi mật khẩu mặc định, đào tạo nhận thức người dùng, và <strong>Sao lưu quy tắc 3-2-1</strong> (<strong>3</strong> bản sao · trên <strong>2</strong> loại phương tiện khác nhau · ít nhất <strong>1</strong> bản lưu ở nơi khác / offline) để phục hồi trước <strong>Ransomware</strong>.</li>
+          </ul>
+
+          <div class="callout callout-example">
+            <div class="callout-title">✅ Bài tập tình huống trong slide: Xử lý máy chủ Web + SSH của khoa bị tấn công</div>
+            <p><strong>Hiện tượng:</strong> Web chậm, <code>netstat</code> báo hàng nghìn kết nối <code>SYN_RECV</code>; log SSH ghi hàng chục nghìn lần đăng nhập sai từ IP nước ngoài; Web server lại đặt chung LAN với máy giảng viên.<br>
+            <strong>Chẩn đoán &amp; Giải pháp chuẩn:</strong><br>
+            1. <strong>Hàng nghìn <code>SYN_RECV</code> → SYN Flood (DoS/DDoS tầng 4):</strong> Bật <strong>SYN Cookies</strong> trên máy chủ, giới hạn tốc độ SYN trên Firewall vành đai (DDoS lớn cần dịch vụ chống DDoS của ISP).<br>
+            2. <strong>Dò mật khẩu SSH → Brute Force (tầng 7):</strong> Chỉ cho SSH từ mạng quản trị hoặc qua <strong>VPN</strong>, đăng nhập bằng <strong>SSH Key</strong> thay mật khẩu, cài <strong><code>fail2ban</code></strong> / bật IPS.<br>
+            3. <strong>Web &amp; LAN giảng viên chung mạng → Lỗi kiến trúc:</strong> Tách máy chủ Web sang vùng <strong>DMZ</strong> riêng để cô lập!</p>
+          </div>
+        `
+      },
+      {
+        id: "ch6-s5",
+        title: "6.5 Giám sát An ninh mạng (NSM), SIEM, SOC 3 tầng & 4 Bước Ứng phó sự cố",
+        badge: "SIEM & SOC",
+        diagram: "sec_siem_soc",
+        html: `
+          <ul>
+            <li><strong>Giám sát an ninh mạng (NSM):</strong> Thu thập, phân tích liên tục dựa trên giả định thực tế <em>"sớm muộn sẽ có lúc bị xâm nhập"</em>. Hai chỉ số đo hiệu quả cốt lõi: <strong>MTTD</strong> (Mean Time To Detect – thời gian trung bình để phát hiện) và <strong>MTTR</strong> (Mean Time To Respond – thời gian trung bình để ứng phó) — <strong>càng ngắn thiệt hại càng nhỏ</strong>.</li>
+            <li><strong>7 nguồn dữ liệu giám sát chính:</strong>
+              <ul>
+                <li><strong>Log hệ thống:</strong> <code>Syslog</code> (Linux, Router/Switch), <code>Windows Event Log</code> (ai đăng nhập, thay đổi cấu hình).</li>
+                <li><strong>Log thiết bị an ninh:</strong> Firewall, cảnh báo IDS/IPS, VPN.</li>
+                <li><strong>Log ứng dụng:</strong> Web server, DNS, Mail, CSDL.</li>
+                <li><strong>Luồng mạng (Flow):</strong> <strong>NetFlow, IPFIX, sFlow</strong> — biết <em>ai nói chuyện với ai, bao nhiêu byte, bao lâu</em> nhưng <strong>KHÔNG có nội dung gói tin</strong>.</li>
+                <li><strong>Bắt gói đầy đủ:</strong> <strong>PCAP</strong> (Wireshark, <code>tcpdump</code>) — chi tiết nhất (có toàn bộ nội dung) nhưng rất tốn dung lượng.</li>
+                <li><strong>Trạng thái thiết bị:</strong> <strong>SNMP</strong> (CPU, băng thông tăng đột biến).</li>
+                <li><strong>Đầu cuối:</strong> Agent <strong>EDR / HIDS</strong> (tiến trình lạ, tệp bị mã hóa/đổi).</li>
+              </ul>
+            </li>
+            <li><strong>SIEM (Security Information and Event Management):</strong> Nền tảng gom log tập trung → chuẩn hóa → lưu trữ &amp; đánh chỉ mục → <strong>tương quan sự kiện (correlation)</strong> → cảnh báo/dashboard. <em>Sức mạnh lớn nhất của SIEM nằm ở tương quan:</em> VD 1 IP đăng nhập sai &gt;20 lần trong 5 phút rồi sau đó đăng nhập thành công → cảnh báo mức cao <em>"có thể đã dò trúng mật khẩu"</em>!
+              <br><em>Công cụ:</em> Mã nguồn mở: <strong>Wazuh, Elastic Stack (ELK), Security Onion</strong> · Thương mại: <strong>Splunk, IBM QRadar, Microsoft Sentinel</strong>.</li>
+            <li><strong>SOC (Security Operations Center) = Con người + Quy trình + Công nghệ (24/7):</strong>
+              <ul>
+                <li><strong>Tier 1 (Phân loại cảnh báo):</strong> Xem cảnh báo, lọc bỏ báo động nhầm (False Positive), chuyển tiếp sự cố thật.</li>
+                <li><strong>Tier 2 (Điều tra):</strong> Phân tích sâu, khoanh vùng phạm vi lây nhiễm, đề xuất biện pháp ngăn chặn.</li>
+                <li><strong>Tier 3 (Chuyên gia):</strong> Săn tìm mối đe dọa chủ động (<strong>Threat Hunting</strong>), phân tích mã độc, viết luật phát hiện mới cập nhật ngược lại SIEM.</li>
+                <li><em>Tổ chức nhỏ có thể thuê ngoài:</em> <strong>Managed SOC / MSSP</strong>.</li>
+              </ul>
+            </li>
+            <li><strong>4 bước Quy trình Ứng phó Sự cố (Incident Response):</strong> <strong>1. Chuẩn bị</strong> (kế hoạch, bật log &amp; sao lưu từ trước) → <strong>2. Phát hiện và phân tích</strong> (xác nhận sự cố thật, đánh giá phạm vi) → <strong>3. Ngăn chặn, loại bỏ và khôi phục</strong> (cô lập máy nhiễm, xóa mã độc, vá lỗi, khôi phục từ backup) → <strong>4. Hoạt động sau sự cố</strong> (rút kinh nghiệm, cập nhật luật phát hiện &amp; quy trình).</li>
+          </ul>
         `
       }
     ]

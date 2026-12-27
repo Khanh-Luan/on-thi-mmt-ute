@@ -1,6 +1,6 @@
 /* ==========================================================================
    Mạng Máy Tính Căn Bản (NEES330380 · HCM-UTE) – App Logic
-   2 Tabs: Lý thuyết (5 chương) & Trắc nghiệm (220 câu)
+   2 Tabs: Lý thuyết (6 chương + Video minh họa) & Trắc nghiệm (290 câu)
    Modern Web Guidance: color-scheme 2-state toggle, until-found tabs,
    native modal <dialog>, accessible keyboard navigation.
    ========================================================================== */
@@ -259,11 +259,39 @@
     const prevCh = THEORY.find((c) => c.id === ch.id - 1);
     const nextCh = THEORY.find((c) => c.id === ch.id + 1);
 
+    const videoHtml = ch.video
+      ? `
+      <section class="video-card" aria-label="Video minh họa Chương ${ch.id}">
+        <div class="video-head">
+          <div class="video-head-main">
+            <span class="video-badge-ico" aria-hidden="true">▶</span>
+            <div>
+              <h2 class="video-title">${escapeHtml(ch.video.title)}</h2>
+              <div class="video-sub">Video hoạt hình chuyển động &amp; sơ đồ minh họa · Giọng đọc tiếng Việt dễ hiểu</div>
+            </div>
+          </div>
+          <span class="pill">Chương ${ch.id} · HD</span>
+        </div>
+        <div class="video-stage">
+          <video class="video-el" controls preload="metadata" playsinline poster="${ch.banner}">
+            <source src="${ch.video.src}" type="video/mp4">
+            Trình duyệt của bạn không hỗ trợ phát video MP4.
+          </video>
+        </div>
+        ${ch.video.highlights && ch.video.highlights.length
+          ? `<div class="video-foot">
+              <span class="video-foot-lbl">Nội dung minh họa:</span>
+              ${ch.video.highlights.map((h) => `<span class="video-chip">${escapeHtml(h)}</span>`).join("")}
+            </div>`
+          : ""}
+      </section>`
+      : "";
+
     theoryContentEl.innerHTML = `
       <header class="chapter-hero">
         <img class="chapter-hero-img" src="${ch.banner}" alt="Ảnh minh họa ${escapeHtml(ch.title)}" loading="eager">
         <div class="chapter-hero-overlay">
-          <div class="chapter-kicker">Chương ${ch.id} / 5 · ${escapeHtml(ch.slides)} · HCM-UTE</div>
+          <div class="chapter-kicker">Chương ${ch.id} / ${THEORY.length} · ${escapeHtml(ch.slides)} · HCM-UTE</div>
           <h1>${escapeHtml(ch.title)}</h1>
           <p>${escapeHtml(ch.summary)}</p>
           <div class="chapter-tags">
@@ -271,6 +299,8 @@
           </div>
         </div>
       </header>
+
+      ${videoHtml}
 
       <div class="section-stack">
         ${ch.sections.map((sec) => `
@@ -341,11 +371,11 @@
 
     theoryContentEl.innerHTML = `
       <div class="search-banner">
-        <div>Tìm thấy <strong>${hits.length}</strong> mục lý thuyết khớp từ khóa <strong>"${escapeHtml(rawQuery.trim())}"</strong> trên cả 5 chương.</div>
+        <div>Tìm thấy <strong>${hits.length}</strong> mục lý thuyết khớp từ khóa <strong>"${escapeHtml(rawQuery.trim())}"</strong> trên cả ${THEORY.length} chương.</div>
         <button type="button" class="btn btn-secondary" id="btn-clear-search">Quay lại Chương ${activeChapterId}</button>
       </div>
       ${hits.length === 0
-        ? `<div class="card"><p style="margin:0;color:var(--text-muted);">Không tìm thấy nội dung phù hợp. Thử các từ khóa ngắn hơn như <code>VLSM</code>, <code>NAT</code>, <code>OSPF</code>, <code>STP</code>, <code>DORA</code>, <code>MX</code>, <code>AGDLP</code>, <code>LSDOU</code>.</p></div>`
+        ? `<div class="card"><p style="margin:0;color:var(--text-muted);">Không tìm thấy nội dung phù hợp. Thử các từ khóa ngắn hơn như <code>VLSM</code>, <code>IPv6</code>, <code>EUI-64</code>, <code>OSPF</code>, <code>STP</code>, <code>DORA</code>, <code>AGDLP</code>, <code>DMZ</code>, <code>SIEM</code>.</p></div>`
         : `<div class="section-stack">
             ${hits.map(({ ch, sec }) => `
               <details class="theory-section" id="search-${sec.id}" open>
@@ -450,7 +480,7 @@
 
   function getScopeDefinitions() {
     return [
-      { id: "all", title: "Tổng hợp 5 chương", desc: "Đầy đủ toàn bộ môn học (chuẩn cấu trúc đề cuối kỳ)", count: QUESTIONS.length },
+      { id: "all", title: `Tổng hợp ${THEORY.length} chương`, desc: "Đầy đủ toàn bộ môn học (chuẩn cấu trúc đề cuối kỳ)", count: QUESTIONS.length },
       ...THEORY.map((ch) => ({
         id: `ch${ch.id}`,
         title: `Chương ${ch.id}: ${ch.shortTitle}`,

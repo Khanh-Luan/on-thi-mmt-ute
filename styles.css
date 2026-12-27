@@ -772,6 +772,99 @@ pre code {
   backdrop-filter: blur(4px);
 }
 
+/* Chapter Animated Video Explainer Card */
+.video-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  margin-bottom: 1.2rem;
+}
+
+.video-head {
+  padding: 0.9rem 1.15rem;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.video-head-main {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.video-badge-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb, #0d9488);
+  color: #ffffff;
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.video-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+.video-sub {
+  font-size: 0.79rem;
+  color: var(--text-muted);
+}
+
+.video-stage {
+  background: #070d1a;
+  position: relative;
+}
+
+.video-el {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 490px;
+  display: block;
+  background: #070d1a;
+  object-fit: contain;
+}
+
+.video-foot {
+  padding: 0.72rem 1.15rem;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.video-foot-lbl {
+  font-size: 0.78rem;
+  font-weight: 750;
+  color: var(--text-soft);
+  margin-right: 0.2rem;
+}
+
+.video-chip {
+  font-size: 0.77rem;
+  font-weight: 600;
+  padding: 0.16rem 0.58rem;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+}
+
 /* Search Results Banner */
 .search-banner {
   background: var(--primary-soft);

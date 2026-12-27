@@ -1,5 +1,5 @@
 /* ==========================================================================
-   9 Sơ đồ kỹ thuật SVG sắc nét (tự thích ứng Light / Dark mode qua CSS vars)
+   12 Sơ đồ kỹ thuật SVG sắc nét (tự thích ứng Light / Dark mode qua CSS vars)
    ========================================================================== */
 
 window.MMT_DIAGRAMS = {
@@ -263,6 +263,47 @@ window.MMT_DIAGRAMS = {
       <text x="562" y="162" font-size="12" font-weight="800" fill="#d97706">Bước 3: Xác định 4 mốc</text>
       <text x="562" y="180" font-size="11" fill="var(--svg-muted)">Net = đầu khối · Broad = Net + B − 1</text>
       <text x="562" y="195" font-size="11" fill="var(--svg-muted)">Host = [Net+1 .. Broad−1]</text>
+    </svg>`
+  },
+
+  ipv6_eui64: {
+    caption: "Hình 2.3: Cấu trúc địa chỉ IPv6 (128 bit) & Quy trình tạo Interface ID bằng EUI-64 (đảo bit thứ 7)",
+    svg: `<svg viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ cấu trúc IPv6 và thuật toán EUI-64">
+      <text x="410" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--svg-text)">Cấu trúc IPv6 Global Unicast (128 bit = 8 nhóm × 4 ký tự Hex)</text>
+
+      <rect x="30" y="34" width="280" height="44" rx="8" fill="#2563eb" fill-opacity="0.2" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="170" y="54" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--svg-text)">Global Routing Prefix (48 bit)</text>
+      <text x="170" y="70" text-anchor="middle" font-size="10.5" font-family="monospace" fill="var(--svg-muted)">VD: 2001:0DB8:ACAD</text>
+
+      <rect x="316" y="34" width="110" height="44" rx="8" fill="#0d9488" fill-opacity="0.2" stroke="#0d9488" stroke-width="1.6"/>
+      <text x="371" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-text)">Subnet (16b)</text>
+      <text x="371" y="70" text-anchor="middle" font-size="10.5" font-family="monospace" fill="var(--svg-muted)">:0001</text>
+
+      <rect x="432" y="34" width="358" height="44" rx="8" fill="#7c3aed" fill-opacity="0.2" stroke="#7c3aed" stroke-width="1.6"/>
+      <text x="611" y="54" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--svg-text)">Interface ID (64 bit — giống phần Host)</text>
+      <text x="611" y="70" text-anchor="middle" font-size="10.5" font-family="monospace" fill="var(--svg-muted)">Thủ công / Ngẫu nhiên / EUI-64</text>
+
+      <rect x="30" y="96" width="760" height="140" rx="12" fill="var(--svg-card)" stroke="var(--svg-stroke)"/>
+      <text x="410" y="118" text-anchor="middle" font-size="13" font-weight="800" fill="var(--svg-text)">3 bước EUI-64 từ MAC 48-bit: 00:1A:2B : 3C:4D:5E</text>
+
+      <rect x="48" y="132" width="215" height="86" rx="8" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb"/>
+      <text x="155" y="152" text-anchor="middle" font-size="12" font-weight="800" fill="#2563eb">B1. Tách đôi + Chèn FFFE</text>
+      <text x="155" y="174" text-anchor="middle" font-size="12" font-family="monospace" font-weight="700" fill="var(--svg-text)">001A:2B<tspan fill="#dc2626">FF:FE</tspan>3C:4D5E</text>
+      <text x="155" y="196" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">48 bit + 16 bit = 64 bit</text>
+
+      <text x="278" y="178" text-anchor="middle" font-size="18" font-weight="800" fill="var(--svg-line)">→</text>
+
+      <rect x="292" y="132" width="236" height="86" rx="8" fill="#d97706" fill-opacity="0.14" stroke="#d97706"/>
+      <text x="410" y="152" text-anchor="middle" font-size="12" font-weight="800" fill="#d97706">B2. Đảo bit thứ 7 (U/L, trọng số 2)</text>
+      <text x="410" y="174" text-anchor="middle" font-size="11.5" font-family="monospace" font-weight="700" fill="var(--svg-text)">00₁₆ = 0000 00<tspan fill="#dc2626">0</tspan>0₂</text>
+      <text x="410" y="194" text-anchor="middle" font-size="11.5" font-family="monospace" font-weight="700" fill="var(--svg-text)">Đảo → 0000 00<tspan fill="#15803d">1</tspan>0₂ = 02₁₆</text>
+
+      <text x="543" y="178" text-anchor="middle" font-size="18" font-weight="800" fill="var(--svg-line)">→</text>
+
+      <rect x="558" y="132" width="214" height="86" rx="8" fill="#15803d" fill-opacity="0.14" stroke="#15803d"/>
+      <text x="665" y="152" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">B3. Kết quả (bỏ 0 đầu)</text>
+      <text x="665" y="176" text-anchor="middle" font-size="12" font-family="monospace" font-weight="800" fill="var(--svg-text)">21A:2BFF:FE3C:4D5E</text>
+      <text x="665" y="198" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">Mẹo: Byte đầu XOR 02₁₆</text>
     </svg>`
   },
 
@@ -737,6 +778,112 @@ window.MMT_DIAGRAMS = {
       <text x="490" y="152" font-size="11" fill="var(--svg-text)">3. RID Master (cấp dải RID tạo SID duy nhất)</text>
       <text x="490" y="170" font-size="11" fill="var(--svg-text)">4. PDC Emulator (đồng bộ giờ, đổi pass, khóa TK)</text>
       <text x="490" y="188" font-size="11" fill="var(--svg-text)">5. Infrastructure Master (tham chiếu liên Domain)</text>
+    </svg>`
+  },
+
+  sec_dmz_ids: {
+    caption: "Hình 6.1: Kiến trúc phòng thủ nhiều lớp — Tường lửa 3 cổng (Default Deny), vùng DMZ, LAN nội bộ & Cảm biến IDS (SPAN)",
+    svg: `<svg viewBox="0 0 820 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ Firewall 3 cổng DMZ LAN và IDS SPAN">
+      <defs>
+        <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,1 L9,5 L0,9 z" fill="var(--svg-line)"/>
+        </marker>
+      </defs>
+      <!-- Internet -->
+      <rect x="24" y="34" width="190" height="72" rx="12" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.8"/>
+      <text x="119" y="64" text-anchor="middle" font-size="13.5" font-weight="800" fill="#dc2626">INTERNET</text>
+      <text x="119" y="85" text-anchor="middle" font-size="11" fill="var(--svg-muted)">Vùng không tin cậy</text>
+
+      <!-- Firewall 3 ports -->
+      <rect x="292" y="28" width="218" height="84" rx="12" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="2.2"/>
+      <text x="401" y="56" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--svg-text)">TƯỜNG LỬA (FIREWALL)</text>
+      <text x="401" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">3 cổng · Mặc định từ chối</text>
+      <text x="401" y="95" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">(Default Deny · Nối tiếp / Inline)</text>
+
+      <!-- DMZ -->
+      <rect x="580" y="16" width="216" height="114" rx="12" fill="#d97706" fill-opacity="0.12" stroke="#d97706" stroke-width="1.8"/>
+      <text x="688" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#d97706">VÙNG DMZ (Vùng đệm)</text>
+      <rect x="598" y="48" width="180" height="30" rx="6" fill="var(--svg-card)" stroke="#d97706"/>
+      <text x="688" y="67" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--svg-text)">Máy chủ Web (HTTP/HTTPS)</text>
+      <rect x="598" y="86" width="180" height="30" rx="6" fill="var(--svg-card)" stroke="#d97706"/>
+      <text x="688" y="105" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--svg-text)">Máy chủ Mail, DNS công khai</text>
+
+      <!-- Switch LAN -->
+      <rect x="292" y="148" width="218" height="50" rx="10" fill="#15803d" fill-opacity="0.14" stroke="#15803d" stroke-width="1.8"/>
+      <text x="401" y="170" text-anchor="middle" font-size="12.5" font-weight="800" fill="#15803d">Switch mạng nội bộ (LAN)</text>
+      <text x="401" y="187" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">Vùng tin cậy cao (tách khỏi DMZ)</text>
+
+      <!-- IDS Sensor via SPAN -->
+      <rect x="24" y="146" width="190" height="54" rx="10" fill="#7c3aed" fill-opacity="0.14" stroke="#7c3aed" stroke-width="1.8"/>
+      <text x="119" y="169" text-anchor="middle" font-size="12.5" font-weight="800" fill="#7c3aed">Cảm biến NIDS</text>
+      <text x="119" y="187" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">Đặt song song · nhận bản sao SPAN</text>
+
+      <!-- Internal Hosts -->
+      <rect x="240" y="218" width="146" height="30" rx="7" fill="var(--svg-card)" stroke="#15803d"/>
+      <text x="313" y="237" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">Máy trạm nhân viên</text>
+
+      <rect x="416" y="218" width="146" height="30" rx="7" fill="var(--svg-card)" stroke="#15803d"/>
+      <text x="489" y="237" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">Máy chủ tệp / CSDL nội bộ</text>
+
+      <!-- Arrows -->
+      <line x1="214" y1="70" x2="288" y2="70" stroke="var(--svg-line)" stroke-width="2" marker-end="url(#arr-s)"/>
+      <line x1="510" y1="70" x2="576" y2="70" stroke="var(--svg-line)" stroke-width="2" marker-end="url(#arr-s)"/>
+      <line x1="401" y1="112" x2="401" y2="144" stroke="var(--svg-line)" stroke-width="2" marker-end="url(#arr-s)"/>
+      <line x1="292" y1="173" x2="218" y2="173" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr-s)"/>
+      <text x="255" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#7c3aed">SPAN / TAP</text>
+      <line x1="355" y1="198" x2="313" y2="218" stroke="var(--svg-line)" stroke-width="1.6"/>
+      <line x1="447" y1="198" x2="489" y2="218" stroke="var(--svg-line)" stroke-width="1.6"/>
+
+      <rect x="580" y="148" width="216" height="100" rx="10" fill="var(--svg-card)" stroke="var(--svg-stroke)"/>
+      <text x="594" y="170" font-size="11.5" font-weight="800" fill="var(--svg-text)">Lưu ý phân biệt nhanh:</text>
+      <text x="594" y="190" font-size="10.8" fill="var(--svg-text)">• <tspan font-weight="700" fill="#7c3aed">IDS</tspan>: song song → chỉ cảnh báo</text>
+      <text x="594" y="210" font-size="10.8" fill="var(--svg-text)">• <tspan font-weight="700" fill="#dc2626">IPS</tspan>: nối tiếp → phát hiện &amp; chặn</text>
+      <text x="594" y="230" font-size="10.8" fill="var(--svg-text)">• <tspan font-weight="700" fill="#d97706">DMZ</tspan>: cô lập Web/Mail bị chiếm</text>
+    </svg>`
+  },
+
+  sec_siem_soc: {
+    caption: "Hình 6.2: Kiến trúc Giám sát An ninh mạng — Thu thập Log → SIEM tương quan → SOC 3 tầng → Ứng phó sự cố",
+    svg: `<svg viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ kiến trúc SIEM và SOC 3 cấp">
+      <!-- Top Row: 4 Data Sources -->
+      <rect x="20" y="14" width="166" height="44" rx="8" fill="var(--svg-card)" stroke="var(--svg-stroke)"/>
+      <text x="103" y="33" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-text)">Thiết bị mạng</text>
+      <text x="103" y="49" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Syslog, SNMP</text>
+
+      <rect x="202" y="14" width="166" height="44" rx="8" fill="var(--svg-card)" stroke="var(--svg-stroke)"/>
+      <text x="285" y="33" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-text)">Tường lửa, IDS/IPS</text>
+      <text x="285" y="49" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Log chặn/qua, cảnh báo</text>
+
+      <rect x="384" y="14" width="166" height="44" rx="8" fill="var(--svg-card)" stroke="var(--svg-stroke)"/>
+      <text x="467" y="33" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-text)">Máy chủ &amp; Máy trạm</text>
+      <text x="467" y="49" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Event Log, Agent EDR</text>
+
+      <rect x="566" y="14" width="166" height="44" rx="8" fill="var(--svg-card)" stroke="var(--svg-stroke)"/>
+      <text x="649" y="33" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-text)">Luồng &amp; Gói mạng</text>
+      <text x="649" y="49" text-anchor="middle" font-size="10" fill="var(--svg-muted)">NetFlow/IPFIX, PCAP</text>
+
+      <!-- Step 1 -->
+      <rect x="20" y="74" width="712" height="32" rx="8" fill="#0d9488" fill-opacity="0.14" stroke="#0d9488"/>
+      <text x="376" y="95" text-anchor="middle" font-size="11.8" font-weight="800" fill="var(--svg-text)">1. Thu thập &amp; Chuẩn hóa về cùng định dạng (Agent, Syslog, Cảm biến)</text>
+
+      <!-- Step 2-3: SIEM -->
+      <rect x="20" y="118" width="712" height="40" rx="9" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="2"/>
+      <text x="376" y="135" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2563eb">SIEM (Wazuh · ELK · Security Onion · Splunk · QRadar · Sentinel)</text>
+      <text x="376" y="151" text-anchor="middle" font-size="10.8" fill="var(--svg-text)">2. Lưu trữ, đánh chỉ mục  ·  3. Tương quan sự kiện &amp; 4. Cảnh báo / Dashboard</text>
+
+      <!-- Step 5: SOC -->
+      <rect x="20" y="170" width="712" height="40" rx="9" fill="#7c3aed" fill-opacity="0.14" stroke="#7c3aed" stroke-width="1.6"/>
+      <text x="376" y="187" text-anchor="middle" font-size="12" font-weight="800" fill="#7c3aed">SOC – Trung tâm điều hành an ninh 24/7 (Con người + Quy trình + Công nghệ)</text>
+      <text x="376" y="203" text-anchor="middle" font-size="10.8" fill="var(--svg-text)">Tier 1: Phân loại cảnh báo  ·  Tier 2: Điều tra phạm vi  ·  Tier 3: Săn mối đe dọa &amp; viết luật</text>
+
+      <!-- Step 6: Incident Response -->
+      <rect x="20" y="222" width="712" height="32" rx="8" fill="#15803d" fill-opacity="0.16" stroke="#15803d"/>
+      <text x="376" y="243" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">Ứng phó sự cố: Chuẩn bị → Phát hiện/Phân tích → Ngăn chặn/Loại bỏ/Khôi phục → Rút kinh nghiệm (Giảm MTTD &amp; MTTR)</text>
+
+      <!-- Feedback arrow SOC -> SIEM -->
+      <path d="M732 190 L778 190 L778 138 L736 138" fill="none" stroke="#d97706" stroke-width="2.2"/>
+      <polygon points="733,138 742,133 742,143" fill="#d97706"/>
+      <text x="786" y="162" font-size="9.8" font-weight="800" fill="#d97706" transform="rotate(90 786 162)" text-anchor="middle">Cập nhật luật</text>
     </svg>`
   }
 };
