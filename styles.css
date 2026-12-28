@@ -697,6 +697,9 @@ pre code {
 .sidebar-cta {
   border-top: 1px solid var(--border);
   padding-top: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 /* Chapter Hero Banner */
@@ -1958,6 +1961,89 @@ dialog::backdrop {
   display: flex;
   justify-content: flex-end;
   gap: 0.6rem;
+}
+
+/* Header A4 Quick Button & Full-Viewport Native A4 <dialog> */
+.btn-a4 {
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--accent);
+  padding: 0.44rem 0.82rem;
+  font-size: 0.86rem;
+  font-weight: 750;
+  border-radius: 10px;
+}
+
+.btn-a4:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+dialog.a4-dialog {
+  max-width: min(1320px, calc(100vw - 1.5rem));
+  width: 100%;
+  height: min(92dvh, 920px);
+  padding: 0;
+  overflow: hidden;
+}
+
+dialog.a4-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.a4-dialog-bar {
+  padding: 0.72rem 1rem;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.a4-dialog-heading {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.a4-dialog-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.a4-dialog-sub {
+  font-size: 0.79rem;
+  color: var(--text-muted);
+}
+
+.a4-dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.a4-dialog-actions a.btn {
+  text-decoration: none;
+}
+
+.a4-dialog-body {
+  flex: 1;
+  min-height: 0;
+  background: #1e293b;
+}
+
+.a4-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
 }
 
 /* Footer */

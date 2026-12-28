@@ -14,7 +14,7 @@
   </script>
   <title>Ôn Thi Cuối Kỳ – Mạng Máy Tính Căn Bản (NEES330380 · HCM-UTE)</title>
   <meta name="description" content="Hệ thống ôn thi trắc nghiệm cuối kỳ môn Mạng máy tính căn bản (NEES330380 - HCM-UTE): Tổng hợp đầy đủ lý thuyết 6 chương kèm video minh họa có giọng đọc, sơ đồ trực quan và ngân hàng 290 câu trắc nghiệm có giải thích chi tiết.">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261228">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
@@ -43,6 +43,10 @@
       </div>
 
       <div class="header-actions">
+        <button type="button" id="btn-open-a4" class="btn btn-a4" title="Mở tờ A4 tổng hợp trọn bộ 6 chương (có thể in 2 mặt)">
+          <span aria-hidden="true">📄</span>
+          <span>Tờ A4</span>
+        </button>
         <button type="button" id="theme-toggle" class="icon-btn" aria-label="Chuyển đổi giao diện Sáng / Tối" title="Đổi chế độ Sáng / Tối">
           <span class="theme-ico-light" aria-hidden="true">☀️</span>
           <span class="theme-ico-dark" aria-hidden="true">🌙</span>
@@ -74,6 +78,9 @@
             </div>
 
             <div class="sidebar-cta">
+              <button type="button" id="btn-open-a4-side" class="btn btn-secondary btn-full">
+                📄 Mở Tờ A4 tổng hợp 6 chương
+              </button>
               <button type="button" id="btn-practice-chapter" class="btn btn-primary btn-full">
                 Làm trắc nghiệm chương này →
               </button>
@@ -256,13 +263,33 @@
     </form>
   </dialog>
 
+  <!-- Native Modal Dialog for A4 Master Cheat Sheet (Modern Web Guidance) -->
+  <dialog id="a4-dialog" class="a4-dialog" aria-labelledby="a4-dialog-title" closedby="any">
+    <div class="a4-dialog-bar">
+      <div class="a4-dialog-heading">
+        <h1 id="a4-dialog-title" class="a4-dialog-title">📄 Tờ A4 Tổng Hợp Trọn Bộ 6 Chương (2 Mặt · Không học tủ)</h1>
+        <span class="a4-dialog-sub">Đầy đủ 100% công thức, bảng Port, IPv4/IPv6, Routing/VLAN/STP, AD/GPO &amp; An ninh mạng</span>
+      </div>
+      <div class="a4-dialog-actions">
+        <button type="button" id="btn-print-a4" class="btn btn-primary">🖨️ In / Lưu PDF A4</button>
+        <a href="a4.html?v=20261228" target="_blank" rel="noopener" class="btn btn-secondary">↗ Toàn màn hình</a>
+        <form method="dialog" style="margin:0;">
+          <button type="submit" value="close" class="btn btn-ghost" aria-label="Đóng tờ A4">✕ Đóng</button>
+        </form>
+      </div>
+    </div>
+    <div class="a4-dialog-body">
+      <iframe id="a4-iframe" class="a4-iframe" title="Tờ A4 tổng hợp kiến thức Mạng Máy Tính Căn Bản"></iframe>
+    </div>
+  </dialog>
+
   <footer class="site-footer">
     <p>Ôn thi cuối kỳ <strong>Mạng Máy Tính Căn Bản (NEES330380)</strong> · Bám sát 6 chương bài giảng Ths. Đỗ Minh Hậu (HCM-UTE)</p>
   </footer>
 
-  <script src="data/diagrams.js"></script>
-  <script src="data/theory.js"></script>
-  <script src="data/questions.js"></script>
-  <script src="app.js"></script>
+  <script src="data/diagrams.js?v=20261228"></script>
+  <script src="data/theory.js?v=20261228"></script>
+  <script src="data/questions.js?v=20261228"></script>
+  <script src="app.js?v=20261228"></script>
 </body>
 </html>

@@ -2,6 +2,7 @@ services:
   - type: web
     name: on-thi-mang-may-tinh-ute
     runtime: static
+    autoDeploy: true
     buildCommand: echo "Static site ready"
     staticPublishPath: .
     pullRequestPreviewsEnabled: false
@@ -15,6 +16,24 @@ services:
       - path: /*
         name: Referrer-Policy
         value: strict-origin-when-cross-origin
+      - path: /
+        name: Cache-Control
+        value: no-cache, no-store, must-revalidate
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache, no-store, must-revalidate
+      - path: /a4.html
+        name: Cache-Control
+        value: no-cache, no-store, must-revalidate
+      - path: /styles.css
+        name: Cache-Control
+        value: no-cache, must-revalidate
+      - path: /app.js
+        name: Cache-Control
+        value: no-cache, must-revalidate
+      - path: /data/*
+        name: Cache-Control
+        value: no-cache, must-revalidate
       - path: /assets/*
         name: Cache-Control
         value: public, max-age=604800

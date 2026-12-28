@@ -14,7 +14,7 @@ window.MMT_THEORY = [
     slides: "38 slides",
     banner: "assets/ch1.jpg",
     video: {
-      src: "assets/videos/ch1.mp4",
+      src: "assets/videos/ch1.mp4?v=20261228",
       title: "Video minh họa Chương 1: Đóng gói OSI ↔ TCP/IP, CSMA/CD & Đường đi gói tin",
       highlights: ["Hub vs Switch vs Router", "Đóng gói 7 tầng OSI", "TCP 3-Way Handshake vs UDP", "ARP & Hop-by-Hop đổi MAC"]
     },
@@ -252,7 +252,7 @@ window.MMT_THEORY = [
     slides: "113 slides",
     banner: "assets/ch2.jpg",
     video: {
-      src: "assets/videos/ch2.mp4",
+      src: "assets/videos/ch2.mp4?v=20261228",
       title: "Video minh họa Chương 2: Chia mạng VLSM, NAT/PAT & Thuật toán IPv6 EUI-64",
       highlights: ["Phân lớp IPv4 & Private NAT/PAT", "Chia khối FLSM & VLSM không chồng lấn", "Rút gọn IPv6 2 quy tắc", "Đảo bit 7 EUI-64"]
     },
@@ -448,7 +448,7 @@ window.MMT_THEORY = [
     slides: "221 slides",
     banner: "assets/ch3.jpg",
     video: {
-      src: "assets/videos/ch3.mp4",
+      src: "assets/videos/ch3.mp4?v=20261228",
       title: "Video minh họa Chương 3: Longest Prefix Match, OSPF, Trunk 802.1Q & Vòng STP",
       highlights: ["LPM thắng AD thế nào?", "OSPF 7 trạng thái & DR/BDR", "VLAN & Thẻ 802.1Q 4 byte", "Vòng 3 Switch bầu Root & Block"]
     },
@@ -675,7 +675,7 @@ window.MMT_THEORY = [
     slides: "59 slides",
     banner: "assets/ch4.jpg",
     video: {
-      src: "assets/videos/ch4.mp4",
+      src: "assets/videos/ch4.mp4?v=20261228",
       title: "Video minh họa Chương 4: DHCP DORA, Phân giải DNS, FTP Active/Passive & Email",
       highlights: ["4 bước DORA & DHCP Relay", "DNS Đệ quy vs Tương tác", "FTP Active vs Passive vượt NAT", "Đường đi Email SMTP/MX/IMAP"]
     },
@@ -835,7 +835,7 @@ window.MMT_THEORY = [
     slides: "44 slides",
     banner: "assets/ch5.jpg",
     video: {
-      src: "assets/videos/ch5.mp4",
+      src: "assets/videos/ch5.mp4?v=20261228",
       title: "Video minh họa Chương 5: Active Directory, Kerberos SSO, AGDLP & GPO LSDOU",
       highlights: ["Workgroup vs Domain & Kerberos", "Cây Forest/OU & 5 FSMO", "Phân quyền AGDLP & Share ∩ NTFS", "GPO LSDOU & Enforced thắng Block"]
     },
@@ -989,7 +989,7 @@ window.MMT_THEORY = [
     slides: "46 slides",
     banner: "assets/ch6.jpg",
     video: {
-      src: "assets/videos/ch6.mp4",
+      src: "assets/videos/ch6.mp4?v=20261228",
       title: "Video minh họa Chương 6: CIA/AAA, Tấn công mạng, Firewall DMZ, IDS/IPS & SIEM/SOC",
       highlights: ["Bộ ba CIA & Mô hình AAA", "Tấn công Tầng 2–7 & Kill Chain", "Firewall 3 cổng, DMZ & IDS vs IPS", "SIEM tương quan log & SOC 3 tầng"]
     },

@@ -181,6 +181,45 @@
   }
 
   /* ------------------------------------------------------------------------
+     3b. Native Modal <dialog> for 1-Sheet A4 Master Summary
+     ------------------------------------------------------------------------ */
+  const a4Dialog = $("#a4-dialog");
+  const a4Iframe = $("#a4-iframe");
+  const btnOpenA4 = $("#btn-open-a4");
+  const btnOpenA4Side = $("#btn-open-a4-side");
+  const btnPrintA4 = $("#btn-print-a4");
+  let a4Loaded = false;
+
+  function openA4Modal() {
+    if (!a4Dialog) return;
+    if (!a4Loaded && a4Iframe) {
+      a4Iframe.src = "a4.html?v=20261228";
+      a4Loaded = true;
+    }
+    a4Dialog.showModal();
+  }
+
+  if (btnOpenA4) btnOpenA4.addEventListener("click", openA4Modal);
+  if (btnOpenA4Side) btnOpenA4Side.addEventListener("click", openA4Modal);
+  if (a4Dialog) {
+    a4Dialog.addEventListener("close", () => {
+      a4Dialog.returnValue = "";
+    });
+  }
+  if (btnPrintA4) {
+    btnPrintA4.addEventListener("click", () => {
+      try {
+        if (a4Iframe && a4Iframe.contentWindow) {
+          a4Iframe.contentWindow.focus();
+          a4Iframe.contentWindow.print();
+          return;
+        }
+      } catch (_) {}
+      window.open("a4.html?v=20261228", "_blank", "noopener");
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      4. TAB 1: LÝ THUYẾT (Theory Viewer, Chapter Nav, Search, Diagrams)
      ------------------------------------------------------------------------ */
   let activeChapterId = Number(localStorage.getItem(STORAGE_KEYS.lastChapter)) || 1;
@@ -973,7 +1012,7 @@
   // Keyboard shortcuts during active quiz
   document.addEventListener("keydown", (e) => {
     if (!session || session.finished || quizRunnerEl.hidden) return;
-    if (confirmDialog.open) return;
+    if (confirmDialog.open || (a4Dialog && a4Dialog.open)) return;
     if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
 
     if (["1", "2", "3", "4"].includes(e.key)) {
