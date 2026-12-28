@@ -193,7 +193,7 @@
   function openA4Modal() {
     if (!a4Dialog) return;
     if (!a4Loaded && a4Iframe) {
-      a4Iframe.src = "a4.html?v=20261228";
+      a4Iframe.src = "a4.html?v=20261229";
       a4Loaded = true;
     }
     a4Dialog.showModal();
@@ -215,7 +215,7 @@
           return;
         }
       } catch (_) {}
-      window.open("a4.html?v=20261228", "_blank", "noopener");
+      window.open("a4.html?v=20261229", "_blank", "noopener");
     });
   }
 
@@ -520,6 +520,12 @@
   function getScopeDefinitions() {
     return [
       { id: "all", title: `Tổng hợp ${THEORY.length} chương`, desc: "Đầy đủ toàn bộ môn học (chuẩn cấu trúc đề cuối kỳ)", count: QUESTIONS.length },
+      {
+        id: "examHot",
+        title: "🔥 Câu sát đề thi thật HCM-UTE",
+        desc: "Tuyển chọn câu trọng tâm từ đề thi cuối kỳ Moodle UTE (đã đính chính chuẩn)",
+        count: QUESTIONS.filter((q) => q.examHot).length,
+      },
       ...THEORY.map((ch) => ({
         id: `ch${ch.id}`,
         title: `Chương ${ch.id}: ${ch.shortTitle}`,
@@ -592,6 +598,7 @@
 
   function buildQuestionPool(scopeId) {
     if (scopeId === "all") return QUESTIONS.slice();
+    if (scopeId === "examHot") return QUESTIONS.filter((q) => q.examHot);
     if (scopeId === "wrong") return QUESTIONS.filter((q) => wrongIds.has(q.id));
     if (scopeId.startsWith("ch")) {
       const chNum = Number(scopeId.slice(2));

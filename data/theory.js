@@ -59,9 +59,30 @@ window.MMT_THEORY = [
             <div class="callout-title">⚠️ Bẫy trắc nghiệm hay gặp</div>
             <ul>
               <li>Switch Layer 2 (chưa chia VLAN) <strong>chia nhỏ miền va chạm (Collision Domain)</strong> nhưng <strong>KHÔNG chia miền quảng bá (Broadcast Domain)</strong>. Muốn chia Broadcast Domain cần <strong>Router</strong> hoặc <strong>VLAN</strong>.</li>
-              <li>Một Switch 24 cổng nối 24 PC (không VLAN) tạo ra: <strong>24 Collision Domain</strong> và <strong>1 Broadcast Domain</strong>. Còn Hub 24 cổng chỉ có <strong>1 Collision Domain</strong> và <strong>1 Broadcast Domain</strong>.</li>
+              <li>Một Switch 24 cổng nối 24 PC (không VLAN) tạo ra: <strong>24 Collision Domain</strong> và <strong>1 Broadcast Domain</strong>. Còn mạng chỉ gồm 88 PC nối qua <strong>10 Hub và 2 Repeater</strong> vẫn chỉ có duy nhất <strong>1 Collision Domain</strong>!</li>
+              <li><strong>Muốn mạng hoạt động hiệu quả hơn:</strong> <strong>Tăng số lượng</strong> và <strong>giảm kích thước</strong> các Collision Domain (dùng Switch/Bridge).</li>
             </ul>
           </div>
+
+          <h3 class="sub-title">Đồ hình mạng (Topology), Chức năng Switch L2 &amp; Chế độ chuyển mạch</h3>
+          <ul>
+            <li><strong>4 đồ hình mạng cơ bản:</strong> <strong>Bus</strong> (chi phí lắp đặt thấp, dễ vận hành, chung 1 dây trục) · <strong>Star (Hình sao)</strong> (mỗi thiết bị có 1 đường kết nối riêng lẻ tới Switch/Hub trung tâm, 1 trạm hỏng không ảnh hưởng trạm khác) · <strong>Ring</strong> (vòng tròn, truyền thẻ bài) · <strong>Mesh (Lưới)</strong> (mọi cặp thiết bị nối trực tiếp → <strong>tăng tối đa tính dự phòng</strong>).</li>
+            <li><strong>3 chức năng cốt lõi của Switch L2:</strong>
+              <ul>
+                <li><strong>Address Learning (Học):</strong> Ghi nhận địa chỉ <strong>MAC nguồn (Source MAC)</strong> vào bảng MAC Table.</li>
+                <li><strong>Forward &amp; Filter (Chuyển tiếp &amp; Lọc):</strong> Tra <strong>MAC đích (Destination MAC)</strong> — nếu nguồn và đích nằm <em>cùng 1 cổng</em> → <strong>Filter (lọc bỏ)</strong>; nằm <em>khác cổng đã biết</em> → <strong>Forward</strong> đúng cổng đó; <em>chưa biết MAC đích</em> → <strong>Flood</strong> ra mọi cổng trừ cổng nhận!</li>
+                <li><strong>Loop Avoidance:</strong> Chống vòng lặp lớp 2 bằng STP.</li>
+              </ul>
+            </li>
+            <li><strong>3 chế độ chuyển mạch Switch &amp; Song công (Duplex):</strong>
+              <ul>
+                <li><strong>Store-and-Forward:</strong> Nhận trọn khung, kiểm tra lỗi <strong>FCS/CRC</strong> trước khi chuyển → <strong>không lỗi, ưu tiên độ tin cậy</strong>.</li>
+                <li><strong>Cut-Through:</strong> Đọc 6 byte MAC đích rồi chuyển ngay (trễ thấp nhất, có thể lọt khung lỗi).</li>
+                <li><strong>FragmentFree:</strong> Đọc <strong>64 byte đầu</strong> (chờ hết cửa sổ va chạm <em>Collision Window</em>) rồi mới chuyển.</li>
+                <li><strong>Full-Duplex</strong> (không va chạm, thông lượng cao hơn) dùng được cho <strong>Switch–Switch, Switch–Host, Host–Host</strong> — <em>KHÔNG dùng trên cổng nối với Hub!</em></li>
+              </ul>
+            </li>
+          </ul>
         `
       },
       {
@@ -83,15 +104,18 @@ window.MMT_THEORY = [
           </div>
 
           <div class="callout callout-formula">
-            <div class="callout-title">📌 Chuẩn bấm cáp RJ-45 (T568A &amp; T568B)</div>
+            <div class="callout-title">📌 Chuẩn bấm cáp RJ-45 (T568A/B), Cáp đồng trục &amp; Chuẩn Ethernet</div>
             <ul>
-              <li><strong>Cáp thẳng (Straight-through):</strong> 2 đầu cùng chuẩn (T568B–T568B phổ biến nhất). Dùng nối thiết bị <strong>khác loại</strong>: PC–Switch, Switch–Router.</li>
-              <li><strong>Cáp chéo (Crossover):</strong> 1 đầu T568A, 1 đầu T568B (đảo cặp chân 1-2 và 3-6). Dùng nối thiết bị <strong>cùng loại</strong>: Switch–Switch, Router–Router, PC–PC, PC–Router (thiết bị đời mới có <em>Auto-MDIX</em> tự đảo).</li>
+              <li><strong>Cáp thẳng (Straight-through):</strong> 2 đầu giống nhau (1–8 giữ nguyên). Dùng nối thiết bị <strong>khác loại</strong>: PC–Switch, Switch–Router, Printer–Switch.</li>
+              <li><strong>Cáp chéo (Crossover):</strong> Đảo cặp chân 1-2 và 3-6 (T568A ↔ T568B). Dùng nối thiết bị <strong>cùng loại</strong>: Switch–Switch, Router–Router, PC–PC, PC–Router (thiết bị mới có <em>Auto-MDIX</em> tự đảo).</li>
+              <li><strong>Cáp đảo ngược (Rollover / Console):</strong> Thứ tự chân đảo ngược hoàn toàn <code>1-2-3-4-5-6-7-8 ↔ 8-7-6-5-4-3-2-1</code> — dùng nối PC vào cổng Console để cấu hình Switch/Router!</li>
+              <li><strong>Cáp đồng trục (Coaxial):</strong> 1 lõi đồng bọc lớp cách điện + lưới chống nhiễu (Thinnet 10BASE2 ~185–200m, Thicknet 10BASE5 ~500m — mạng cũ &amp; truyền hình cáp).</li>
+              <li><strong>Mẹo đọc nhanh tên chuẩn Ethernet IEEE:</strong> Chữ <strong><code>T</code></strong> = cáp đồng xoắn đôi tối đa <strong>100 m</strong> (<code>10BASE-T</code>, <code>100BASE-TX</code>, <code>1000BASE-T</code> dùng 4 cặp Cat5e, <code>10GBASE-T</code>); chữ <strong><code>X / FX / LX / SX</code></strong> = <strong>cáp quang</strong> (<code>1000BASE-FX</code>, <code>1000BASE-LX</code> 5000m, <code>10GBASE-X</code>).</li>
             </ul>
           </div>
 
           <h3 class="sub-title">Cáp quang (Fiber Optic): Single Mode vs Multi Mode</h3>
-          <p>Truyền dữ liệu bằng <strong>xung ánh sáng</strong> qua lõi thủy tinh/nhựa nên miễn nhiễm hoàn toàn với nhiễu điện từ (EMI), bảo mật cao, tốc độ rất lớn và cự ly xa vượt trội cáp đồng.</p>
+          <p>Truyền dữ liệu bằng <strong>xung ánh sáng</strong> qua lõi thủy tinh/nhựa nên <strong>miễn nhiễm hoàn toàn với nhiễu điện từ (EMI)</strong>, bảo mật cao, tốc độ rất lớn và cự ly xa vượt trội cáp đồng.</p>
           <div class="table-wrapper" tabindex="0" role="region" aria-label="Bảng so sánh cáp quang Single Mode và Multi Mode">
             <table class="data-table">
               <thead><tr><th>Tiêu chí</th><th>Single Mode (SMF – Đơn mốt)</th><th>Multi Mode (MMF – Đa mốt)</th></tr></thead>
@@ -105,6 +129,26 @@ window.MMT_THEORY = [
               </tbody>
             </table>
           </div>
+
+          <h3 class="sub-title">Đơn vị tốc độ, Kỹ thuật dồn kênh (FDM/TDM/WDM) &amp; 4 loại độ trễ (Hay thi UTE!)</h3>
+          <ul>
+            <li><strong>Đơn vị tốc độ truyền dẫn (Thông lượng):</strong> Dùng <strong>bit/giây (bps, Kbps, Mbps, Gbps)</strong> theo <strong>bội số thập phân 1000</strong> (KHÔNG phải 1024 như dung lượng ổ đĩa!). VD: <code>2 Kbps = 2 × 1000 bit/giây</code>; <code>1 Mbps = 10⁶ bit/giây</code>.</li>
+            <li><strong>3 kỹ thuật dồn kênh (Multiplexing):</strong>
+              <ul>
+                <li><strong>FDM (Frequency-Division):</strong> Phân chia theo <strong>tần số</strong> — dùng cho tín hiệu <strong>Analog</strong> (radio, truyền hình cáp, mạng điện thoại truyền thống).</li>
+                <li><strong>TDM (Time-Division):</strong> Phân chia theo <strong>khe thời gian</strong> — dùng cho tín hiệu <strong>số (Digital)</strong>, có thể truyền các kênh có <strong>băng thông không bằng nhau</strong> trên cùng 1 đường truyền.</li>
+                <li><strong>WDM (Wavelength-Division):</strong> Phân chia theo <strong>bước sóng ánh sáng</strong> trên <strong>cáp quang</strong>.</li>
+              </ul>
+            </li>
+            <li><strong>4 loại độ trễ (Delay) trong chuyển mạch gói (Packet-Switching):</strong>
+              <ol>
+                <li><strong>Processing delay (Xử lý):</strong> Thời gian Router kiểm tra lỗi header và quyết định cổng ra.</li>
+                <li><strong>Queueing delay (Hàng đợi):</strong> Thời gian gói tin phải chờ trong bộ đệm (buffer) khi đường truyền tắc nghẽn.</li>
+                <li><strong>Transmission delay (Truyền / đẩy gói):</strong> Thời gian cần để <strong>đẩy toàn bộ bit của gói tin lên liên kết</strong> (<code>L / R</code>).</li>
+                <li><strong>Propagation delay (Lan truyền):</strong> Thời gian tín hiệu vật lý <strong>chạy từ đầu liên kết này tới Router tiếp theo</strong> (<code>d / s</code>).</li>
+              </ol>
+            </li>
+          </ul>
         `
       },
       {
@@ -130,9 +174,12 @@ window.MMT_THEORY = [
           </div>
 
           <div class="callout callout-example">
-            <div class="callout-title">💡 Quy trình Đóng gói (Encapsulation) &amp; Giải đóng gói (Decapsulation)</div>
-            <p><strong>Máy gửi (từ trên xuống – Tầng 7 → Tầng 1):</strong> <code>Data</code> → thêm Header TCP/UDP thành <code>Segment</code> → thêm Header IP thành <code>Packet</code> → thêm Header MAC + Trailer FCS thành <code>Frame</code> → chuyển thành dòng <code>Bit</code> đưa lên cáp.<br>
-            <strong>Máy nhận (từ dưới lên – Tầng 1 → Tầng 7):</strong> nhận <code>Bit</code> → kiểm tra FCS &amp; MAC, bóc Header L2 → kiểm tra IP, bóc Header L3 → kiểm tra Port, bóc Header L4 → giao <code>Data</code> lên ứng dụng.</p>
+            <div class="callout-title">💡 Quy trình Đóng gói, Mô hình DoD, Kích thước Header &amp; Các chuẩn IEEE 802</div>
+            <p><strong>Máy gửi (Tầng 7 → Tầng 1):</strong> <code>Data</code> → <code>Segment</code> (L4) → <code>Packet</code> (L3) → <code>Frame</code> (L2, có thêm Trailer <strong>FCS</strong> kiểm lỗi) → <code>Bit</code> (L1). Trong mô hình <strong>DoD (TCP/IP 4 tầng)</strong>, tầng Transport còn gọi là <strong>Host-to-Host</strong>; tầng Network ứng với <strong>Internet</strong>.</p>
+            <ul>
+              <li><strong>Bảng kích thước Header (cực hay thi ghép cột!):</strong> <strong>UDP = <code>8 bytes</code></strong> (cố định) · <strong>TCP = <code>20–60 bytes</code></strong> (chuẩn 20B) · <strong>IPv4 = <code>20–60 bytes</code></strong> (chuẩn 20B, có <code>TTL</code> chống lặp L3, <code>Flags</code> phân mảnh, <code>Checksum</code>, <code>Header Length</code>) · <strong>IPv6 = <code>40 bytes</code></strong> (cố định).</li>
+              <li><strong>Bảng chuẩn IEEE 802 hay thi:</strong> <code>802.3</code> = Ethernet (CSMA/CD) · <code>802.1Q</code> = VLAN Trunk · <code>802.11ax</code> = Wi-Fi 6 · <code>802.5</code> = Token Ring · <code>802.4</code> = Token Bus (vòng logic gồm các trạm có nhu cầu truyền) · <code>802.1X</code> = Xác thực truy cập mạng qua RADIUS · <strong>FDDI</strong> = mạng vòng quang kép (vòng phụ tự sửa lỗi khi đứt).</li>
+            </ul>
           </div>
         `
       },
@@ -155,8 +202,13 @@ window.MMT_THEORY = [
             </table>
           </div>
           <div class="callout callout-trap">
-            <div class="callout-title">⚠️ Lưu ý quan trọng</div>
-            <p>TCP <strong>chậm hơn UDP về độ trễ</strong> vì tốn bước bắt tay, header lớn và phải chờ truyền lại gói mất — do đó các ứng dụng thời gian thực (thoại VoIP, họp trực tuyến, game bắn súng) chọn <strong>UDP</strong> để ưu tiên tốc độ thay vì khựng hình chờ gửi lại.</p>
+            <div class="callout-title">⚠️ Lưu ý &amp; Câu hỏi chi tiết TCP/UDP hay gặp trong đề UTE</div>
+            <ul>
+              <li><strong>3 trường chung có trong CẢ TCP và UDP Header:</strong> <code>Source Port</code>, <code>Destination Port</code> và <code>Checksum</code> (còn <code>Window Size</code>, <code>Sequence</code>, <code>ACK</code>, <code>Flags</code> chỉ TCP mới có).</li>
+              <li><strong>3 kỹ thuật kiểm soát luồng (Flow Control):</strong> <strong>Buffering</strong> (đệm), <strong>Windowing</strong> (cửa sổ trượt) và <strong>Congestion Avoidance</strong> (tránh tắc nghẽn).</li>
+              <li><strong>Cờ TCP:</strong> Gói yêu cầu mở kết nối bật <strong><code>SYN=1, ACK=0</code></strong>; khi nhận cờ đóng <code>FIN</code>, bên kia đáp trả cờ <strong><code>ACK</code></strong>; TCP dùng <strong>Sequence Number</strong> để sắp xếp lại segment đúng thứ tự.</li>
+              <li><strong>UDP khi gói đến sai thứ tự (VD VoIP):</strong> UDP <strong>không hủy cũng không sắp xếp lại</strong> mà đẩy thẳng lên tầng trên theo đúng thứ tự nhận được!</li>
+            </ul>
           </div>
         `
       },
@@ -185,12 +237,11 @@ window.MMT_THEORY = [
           </ol>
           <p><strong>Thực tế hiện nay:</strong> Mạng dùng <strong>Switch hoạt động ở chế độ Full-Duplex</strong> (gửi và nhận trên cặp dây riêng, mỗi cổng 1 Collision Domain) nên <strong>không còn xảy ra va chạm</strong> và không cần kích hoạt CSMA/CD.</p>
 
-          <h3 class="sub-title">Giao thức ARP (Address Resolution Protocol)</h3>
+          <h3 class="sub-title">Giao thức ARP, RARP &amp; Proxy ARP</h3>
           <ul>
-            <li>Là <strong>cầu nối giữa tầng 3 và tầng 2</strong>: dùng khi thiết bị đã biết <strong>IP đích (trong cùng LAN)</strong> nhưng chưa biết <strong>MAC đích</strong> để đóng khung Ethernet.</li>
-            <li><strong>ARP Request:</strong> Gửi dạng <strong>Broadcast</strong> (<code>FF:FF:FF:FF:FF:FF</code>) hỏi <em>"Ai có IP X thì báo cho tôi biết MAC?"</em>.</li>
-            <li><strong>ARP Reply:</strong> Chỉ máy có đúng IP X trả lời lại dạng <strong>Unicast</strong> gửi trực tiếp cho máy hỏi.</li>
-            <li>Kết quả được lưu tạm trong <strong>ARP Cache</strong> (kiểm tra bằng lệnh <code>arp -a</code>) để tái sử dụng, tránh hỏi lại liên tục.</li>
+            <li><strong>ARP (Address Resolution Protocol):</strong> Cầu nối L3 ↔ L2 — tìm <strong>MAC từ IP</strong> trong cùng LAN. <strong>ARP Request</strong> gửi <strong>Broadcast</strong> (<code>FF:FF:FF:FF:FF:FF</code>); <strong>ARP Reply</strong> gửi <strong>Unicast</strong> trực tiếp về máy hỏi và lưu vào <strong>ARP Cache</strong> (<code>arp -a</code>).</li>
+            <li><strong>RARP:</strong> Ngược lại — tìm IP khi biết MAC (hiện nay thay bằng DHCP). <strong>Proxy ARP:</strong> Cho phép <strong>Router trả lời ARP thay cho một host ở mạng khác</strong> bằng MAC cổng Router.</li>
+            <li><strong>Nhận diện MAC hợp lệ &amp; Đổi cơ số:</strong> MAC phải có đúng <strong>6 cặp ký tự Hex (0–9, A–F)</strong> (VD <code>AQ-ED-...</code> hoặc <code>00-4G-...</code> là SAI vì Q, G không thuộc Hex!). Đổi nhị phân 8-bit ↔ Hex bằng cách tách làm 2 nhóm 4 bit (VD <code>1001 1101₂ = 9D₁₆ = 157</code>; <code>1011 0011₂ = B3₁₆ = 179</code>; <code>1100 0111₂ = C7₁₆ = 199</code>).</li>
           </ul>
         `
       },
@@ -200,12 +251,14 @@ window.MMT_THEORY = [
         badge: "Wi-Fi",
         html: `
           <ul>
-            <li><strong>Chuẩn WLAN:</strong> <strong>IEEE 802.11</strong> (các thế hệ Wi-Fi 4: 802.11n, Wi-Fi 5: 802.11ac, Wi-Fi 6/6E: 802.11ax, Wi-Fi 7: 802.11be).</li>
+            <li><strong>Chuẩn WLAN:</strong> <strong>IEEE 802.11</strong> — các thế hệ chính: <code>802.11b</code> (<strong>11 Mbps</strong>, 2.4 GHz), <code>802.11a/g</code> (<strong>54 Mbps</strong>), <code>802.11n</code> (Wi-Fi 4), <code>802.11ac</code> (Wi-Fi 5), <strong><code>802.11ax</code> (Wi-Fi 6 – lên tới 9.6 Gbps, OFDMA &amp; MU-MIMO)</strong>. (<em>Lưu ý:</em> <code>802.11v</code> không phải chuẩn truyền tốc độ Wi-Fi chính).</li>
             <li><strong>Tại sao Wi-Fi KHÔNG dùng CSMA/CD mà dùng CSMA/CA?</strong> Vì trên môi trường sóng vô tuyến, máy phát không thể vừa phát sóng mạnh vừa nghe đồng thời tín hiệu yếu để phát hiện va chạm (và gặp bài toán <em>nút ẩn – Hidden Node</em>). Do đó Wi-Fi dùng <strong>CSMA/CA (Collision Avoidance – Tránh va chạm)</strong>: nghe kênh rảnh, chờ khoảng ngẫu nhiên, có thể bắt tay <strong>RTS / CTS</strong> (Request/Clear to Send) và bắt buộc có <strong>ACK</strong> xác nhận ở tầng 2.</li>
-            <li><strong>Kiến trúc BSS vs ESS:</strong>
+            <li><strong>4 mô hình triển khai Wi-Fi (Rất hay ra thi nhận diện hình!):</strong>
               <ul>
-                <li><strong>BSS (Basic Service Set):</strong> Vùng phủ sóng của <strong>1 Access Point</strong> (định danh bởi BSSID = MAC của AP).</li>
-                <li><strong>ESS (Extended Service Set):</strong> <strong>Nhiều AP</strong> nối qua mạng xương sống (Distribution System) dùng <strong>chung một tên mạng SSID</strong> giúp thiết bị di chuyển (roaming) liền mạch giữa các phòng/tầng.</li>
+                <li><strong>Ad-hoc (IBSS):</strong> Hai hay nhiều laptop kết nối Wi-Fi <strong>trực tiếp với nhau</strong>, không cần Access Point.</li>
+                <li><strong>BSS (Basic Service Set):</strong> Một nhóm thiết bị kết nối qua <strong>1 Access Point</strong> duy nhất.</li>
+                <li><strong>DS (Distribution System):</strong> Mạng phân phối (cáp Ethernet/Switch) nối các BSS lại với nhau.</li>
+                <li><strong>ESS (Extended Service Set):</strong> <strong>Nhiều BSS</strong> nối qua DS dùng <strong>chung một SSID</strong> giúp roaming liền mạch.</li>
               </ul>
             </li>
             <li><strong>Băng tần sóng Wi-Fi:</strong>
@@ -319,8 +372,11 @@ window.MMT_THEORY = [
           </ul>
 
           <div class="callout callout-trap">
-            <div class="callout-title">⚠️ Bẫy trắc nghiệm RFC 1918</div>
-            <p><code>172.32.0.1</code> hay <code>172.15.1.1</code> đều là <strong>IP Public</strong> (KHÔNG phải Private)! Dải Private lớp B chỉ chạy từ <strong>172.16 đến 172.31</strong> (prefix <code>/12</code>, không phải <code>/16</code>).</p>
+            <div class="callout-title">⚠️ Bẫy RFC 1918 &amp; 4 thuật ngữ địa chỉ NAT (Hay thi UTE!)</div>
+            <ul>
+              <li><code>172.32.0.1</code> hay <code>172.15.1.1</code> đều là <strong>IP Public</strong> (KHÔNG phải Private)! Dải Private lớp B chỉ chạy từ <strong>172.16 đến 172.31</strong> (<code>/12</code>).</li>
+              <li><strong>4 thuật ngữ NAT:</strong> <strong>Inside Local</strong> (IP Private của máy nội bộ) · <strong>Inside Global</strong> (<strong>IP Public đã đăng ký đại diện cho máy nội bộ khi giao tiếp ra Internet</strong> — câu hỏi kinh điển!) · <strong>Outside Local</strong> · <strong>Outside Global</strong> (IP thật của máy chủ ngoài Internet).</li>
+            </ul>
           </div>
         `
       },
@@ -356,15 +412,14 @@ window.MMT_THEORY = [
           </div>
 
           <div class="callout callout-example">
-            <div class="callout-title">✅ Ví dụ giải nhanh: Tìm Network, Broadcast &amp; kiểm tra 2 IP cùng subnet</div>
-            <p><strong>Đề:</strong> Cho IP <code>192.168.10.75/26</code>. Tìm địa chỉ mạng, broadcast, dải host và xem <code>192.168.10.120/26</code> có cùng subnet không?<br>
-            <strong>Giải:</strong><br>
-            1. <code>/26</code> → Subnet Mask là <code>255.255.255.192</code> → <strong>Block Size = 256 − 192 = 64</strong>.<br>
-            2. Các bội số của 64 là: <code>0, 64, 128, 192</code>. Vì <code>64 ≤ 75 &lt; 128</code> nên:<br>
-            • <strong>Network ID:</strong> <code>192.168.10.64</code><br>
-            • <strong>Broadcast:</strong> <code>192.168.10.127</code> (trước bội kế tiếp 128)<br>
-            • <strong>Dải Host dùng được:</strong> <code>192.168.10.65</code> → <code>192.168.10.126</code> (62 host).<br>
-            3. Kiểm tra <code>.120</code>: cũng nằm trong <code>[64 .. 127]</code> → <strong>CÙNG SUBNET</strong> (giao tiếp trực tiếp qua Switch, không cần Router).</p>
+            <div class="callout-title">✅ 3 Dạng bài tập Subnet kinh điển của đề thi HCM-UTE</div>
+            <p><strong>Dạng 1 – Tìm Network/Broadcast &amp; kiểm tra cùng Subnet:</strong> Cho <code>192.168.10.75/26</code> → Mask <code>.192</code> → <strong>Block Size = 64</strong> (bội: 0, 64, 128, 192) → Net <code>.64</code>, Broadcast <code>.127</code>, Host <code>.65–.126</code>. Mọi IP trong <code>[.65 .. .126]</code> (như <code>.120</code>) đều cùng subnet!<br>
+            <strong>Dạng 2 – Chọn Mask thỏa ĐỒNG THỜI X subnets &amp; Y hosts trên Lớp B (16 bit host gốc):</strong><br>
+            • VD cần <strong>500 subnets, mỗi subnet 100 hosts</strong>: 500 ≤ <code>2⁹=512</code> (mượn 9 bit) và 100 ≤ <code>2⁷−2=126</code> (giữ 7 bit host) ⇒ <code>9 + 7 = 16</code> vừa đủ ⇒ Prefix <code>16 + 9 = /25</code> (<code>255.255.255.128</code>)!<br>
+            • VD cần <strong>100 subnets, mỗi subnet 500 hosts</strong>: mượn 7 bit (<code>2⁷=128</code>), giữ 9 bit host (<code>2⁹−2=510</code>) ⇒ Prefix <code>16 + 7 = /23</code> (<code>255.255.254.0</code>)!<br>
+            <strong>Dạng 3 – Lệnh <code>ip subnet-zero</code> &amp; Bẫy số <code>.0</code> / <code>.255</code> vẫn là Host hợp lệ:</strong><br>
+            • Lệnh Cisco <strong><code>Router(config)#ip subnet-zero</code></strong> cho phép dùng cả subnet toàn 0 và toàn 1 (nên <code>/27</code> trên lớp C dùng đủ <strong>8 subnets</strong> thay vì 6).<br>
+            • Đừng vội loại IP có đuôi <code>.0</code> hay <code>.255</code>! VD trong mạng <code>172.16.16.0/22</code> (dải <code>172.16.16.0 → 172.16.19.255</code>), địa chỉ <strong><code>172.16.18.255/22</code> vẫn là IP Host hợp lệ</strong> (vì phần host 10 bit không toàn 0 cũng không toàn 1). Tương tự <code>10.10.10.0/16</code> là Host hợp lệ, chỉ có <code>10.0.0.0/8</code> mới là Network ID!</p>
           </div>
         `
       },
@@ -526,10 +581,13 @@ window.MMT_THEORY = [
           </div>
 
           <div class="callout callout-cli">
-            <div class="callout-title">⌨️ Mẹo lệnh Cisco IOS CLI hay hỏi</div>
+            <div class="callout-title">⌨️ Lệnh Cisco IOS, Đọc bảng <code>route print</code> (Windows), <code>route add</code> (Linux) &amp; <code>tracert</code></div>
             <ul>
-              <li><code>Router&gt;</code> (User EXEC) → <code>enable</code> → <code>Router#</code> (Privileged EXEC) → <code>configure terminal</code> → <code>Router(config)#</code> (Global Config) → <code>Router(config-if)#</code> / <code>(config-router)#</code> / <code>(config-line)#</code>.</li>
-              <li><code>no ip domain-lookup</code>: Tắt tra DNS mỗi khi gõ nhầm lệnh; <code>Ctrl+Shift+6</code>: Hủy tra DNS/ping đang treo; <code>do show ip route</code>: Chạy lệnh show ngay trong chế độ config; <code>copy running-config startup-config</code> (<code>wr</code>): Lưu cấu hình vào NVRAM.</li>
+              <li><code>Router&gt;</code> (User EXEC) → <code>enable</code> → <code>Router#</code> (Privileged EXEC) → <code>configure terminal</code> → <code>Router(config)#</code> → <code>(config-if)#</code> / <code>(config-router)#</code>.</li>
+              <li><code>no ip domain-lookup</code> (tắt tra DNS khi gõ nhầm); <code>Ctrl+Shift+6</code> (hủy ping/DNS treo); <code>show ip route</code> (xem bảng định tuyến); <code>copy run start</code> / <code>wr</code> (lưu NVRAM).</li>
+              <li><strong>Đọc kết xuất <code>route print</code> trên Windows (Hay ra thi!):</strong> Dòng <code>0.0.0.0 / 0.0.0.0</code> có cột <em>Gateway</em> = <strong>Default Gateway</strong>; dòng <code>&lt;IP&gt; / 255.255.255.255</code> trỏ về <code>127.0.0.1</code> có cột <em>Network Destination</em> (và cột <em>Interface</em> của tuyến LAN) = <strong>chính là IP của máy tính đó</strong>!</li>
+              <li><strong>Định tuyến tĩnh Linux:</strong> <code>route add -net &lt;Mạng_đích&gt; netmask &lt;Mask_đích&gt; gw &lt;IP_NextHop_cùng_LAN_với_mình&gt;</code> (<em>Bẫy:</em> IP <code>gw</code> PHẢI nằm cùng subnet với cổng đang nối trực tiếp của router cấu hình!).</li>
+              <li><strong>Đọc lỗi <code>tracert</code>:</strong> Nếu hop 1 (<code>router1</code>) OK, hop 2 (<code>router2</code>) OK, hop 3 báo <code>* * * Request timed out</code> → vị trí bắt đầu kiểm tra lỗi định tuyến là <strong>sau <code>router2</code> (giữa <code>router2</code> và <code>router3</code>)</strong>.</li>
             </ul>
           </div>
         `
@@ -568,8 +626,9 @@ window.MMT_THEORY = [
  version 2
  no auto-summary             ! Bắt buộc tắt để chạy VLSM/mạng không liên tục
  network 192.168.1.0
- passive-interface g0/0      ! Chặn gửi bản tin RIP về phía LAN người dùng
- default-information originate ! Phân phối tuyến mặc định cho các router RIP khác</code></pre>
+ passive-interface g0/0      ! Chặn gửi RIP update RA cổng g0/0 (vẫn NHẬN update đi vào!)
+ default-information originate ! Phân phối tuyến mặc định cho các router RIP khác
+! Lệnh kiểm tra cập nhật RIP trực tiếp: debug ip rip (thấy metric 16 = inaccessible; tuyến đã metric 15 sẽ KHÔNG quảng bá sang hàng xóm được!)</code></pre>
         `
       },
       {
@@ -610,12 +669,12 @@ window.MMT_THEORY = [
             <li><strong>Các loại VLAN:</strong> Default VLAN (VLAN 1), Data VLAN, Voice VLAN (ưu tiên điện thoại IP), Management VLAN (quản trị từ xa SSH/SVI), Native VLAN.</li>
           </ul>
 
-          <h3 class="sub-title">Trunk 802.1Q, DTP &amp; Bảo mật Native VLAN</h3>
+          <h3 class="sub-title">Trunk 802.1Q, VTP, Chế độ cổng Trunk &amp; Lệnh kiểm tra</h3>
           <ul>
-            <li><strong>IEEE 802.1Q</strong> là chuẩn mở chèn thêm <strong>thẻ Tag 4 byte</strong> vào giữa khung Ethernet (thay thế hoàn toàn chuẩn cũ độc quyền <strong>ISL</strong> của Cisco vốn đóng gói thêm 26B Header + 4B Trailer).</li>
-            <li><strong>Native VLAN</strong> (mặc định VLAN 1) là VLAN duy nhất truyền qua đường Trunk <strong>KHÔNG gắn thẻ (untagged)</strong>. Nếu 2 đầu Trunk đặt Native VLAN khác nhau → lỗi <strong>Native VLAN Mismatch</strong> gây trộn lẫn lưu lượng giữa 2 VLAN!</li>
-            <li><strong>An toàn Trunk:</strong> Tắt thương lượng tự động DTP bằng <code>switchport nonegotiate</code>; đổi Native VLAN sang VLAN riêng không dùng cho user (VD VLAN 99) để chống tấn công <strong>VLAN Hopping (Double Tagging)</strong>; các cổng trống gán vào VLAN chết (Blackhole) và <code>shutdown</code>.</li>
-            <li><strong>Cẩn thận lệnh:</strong> <code>switchport trunk allowed vlan 10,20</code> sẽ <strong>GHI ĐÈ</strong> danh sách cũ; muốn thêm/bớt phải dùng từ khóa <code>add</code> / <code>remove</code>!</li>
+            <li><strong>2 chuẩn đóng gói Trunk:</strong> <strong>IEEE 802.1Q</strong> (chuẩn mở, chèn thẻ Tag 4 byte) và <strong>ISL</strong> (độc quyền Cisco, đóng thêm 26B Header + 4B Trailer). Khi mới bật Trunk trên Switch Cisco (<code>switchport mode trunk</code>), <strong>mặc định TẤT CẢ các VLAN đều được phép đi qua</strong>.</li>
+            <li><strong>3 chế độ hợp lệ của cổng Trunk (DTP):</strong> <strong><code>On</code></strong>, <strong><code>Auto</code></strong>, <strong><code>Desirable</code></strong>. An toàn: tắt DTP bằng <code>switchport nonegotiate</code>, đổi Native VLAN khỏi VLAN 1 chống <strong>VLAN Hopping</strong>, dùng <code>allowed vlan add/remove</code> tránh ghi đè.</li>
+            <li><strong>VTP (VLAN Trunking Protocol):</strong> Tự động phân phối đồng bộ cấu hình VLAN tới mọi Switch trong cùng <strong>VTP Domain</strong>. Có 3 chế độ: <strong>Server</strong> (<strong>mặc định của mọi Switch Cisco</strong> — cho phép thêm/sửa/xóa VLAN và quảng bá), <strong>Client</strong> (chỉ đồng bộ, không tự sửa VLAN), <strong>Transparent</strong> (tự tạo VLAN cục bộ, chỉ chuyển tiếp tin VTP). <em>Điều kiện chạy VTP giữa 2 Switch:</em> cùng <strong>VTP Domain Name</strong> và ít nhất 1 Switch là <strong>VTP Server</strong>.</li>
+            <li><strong>Mẹo đếm Broadcast Domain &amp; Lệnh kiểm tra:</strong> Mỗi VLAN = <strong>1 Broadcast Domain</strong> (2 Switch nối Trunk có 3 VLAN 1, 30, 40 → tổng cộng chỉ có <strong>3 Broadcast Domain</strong>, không nhân đôi!). Lệnh kiểm tra cổng thuộc VLAN: <strong><code>show vlan</code></strong>; kiểm tra cổng Trunk: <strong><code>show interfaces trunk</code></strong>.</li>
           </ul>
 
           <h3 class="sub-title">3 phương pháp Định tuyến liên VLAN (Inter-VLAN Routing)</h3>
@@ -715,9 +774,16 @@ window.MMT_THEORY = [
         diagram: "dhcp_dns",
         html: `
           <ul>
-            <li><strong>Chức năng:</strong> Cấp tự động cấu hình mạng cho client: IP, Subnet Mask, Default Gateway, DNS Server, thời hạn thuê (<strong>Lease Time</strong> – mặc định Windows Server là <strong>8 ngày</strong>).</li>
+            <li><strong>Chức năng &amp; Tham số Scope:</strong> Cấp tự động cấu hình mạng cho client. Trong đó <strong>IP Address &amp; Subnet Mask</strong> là tham số bắt buộc; còn <strong>Default Gateway &amp; DNS Server</strong> là <strong>tham số tùy chọn (Scope Options)</strong>. Thời hạn thuê (<strong>Lease Time</strong>) mặc định Windows Server là <strong>8 ngày</strong>.</li>
             <li><strong>Các khái niệm quản trị:</strong> <strong>Scope</strong> (dải IP cấp phát), <strong>Exclusion</strong> (loại trừ IP tĩnh của Router/Server khỏi Scope), <strong>Reservation</strong> (gắn cố định 1 IP cho 1 <strong>địa chỉ MAC</strong> cụ thể, VD máy in/camera).</li>
-            <li><strong>4 bước cấp IP — DORA:</strong> <strong>D</strong>iscover (Broadcast) → <strong>O</strong>ffer → <strong>R</strong>equest (Broadcast để báo các DHCP Server khác biết mình đã chọn ai) → <strong>A</strong>CK.</li>
+            <li><strong>4 bước cấp IP — DORA &amp; Chi tiết gói tin (Hay thi!):</strong>
+              <ul>
+                <li><strong>1. DHCPDISCOVER:</strong> Dùng <strong>UDP (cổng đích 67)</strong>, <strong>MAC nguồn = MAC Client</strong>, <strong>MAC đích = <code>FF-FF-FF-FF-FF-FF</code></strong> (Broadcast L2), IP đích <code>255.255.255.255</code>.</li>
+                <li><strong>2. DHCPOFFER:</strong> Server trả lời về cổng <strong>UDP 68</strong>, có <strong>MAC nguồn = MAC DHCP Server</strong>.</li>
+                <li><strong>3. DHCPREQUEST:</strong> Broadcast chốt chọn 1 Server (báo các DHCP Server khác biết).</li>
+                <li><strong>4. DHCPACK:</strong> Server xác nhận cấp IP chính thức (hoặc <code>DHCPNAK</code> nếu từ chối).</li>
+              </ul>
+            </li>
             <li><strong>Gia hạn Lease:</strong>
               <ul>
                 <li>Mốc <strong>T1 = 50%</strong> thời hạn thuê: Client gửi <code>DHCPREQUEST</code> dạng <strong>Unicast</strong> tới đúng DHCP Server đã cấp.</li>
@@ -736,7 +802,7 @@ window.MMT_THEORY = [
         badge: "Trọng tâm",
         html: `
           <ul>
-            <li><strong>DNS (Domain Name System)</strong> phân giải tên miền dễ nhớ ↔ địa chỉ IP, dùng <strong>UDP 53</strong> cho truy vấn thường và <strong>TCP 53</strong> cho đồng bộ vùng (<strong>Zone Transfer</strong>) hoặc gói tin lớn.</li>
+            <li><strong>DNS (Domain Name System)</strong> phân giải tên miền dễ nhớ ↔ địa chỉ IP, dùng <strong>UDP 53</strong> cho truy vấn trực tiếp và <strong>TCP 53</strong> cho đồng bộ vùng (<strong>Zone Transfer</strong>) hoặc gói tin lớn. Phân giải thuận (<strong>Forward Lookup Zone</strong>: Tên miền → IP, bản ghi <code>A/AAAA</code>) vs Phân giải ngược (<strong>Reverse Lookup Zone</strong>: IP → Tên miền, bản ghi <code>PTR</code>).</li>
             <li><strong>Cấu trúc phân cấp (đọc từ phải sang trái):</strong> <strong>Root (<code>.</code>)</strong> gồm <strong>13 cụm máy chủ gốc (A–M)</strong> toàn cầu → <strong>TLD</strong> (<code>ccTLD</code> quốc gia như <code>.vn</code>, <code>gTLD</code> chung như <code>.com</code>, <code>.edu</code>) → Tên miền cấp 2 (<code>hcmute</code>) → Cấp 3 / Host (<code>www</code>).</li>
             <li><strong>Thứ tự tra cứu trên Client:</strong> <code>1. Cache trình duyệt → 2. Cache hệ điều hành → 3. File hosts (C:\Windows\System32\drivers\etc\hosts) → 4. DNS Resolver</code> (VD <code>8.8.8.8</code>, <code>1.1.1.1</code>).</li>
             <li><strong>2 kiểu truy vấn:</strong>
@@ -781,7 +847,7 @@ window.MMT_THEORY = [
 
           <h3 class="sub-title">HTTP Methods &amp; Mã trạng thái (Status Codes)</h3>
           <ul>
-            <li><strong>Methods:</strong> <code>GET</code> (lấy tài nguyên), <code>POST</code> (gửi dữ liệu/tạo mới), <code>PUT</code> (thay thế toàn bộ), <code>PATCH</code> (cập nhật một phần), <code>DELETE</code> (xóa), <code>HEAD</code> (chỉ lấy Header, không lấy Body).</li>
+            <li><strong>Methods:</strong> <code>GET</code> (lấy trang/tài nguyên), <code>POST</code> (gửi thông tin lên Server xử lý/tạo mới), <code>PUT</code> (tải lên/thay thế tài nguyên), <code>PATCH</code> (cập nhật một phần), <code>DELETE</code> (xóa), <strong><code>HEAD</code></strong> (chỉ lấy Header, dùng để <strong>kiểm tra đối tượng có tồn tại trên Server hay không</strong> mà không tải phần thân).</li>
             <li><strong>5 nhóm mã trạng thái:</strong>
               <ul>
                 <li><strong>1xx (Thông tin):</strong> <code>101</code> Switching Protocols.</li>
@@ -803,8 +869,8 @@ window.MMT_THEORY = [
           <h3 class="sub-title">FTP (File Transfer Protocol)</h3>
           <ul>
             <li>Dùng <strong>2 kết nối TCP tách biệt</strong>: <strong>Control Connection (Port 21)</strong> giữ suốt phiên để gửi lệnh/xác thực, và <strong>Data Connection</strong> mở riêng cho từng lần truyền file/liệt kê thư mục rồi đóng lại.</li>
-            <li><strong>Active Mode (lệnh <code>PORT</code>):</strong> Server dùng <strong>Port 20</strong> chủ động kết nối ngược về cổng động của Client → <strong>dễ bị Firewall/NAT phía Client chặn</strong>.</li>
-            <li><strong>Passive Mode (lệnh <code>PASV</code>):</strong> Server mở 1 cổng động và báo lại; <strong>Client chủ động kết nối cả 2 kênh tới Server</strong> → vượt NAT/Firewall dễ dàng, phổ biến nhất hiện nay.</li>
+            <li><strong>Active Mode (lệnh <code>PORT</code>):</strong> Client gửi yêu cầu từ port <code>N</code> tới port 21; sau khi xác nhận, Server dùng <strong>Port 20</strong> chủ động kết nối ngược về Client → <strong>dễ bị Firewall/NAT phía Client chặn</strong>.</li>
+            <li><strong>Passive Mode (lệnh <code>PASV</code>):</strong> Sau khi Server xác nhận yêu cầu từ port <code>N</code> của Client, <strong>Client mở thêm cổng <code>N+1</code></strong> chủ động kết nối tới cổng động của Server để nhận dữ liệu → vượt NAT/Firewall thông suốt!</li>
             <li><strong>Lệnh FTP cơ bản:</strong> <code>open, user, pass, ls, cd, pwd, get/mget</code> (tải về), <code>put/mput</code> (tải lên), <code>binary</code> (file ảnh/exe/zip), <code>ascii</code> (văn bản), <code>bye</code>.</li>
             <li><strong>Thay thế an toàn cho FTP (vốn gửi mật khẩu plaintext):</strong> <strong>FTPS</strong> (FTP + TLS trên cổng 21/990) hoặc <strong>SFTP</strong> (chạy trong hầm mã hóa <strong>SSH – TCP 22</strong>). Khác với <strong>TFTP</strong> (chạy trên <strong>UDP 69</strong>, cực nhẹ, không xác thực, dùng nạp IOS/khởi động mạng).</li>
           </ul>
@@ -891,8 +957,10 @@ window.MMT_THEORY = [
         badge: "Trọng tâm",
         diagram: "ad_forest_hierarchy",
         html: `
-          <h3 class="sub-title">Cấu trúc Logic vs Cấu trúc Vật lý</h3>
+          <h3 class="sub-title">Cấu trúc Logic vs Cấu trúc Vật lý (Rất hay hỏi phân loại!)</h3>
           <ul>
+            <li><strong>5 thành phần Kiến trúc Logic:</strong> <code>Object</code> (User, Group, Computer...) · <code>OU</code> (chứa Objects và OU con) · <code>Domain</code> · <code>Domain Tree</code> · <code>Forest</code>.</li>
+            <li><strong>2 thành phần Kiến trúc Vật lý:</strong> <strong><code>Domain Controller (DC)</code></strong> và <strong><code>Site</code></strong> (<em>Bẫy:</em> DC và Site <strong>KHÔNG</strong> thuộc kiến trúc logic!).</li>
             <li><strong>Forest (Rừng):</strong> Cấp cao nhất &amp; là <strong>ranh giới bảo mật (Security Boundary)</strong> của AD; mọi Domain trong Forest dùng chung <strong>Schema</strong>, <strong>Configuration</strong> và <strong>Global Catalog</strong>.</li>
             <li><strong>Tree (Cây):</strong> Tập hợp các Domain có <strong>không gian tên DNS liên tục</strong> (VD <code>abc.local</code> → <code>hn.abc.local</code>). Mọi Domain trong cùng Forest tự động thiết lập quan hệ tin cậy <strong>Trust 2 chiều, có tính bắc cầu (Two-way Transitive Trust)</strong>.</li>
             <li><strong>OU (Organizational Unit):</strong> Thùng chứa bên trong Domain, là đơn vị nhỏ nhất để <strong>tổ chức đối tượng, ủy quyền quản trị (Delegation) và gắn chính sách GPO</strong>.</li>
@@ -940,6 +1008,25 @@ window.MMT_THEORY = [
             • <strong>(a) Trực tiếp tại máy:</strong> Quyền Share không áp dụng → Minh có <strong>Full Control</strong>.<br>
             • <strong>(b) Qua mạng:</strong> Lấy <strong>giao (quyền chặt hơn)</strong> giữa Share (<code>Change</code>) và NTFS (<code>Full Control</code>) → Minh chỉ có <strong>Change (Modify)</strong>.<br>
             • <strong>(c) Thêm Deny Write:</strong> <strong>Explicit Deny luôn thắng mọi Allow</strong> → Minh bị cấm ghi, chỉ còn quyền <strong>Read</strong>!</p>
+          </div>
+          <div class="callout callout-formula">
+            <div class="callout-title">📂 User Profile, Chia sẻ ẩn ($) &amp; Quy tắc vàng Copy vs Move trên NTFS (Cực hay thi UTE!)</div>
+            <ul>
+              <li><strong>User Profile &amp; Roaming Profile:</strong> User Profile lưu thông tin cá nhân của người dùng (Desktop, Start Menu, Documents…). Cấu hình Roaming Profile lưu trên máy <code>DC1</code> trong thư mục chia sẻ <code>Homedir</code> dùng đường dẫn UNC chuẩn: <strong><code>\\DC1\Homedir\%Username%</code></strong>.</li>
+              <li><strong>Chia sẻ thư mục &amp; Share ẩn:</strong> Truy cập qua mạng bằng <code>\\TênMáy\TênChiaSẻ</code> (VD chia sẻ thư mục <code>Shared</code> dưới tên <code>Shared_PC01</code> trên <code>PC01</code> → dùng <strong><code>\\PC01\Shared_PC01</code></strong>). Để <strong>Share ẩn</strong>, thêm dấu <strong><code>$</code> vào SAU tên chia sẻ</strong> (VD <code>Data$</code> → truy cập bằng <strong><code>\\PC01\Data$</code></strong>).</li>
+              <li><strong>Quyền Share vs Quyền NTFS:</strong>
+                <ul>
+                  <li><strong>3 quyền Share:</strong> <strong><code>Read</code>, <code>Change</code>, <code>Full Control</code></strong> (lưu ý: quyền <code>Change</code> cho tạo/sửa/xóa file nhưng <strong>KHÔNG được gán/rút quyền sở hữu</strong> hay đổi permission!).</li>
+                  <li><strong>NTFS cơ bản (Basic):</strong> <code>Full Control</code>, <strong><code>Modify</code></strong>, <code>Read &amp; Execute</code>, <code>List Folder Contents</code>, <code>Read</code>, <code>Write</code>.</li>
+                  <li><strong>NTFS đặc biệt (Special):</strong> <strong><code>Take Ownership</code></strong> (chiếm quyền sở hữu), <code>Change Permissions</code>, <code>Delete</code>, <code>Synchronize</code>…</li>
+                </ul>
+              </li>
+              <li><strong>Quy tắc vàng Copy vs Move file/thư mục trên NTFS (nhớ đúng 1 câu không bao giờ nhầm!):</strong><br>
+                <em>"<strong>CHỈ CÓ MOVE (DI CHUYỂN) CÙNG PHÂN VÙNG</strong> mới <strong>GIỮ NGUYÊN</strong> quyền cũ — 3 trường hợp còn lại (<strong>Copy cùng phân vùng</strong>, <strong>Copy khác phân vùng</strong>, <strong>Move khác phân vùng</strong>) đều tạo bản sao mới nên <strong>KẾ THỪA QUYỀN THƯ MỤC ĐÍCH</strong>!"</em><br>
+                • VD 1: Copy <code>C:\DATA</code> (<em>Read &amp; Execute</em>) sang <code>D:\SAVE</code> (<em>Write</em>) → khác ổ → mang quyền đích <strong><code>Write</code></strong>.<br>
+                • VD 2: Move <code>D:\DATA</code> (<em>Read &amp; Execute</em>) sang <code>D:\SAVE</code> (<em>Write</em>) → cùng ổ <code>D:</code> → giữ nguyên <strong><code>Read &amp; Execute</code></strong>!
+              </li>
+            </ul>
           </div>
           <p><strong>PowerShell AD &amp; Ủy quyền:</strong> Giao diện <code>dsa.msc</code> (AD Users and Computers), ủy quyền quản trị bằng <strong>Delegation of Control</strong> trên OU (VD chỉ cho IT hỗ trợ reset mật khẩu OU Sales). Lệnh PowerShell: <code>New-ADOrganizationalUnit</code>, <code>New-ADUser</code>, <code>New-ADGroup</code>, <code>Add-ADGroupMember</code>, <code>Disable-ADAccount</code>.</p>
         `
@@ -1004,7 +1091,10 @@ window.MMT_THEORY = [
           <h3 class="sub-title">5 khái niệm cơ bản về an toàn thông tin</h3>
           <ul>
             <li><strong>Tài sản (Asset):</strong> Thứ có giá trị cần bảo vệ — dữ liệu, máy chủ, thiết bị mạng, uy tín tổ chức.</li>
-            <li><strong>Lỗ hổng (Vulnerability):</strong> Điểm yếu có thể bị lợi dụng — mật khẩu mặc định, phần mềm chưa vá, cấu hình sai.</li>
+            <li><strong>Lỗ hổng (Vulnerability):</strong> Điểm yếu có thể bị lợi dụng — nếu quản trị viên để <strong>cấu hình mặc định, đặt mật khẩu đơn giản</strong> thì thuộc lỗ hổng <strong>về mặt quản trị hệ thống</strong>.</li>
+            <li><strong>3 trụ cột đầu tư an toàn thông tin:</strong> <strong>Con người (People) – Quy trình (Process) – Công nghệ (Technology)</strong>.</li>
+            <li><strong>3 mục tiêu thời gian của quản trị bảo mật:</strong> <strong>Tăng</strong> <code>Time to compromise</code> (kéo dài thời gian kẻ tấn công phá vỡ hệ thống), <strong>Giảm</strong> <code>Time to detect</code> (MTTD) và <strong>Giảm</strong> <code>Time to recover</code> (MTTR).</li>
+            <li><strong>Bảo mật nhiều lớp theo từng tầng:</strong> Tầng <strong>Physical</strong> → <em>Camera, khóa cửa</em> · Tầng <strong>Network</strong> → <em>Firewall, IDS/IPS</em> · Tầng <strong>Application</strong> → <em>Antivirus, WAF</em> · Tầng <strong>Data</strong> → <em>Mã hóa (đảm bảo tính Bí mật)</em>.</li>
             <li><strong>Mối đe dọa (Threat):</strong> Khả năng một tác nhân lợi dụng lỗ hổng để gây hại.</li>
             <li><strong>Tấn công (Attack):</strong> Hành động cụ thể hiện thực hóa mối đe dọa.</li>
             <li><strong>Rủi ro (Risk) = Khả năng xảy ra × Mức độ tác động.</strong> Nếu không có lỗ hổng hoặc không có mối đe dọa thì rủi ro gần như bằng 0.</li>
@@ -1050,7 +1140,7 @@ window.MMT_THEORY = [
             <li><strong>Phân loại mối đe dọa:</strong>
               <ul>
                 <li><em>Theo nguồn:</em> Bên ngoài vs <strong>Bên trong</strong> (nhân viên bất mãn, bất cẩn — <strong>khó phát hiện hơn</strong> vì đã có quyền truy cập hợp lệ!).</li>
-                <li><em>Theo cách thức:</em> <strong>Tấn công thụ động</strong> (nghe lén, phân tích lưu lượng — khó phát hiện, vi phạm <em>Bảo mật</em>) vs <strong>Tấn công chủ động</strong> (sửa, giả mạo, gián đoạn — vi phạm <em>Toàn vẹn, Sẵn sàng</em>).</li>
+                <li><em>Theo cách thức:</em> <strong>Tấn công thụ động (Passive Attack)</strong> (nghe lén, phân tích lưu lượng, <strong>Scan port</strong>) — không sửa dữ liệu, khó phát hiện, đánh vào nguyên tắc <strong>Bí mật (Confidentiality)</strong>; ngược lại <strong>Tấn công chủ động (Active Attack)</strong> (<strong>DoS/DDoS</strong>, sửa/mã hóa dữ liệu, bẻ mật khẩu) — đánh vào <em>Toàn vẹn / Sẵn sàng</em>. (<em>Lưu ý:</em> DoS chiếm dụng băng thông &amp; tài nguyên làm người dùng hợp lệ không truy cập được, <strong>không phải</strong> là xóa dữ liệu trên Server!).</li>
                 <li><em>Theo mục đích:</em> Tài chính (Ransomware, lừa đảo), gián điệp (<strong>APT</strong> – tấn công có chủ đích, kéo dài nhiều tháng), phá hoại, "thể hiện".</li>
               </ul>
             </li>
@@ -1173,7 +1263,7 @@ window.MMT_THEORY = [
                 <li><strong>Log ứng dụng:</strong> Web server, DNS, Mail, CSDL.</li>
                 <li><strong>Luồng mạng (Flow):</strong> <strong>NetFlow, IPFIX, sFlow</strong> — biết <em>ai nói chuyện với ai, bao nhiêu byte, bao lâu</em> nhưng <strong>KHÔNG có nội dung gói tin</strong>.</li>
                 <li><strong>Bắt gói đầy đủ:</strong> <strong>PCAP</strong> (Wireshark, <code>tcpdump</code>) — chi tiết nhất (có toàn bộ nội dung) nhưng rất tốn dung lượng.</li>
-                <li><strong>Trạng thái thiết bị:</strong> <strong>SNMP</strong> (CPU, băng thông tăng đột biến).</li>
+                <li><strong>Trạng thái thiết bị:</strong> <strong>SNMP</strong> (UDP 161/162) — giao thức truyền thông tin giám sát giữa <strong>Manager</strong> và <strong>Agent</strong> để theo dõi <strong>lưu lượng mạng</strong> và <strong>thông tin/trạng thái thiết bị</strong> (CPU, RAM, cổng).</li>
                 <li><strong>Đầu cuối:</strong> Agent <strong>EDR / HIDS</strong> (tiến trình lạ, tệp bị mã hóa/đổi).</li>
               </ul>
             </li>

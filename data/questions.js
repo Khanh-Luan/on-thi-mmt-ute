@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Ngân hàng 290 câu Trắc nghiệm Cuối Kỳ – Mạng Máy Tính Căn Bản (NEES330380)
-   Phủ kín 6 Chương (gồm IPv4, IPv6/EUI-64 & An ninh mạng) · Kiểm chứng toán học
+   Ngân hàng 368 câu Trắc nghiệm Cuối Kỳ – Mạng Máy Tính Căn Bản (NEES330380)
+   Phủ kín 6 Chương + 78 câu sát đề thi thật HCM-UTE (đã đính chính & kiểm chứng toán học)
    ========================================================================== */
 
 window.MMT_QUESTIONS = [
@@ -603,6 +603,356 @@ window.MMT_QUESTIONS = [
     ],
     "answer": 1,
     "explanation": "Quy tắc vàng Hop-by-Hop: IP đầu-cuối (End-to-End) giữ nguyên; mỗi Router bóc khung L2 cũ và đóng khung L2 mới nên MAC nguồn/đích đổi theo từng chặng."
+  },
+  {
+    "id": "c1-41",
+    "chapter": 1,
+    "topic": "Môi trường truyền dẫn",
+    "tag": "Lý thuyết",
+    "prompt": "Khi bấm cáp chéo (Crossover: một đầu T568A, một đầu T568B) trên chuẩn Ethernet 10/100 Mbps, hai cặp chân tín hiệu nào bị hoán đổi vị trí cho nhau?",
+    "options": [
+      "Tất cả 8 sợi đều đảo ngược từ 1 sang 8",
+      "Cặp 4–5 và cặp 7–8",
+      "Cặp 1–8 và cặp 2–7",
+      "Cặp 1–2 (Truyền) và cặp 3–6 (Nhận)"
+    ],
+    "answer": 3,
+    "explanation": "Trong Ethernet 100BASE-TX, chân 1–2 dùng để phát (TX) và chân 3–6 dùng để thu (RX). Bấm chéo T568A–T568B hoán đổi đúng cặp 1–2 sang 3–6 để 2 thiết bị cùng loại giao tiếp được."
+  },
+  {
+    "id": "c1-42",
+    "chapter": 1,
+    "topic": "Truyền thông mạng",
+    "tag": "Lý thuyết",
+    "prompt": "Chế độ truyền dẫn Full-Duplex (song công toàn phần) khác với Half-Duplex (bán song công) ở điểm nào?",
+    "options": [
+      "Full-Duplex cho phép gửi và nhận dữ liệu ĐỒNG THỜI trên cùng một liên kết; Half-Duplex tại một thời điểm chỉ gửi HOẶC nhận",
+      "Full-Duplex bắt buộc dùng giao thức CSMA/CD",
+      "Half-Duplex nhanh gấp đôi Full-Duplex",
+      "Full-Duplex chỉ chạy trên Hub, Half-Duplex chỉ chạy trên Switch"
+    ],
+    "answer": 0,
+    "explanation": "Full-Duplex gửi và nhận đồng thời nên gấp đôi hiệu suất truyền và triệt tiêu va chạm; Half-Duplex (Hub) chia sẻ đường truyền nên cần CSMA/CD."
+  },
+  {
+    "id": "c1-43",
+    "chapter": 1,
+    "topic": "Độ trễ chuyển mạch gói",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Trong mạng chuyển mạch gói (Packet-Switching), **4 dạng độ trễ (delay)** cơ bản gồm những loại nào?",
+    "options": [
+      "Processing, Queueing, Transmission, Propagation",
+      "Processing, Waiting, Transmission, Propagation",
+      "Processing, Delay, Transmission, Propagation",
+      "Buffering, Queueing, Switching, Routing"
+    ],
+    "answer": 0,
+    "explanation": "4 thành phần độ trễ chuẩn trong Packet-Switching: **Processing** (xử lý header), **Queueing** (chờ hàng đợi), **Transmission** (đẩy gói lên liên kết, L/R) và **Propagation** (lan truyền vật lý trên đường dây, d/s)."
+  },
+  {
+    "id": "c1-44",
+    "chapter": 1,
+    "topic": "Độ trễ chuyển mạch gói",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Thời gian cần thiết để **đẩy toàn bộ các bit của gói tin lên đường truyền (liên kết)** gọi là dạng độ trễ nào?",
+    "options": [
+      "Propagation delay",
+      "Transmission delay",
+      "Queueing delay",
+      "Processing delay"
+    ],
+    "answer": 1,
+    "explanation": "**Transmission delay** = L / R (kích thước gói chia tốc độ đường truyền) là thời gian đưa hết các bit lên liên kết. Đừng nhầm với **Propagation delay** (d / s — thời gian tín hiệu chạy vật lý từ đầu này đến đầu kia)."
+  },
+  {
+    "id": "c1-45",
+    "chapter": 1,
+    "topic": "Độ trễ chuyển mạch gói",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Thời gian cần để **tín hiệu vật lý lan truyền từ điểm bắt đầu của liên kết đến Router tiếp theo** là dạng độ trễ nào?",
+    "options": [
+      "Transmission delay",
+      "Queueing delay",
+      "Propagation delay",
+      "Processing delay"
+    ],
+    "answer": 2,
+    "explanation": "**Propagation delay** = khoảng cách (d) / tốc độ lan truyền tín hiệu (s), phụ thuộc vào độ dài vật lý của cáp/môi trường truyền dẫn chứ không phụ thuộc kích thước gói."
+  },
+  {
+    "id": "c1-46",
+    "chapter": 1,
+    "topic": "Kỹ thuật dồn kênh",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Kỹ thuật dồn kênh **FDM (Frequency-Division Multiplexing)** chia kênh theo tần số thường được sử dụng để truyền loại tín hiệu nào?",
+    "options": [
+      "Tín hiệu số (Digital)",
+      "Tín hiệu tương tự (Analog), như radio, truyền hình cáp và mạng điện thoại truyền thống",
+      "Chỉ dùng cho sợi cáp quang bước sóng laser",
+      "Chỉ dùng trong mạng Ethernet 1000BASE-T"
+    ],
+    "answer": 1,
+    "explanation": "**FDM** phân chia dải tần cho tín hiệu **Analog** (radio, TV cáp, mạng điện thoại truyền thống). **TDM** dùng cho tín hiệu **Digital**; **WDM** dùng bước sóng ánh sáng trên cáp quang."
+  },
+  {
+    "id": "c1-47",
+    "chapter": 1,
+    "topic": "Kỹ thuật dồn kênh",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Kỹ thuật dồn kênh nào dùng để truyền **tín hiệu số (Digital)** và có thể truyền chung các kênh có **băng thông không bằng nhau** theo từng khe thời gian?",
+    "options": [
+      "FDM (Frequency-Division Multiplexing)",
+      "TDM (Time-Division Multiplexing)",
+      "CSMA/CD",
+      "ARP"
+    ],
+    "answer": 1,
+    "explanation": "**TDM** chia kênh truyền thành các khe thời gian nhỏ phục vụ tín hiệu số (Digital) và linh hoạt cấp khe cho các kênh có băng thông khác nhau trên cùng đường truyền."
+  },
+  {
+    "id": "c1-48",
+    "chapter": 1,
+    "topic": "Đơn vị tốc độ mạng",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Trong truyền thông mạng, tốc độ truyền dẫn dữ liệu **2 Kbps** có ý nghĩa chính xác là gì?",
+    "options": [
+      "Trong 1 giây truyền được 2 × 1024 bit dữ liệu",
+      "Trong 1 giây truyền được 2 × 1000 byte dữ liệu",
+      "Trong 1 giây truyền được 2 × 1000 bit dữ liệu",
+      "Trong 1 giây truyền được 2 × 1024 byte dữ liệu"
+    ],
+    "answer": 2,
+    "explanation": "Đơn vị đo tốc độ mạng (thông lượng) là **bit/s (bps)** và luôn dùng hệ thập phân **1000** (KHÔNG dùng 1024 như dung lượng RAM/ổ cứng): `1 Kbps = 1000 bit/s`, `2 Kbps = 2 × 1000 bit/s`, `1 Mbps = 10⁶ bit/s`."
+  },
+  {
+    "id": "c1-49",
+    "chapter": 1,
+    "topic": "Chuẩn IEEE 802",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Cặp ghép nào sau đây **ĐÚNG** hoàn toàn giữa công nghệ mạng và bộ tiêu chuẩn **IEEE 802** tương ứng?",
+    "options": [
+      "Ethernet → 802.5 · Trunk → 802.1X · Wi-Fi 6 → 802.3 · RADIUS → 802.1Q",
+      "Ethernet → 802.3 · Trunk → 802.1Q · Wi-Fi 6 → 802.11ax · Token Ring → 802.5 · RADIUS → 802.1X",
+      "Ethernet → 802.11 · Trunk → 802.3 · Wi-Fi 6 → 802.1Q · Token Ring → 802.1X",
+      "Ethernet → 802.1Q · Trunk → 802.3 · Wi-Fi 6 → 802.5 · RADIUS → 802.11ax"
+    ],
+    "answer": 1,
+    "explanation": "5 chuẩn IEEE 802 ra thi ghép cột liên tục ở UTE: **802.3** (Ethernet), **802.1Q** (VLAN Trunk), **802.11ax** (Wi-Fi 6), **802.5** (Token Ring), **802.1X** (xác thực truy cập mạng qua RADIUS)."
+  },
+  {
+    "id": "c1-50",
+    "chapter": 1,
+    "topic": "Chuẩn cáp & Ethernet",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Chuẩn cáp mạng nào hỗ trợ tốc độ **1 Gbps** bằng **4 cặp dây đồng Cat5e** (tối đa 100 m), và chuẩn nào sử dụng **cáp quang**?",
+    "options": [
+      "1000BASE-FX (cáp đồng) và 1000BASE-T (cáp quang)",
+      "1000BASE-T (4 cặp Cat5e) và 1000BASE-FX / 1000BASE-LX (cáp quang)",
+      "10BASE2 (4 cặp Cat5e) và 100BASE-TX (cáp quang)",
+      "1000BASE-SX (cáp đồng) và 10BASE-T (cáp quang)"
+    ],
+    "answer": 1,
+    "explanation": "Mẹo đọc chuẩn Ethernet IEEE: hậu tố **`T`** (Twisted-pair) là cáp đồng xoắn đôi (`10BASE-T`, `100BASE-TX`, `1000BASE-T` dùng 4 cặp Cat5e, tối đa 100 m); hậu tố **`FX / LX / SX / X`** là **cáp quang** (miễn nhiễm EMI)."
+  },
+  {
+    "id": "c1-51",
+    "chapter": 1,
+    "topic": "Bấm cáp RJ-45",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Loại cáp có thứ tự chân 2 đầu đảo ngược hoàn toàn **`1-2-3-4-5-6-7-8` ↔ `8-7-6-5-4-3-2-1`** gọi là cáp gì và dùng vào việc gì?",
+    "options": [
+      "Cáp thẳng (Straight-through) — nối PC với Switch",
+      "Cáp chéo (Crossover) — nối 2 PC trực tiếp",
+      "Cáp đảo ngược (Rollover / Console) — nối PC vào cổng Console để cấu hình Switch/Router",
+      "Cáp đồng trục (Coaxial) — nối Router với ISP"
+    ],
+    "answer": 2,
+    "explanation": "**Rollover** (cáp Console) đảo ngược hoàn toàn thứ tự chân 1↔8, 2↔7, 3↔6, 4↔5 để cấu hình thiết bị mạng. Cáp thẳng (Straight) giữ nguyên 1–8; cáp chéo (Cross) chỉ đảo cặp 1-2 và 3-6."
+  },
+  {
+    "id": "c1-52",
+    "chapter": 1,
+    "topic": "Wi-Fi & Công nghệ LAN",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Khi hai máy laptop kết nối trực tiếp với nhau qua card Wi-Fi mà **không cần Access Point**, mô hình đó gọi là gì? Còn khi nhiều BSS nối qua mạng phân phối (DS) dùng chung SSID thì gọi là gì?",
+    "options": [
+      "BSS và Ad-hoc",
+      "Ad-hoc (IBSS) và ESS (Extended Service Set)",
+      "DS và BSS",
+      "ESS và Token Bus"
+    ],
+    "answer": 1,
+    "explanation": "**Ad-hoc** kết nối trực tiếp thiết bị–thiết bị không cần AP; **BSS** gồm 1 AP + các thiết bị; **ESS** gồm nhiều BSS nối qua mạng phân phối **DS** giúp chuyển vùng (roaming) cùng 1 SSID."
+  },
+  {
+    "id": "c1-53",
+    "chapter": 1,
+    "topic": "Công nghệ LAN & Đồ hình",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Công nghệ mạng vòng cáp quang nào sử dụng **vòng tròn phụ dự phòng** tự động hoạt động khi vòng chính bị đứt để sửa lỗi? Và đồ hình mạng nào tối đa hóa **tính dự phòng**?",
+    "options": [
+      "Ethernet và Bus",
+      "Token Ring và Star",
+      "FDDI và Mesh (dạng lưới)",
+      "Token Bus và Ring"
+    ],
+    "answer": 2,
+    "explanation": "**FDDI** (Fiber Distributed Data Interface) dùng vòng quang kép (vòng phụ tự kích hoạt khi đứt). Đồ hình **Mesh** nối trực tiếp nhiều cặp nút tăng tối đa tính dự phòng; **Bus** rẻ nhất; **Star** mỗi trạm có 1 dây riêng tới nút trung tâm."
+  },
+  {
+    "id": "c1-54",
+    "chapter": 1,
+    "topic": "Kích thước Header",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Kích thước phần tiêu đề (Header) chuẩn của **UDP, TCP (mặc định), IPv4 và IPv6** lần lượt là bao nhiêu?",
+    "options": [
+      "UDP: 8 bytes · TCP: 20 bytes · IPv4: 20–60 bytes · IPv6: 40 bytes (cố định)",
+      "UDP: 20 bytes · TCP: 8 bytes · IPv4: 40 bytes · IPv6: 20–60 bytes",
+      "UDP: 16 bytes · TCP: 32 bytes · IPv4: 20 bytes · IPv6: 128 bytes",
+      "UDP: 8 bytes · TCP: 40 bytes · IPv4: 32 bytes · IPv6: 60 bytes"
+    ],
+    "answer": 0,
+    "explanation": "Thuộc lòng 4 con số vàng hay thi ghép cột: **UDP = 8 B** cố định; **TCP = 20 B** (tối đa 60 B khi có Options); **IPv4 = 20–60 B**; **IPv6 = 40 B** cố định (lưu ý: 128 *bit* là độ dài địa chỉ IPv6, còn Header IPv6 là **40 bytes**!)."
+  },
+  {
+    "id": "c1-55",
+    "chapter": 1,
+    "topic": "TCP & UDP chi tiết",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Hai trường thông tin nào **cùng xuất hiện trong CẢ TCP Header và UDP Header**?",
+    "options": [
+      "Window size và Flags (SYN/ACK/FIN)",
+      "Source Port / Destination Port và Checksum",
+      "Sequence number và Length",
+      "TTL và Fragment Offset"
+    ],
+    "answer": 1,
+    "explanation": "Cả TCP và UDP đều có **Source Port, Destination Port** (định danh tiến trình) và **Checksum** (kiểm tra lỗi). Các trường Window Size, Sequence, ACK, Flags chỉ riêng TCP mới có."
+  },
+  {
+    "id": "c1-56",
+    "chapter": 1,
+    "topic": "TCP & UDP chi tiết",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Trong hệ thống thoại **VoIP dùng UDP**, khi mạng bị nghẽn khiến một số datagram **đến đích không đúng thứ tự**, UDP sẽ xử lý thế nào?",
+    "options": [
+      "UDP tự động hủy bỏ mọi datagram đến sai thứ tự",
+      "UDP dùng số thứ tự (Sequence Number) trong header để sắp xếp lại",
+      "UDP gửi gói tin ICMP yêu cầu máy nguồn phát lại",
+      "UDP chuyển thẳng dữ liệu trong các datagram lên tầng trên theo đúng thứ tự mà chúng đến"
+    ],
+    "answer": 3,
+    "explanation": "UDP là giao thức phi kết nối, không có Sequence Number nên **chuyển thẳng dữ liệu lên tầng ứng dụng theo đúng thứ tự nhận được** (việc xử lý jitter/bù âm do tầng ứng dụng VoIP đảm nhiệm)."
+  },
+  {
+    "id": "c1-57",
+    "chapter": 1,
+    "topic": "TCP Flow Control & Cờ",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Gói tin TCP khởi tạo kết nối có giá trị cờ như thế nào, và **3 cơ chế kiểm soát luồng (Flow Control)** phổ biến là gì?",
+    "options": [
+      "SYN = 1, ACK = 0 · 3 cơ chế: Buffering, Windowing, Congestion avoidance",
+      "SYN = 1, ACK = 1 · 3 cơ chế: Cut-through, VLANs, ARP",
+      "FIN = 1, SYN = 0 · 3 cơ chế: CSMA/CD, CSMA/CA, Token Passing",
+      "RST = 1, SYN = 1 · 3 cơ chế: Routing, Switching, NAT"
+    ],
+    "answer": 0,
+    "explanation": "Gói yêu cầu mở kết nối TCP đầu tiên bật **`SYN=1, ACK=0`** (gói thứ hai SYN-ACK mới có `SYN=1, ACK=1`; khi nhận `FIN` đóng kết nối thì đáp trả `ACK`). 3 kỹ thuật kiểm soát luồng là **Buffering, Windowing, Congestion avoidance**."
+  },
+  {
+    "id": "c1-58",
+    "chapter": 1,
+    "topic": "MAC & Đổi cơ số",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Địa chỉ MAC nào sau đây **HỢP LỆ**, và số nhị phân 8-bit **`10011101`** tương ứng với giá trị thập phân và thập lục phân (Hex) nào?",
+    "options": [
+      "AQ-ED-5C-DF-5A-97 · 10011101₂ = 159 = 0xD9",
+      "AC-ED-5C-DF-5A-97 · 10011101₂ = 157 = 0x9D",
+      "00-4G-43-26-0D-11 · 10011101₂ = 185 = 0x9D",
+      "AS-ED-5C-DF-5A-97 · 10011101₂ = 157 = 0xD9"
+    ],
+    "answer": 1,
+    "explanation": "MAC chỉ gồm 6 cặp ký tự **Hex (`0–9, A–F`)** → loại ngay `Q, G, S` ⇒ `AC-ED-5C-DF-5A-97` hợp lệ. Đổi `1001 1101₂`: thập phân = `128+16+8+4+1 = 157`; Hex: `1001 = 9`, `1101 = 13 (D)` ⇒ **`0x9D`**."
+  },
+  {
+    "id": "c1-59",
+    "chapter": 1,
+    "topic": "Chế độ Switch & Full-Duplex",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Chế độ chuyển mạch Switch nào kiểm tra toàn bộ lỗi khung (FCS) nhằm đảm bảo truyền tải **không lỗi**, và chế độ nào chờ hết **cửa sổ va chạm 64 byte** trước khi chuyển tiếp?",
+    "options": [
+      "Cut-through (không lỗi) và Store-and-forward (64 byte)",
+      "Store-and-forward (kiểm lỗi FCS, không lỗi) và FragmentFree (chờ 64 byte cửa sổ va chạm)",
+      "FragmentFree (không lỗi) và Cut-through (64 byte)",
+      "Half-duplex và Full-duplex"
+    ],
+    "answer": 1,
+    "explanation": "**Store-and-forward** nhận đủ khung và kiểm FCS → lọc sạch khung lỗi (ưu tiên tin cậy). **FragmentFree** đọc 64 byte đầu (vượt Collision Window) rồi mới tra MAC. **Cut-through** nhanh nhất nhưng không lọc khung lỗi."
+  },
+  {
+    "id": "c1-60",
+    "chapter": 1,
+    "topic": "Bảng MAC Switch",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Cho bảng MAC trên Switch: **Port 1** nối với `Client A, B, E`; **Port 2** nối với `Client C, D, F`. Switch sẽ thực hiện hành động gì khi nhận khung từ **A gửi E** và từ **A gửi D**?",
+    "options": [
+      "A → E: Flood · A → D: Filter",
+      "A → E: Filter (lọc bỏ vì cùng Port 1) · A → D: Forward (chuyển sang Port 2)",
+      "A → E: Forward · A → D: Flood",
+      "Cả hai trường hợp đều Flood ra mọi cổng"
+    ],
+    "answer": 1,
+    "explanation": "Switch **Learn** dựa trên **MAC nguồn** và **Filter/Forward** dựa trên **MAC đích**: vì A và E cùng nằm ở **Port 1** nên Switch **Filter** (không đẩy sang Port 2); vì D ở **Port 2** (đã biết trong bảng MAC) nên Switch **Forward** sang Port 2."
+  },
+  {
+    "id": "c1-61",
+    "chapter": 1,
+    "topic": "Full-Duplex & Collision Domain",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Một mạng gồm **88 máy tính nối qua 10 Hub và 2 Repeater** có bao nhiêu miền va chạm (Collision Domain)? Và kết nối nào sau đây **CHẠY ĐƯỢC Full-Duplex**?",
+    "options": [
+      "12 miền va chạm · Hub–Hub, Switch–Hub",
+      "100 miền va chạm · Chỉ Router–Hub",
+      "1 miền va chạm duy nhất · Switch–Switch, Switch–Host, Host–Host",
+      "10 miền va chạm · Mọi kết nối kể cả có Hub"
+    ],
+    "answer": 2,
+    "explanation": "Hub và Repeater đều là thiết bị tầng 1 nên KHÔNG chia miền va chạm → 88 PC + 10 Hub + 2 Repeater vẫn chỉ là **1 Collision Domain**. **Full-Duplex** (không va chạm, nhanh hơn) chỉ chạy được trên kết nối điểm–điểm không có Hub: **Switch–Switch, Switch–Host, Host–Host**."
+  },
+  {
+    "id": "c1-62",
+    "chapter": 1,
+    "topic": "Hop-by-Hop & Proxy ARP",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Host A (`172.16.10.100`, MAC `...aa`) gửi gói tin qua Router (`Fa0: 172.16.10.99 / MAC ...ab`; `Fa1: 172.16.20.99 / MAC ...cd`) đến Host D (`172.16.20.200`, MAC `...dd`). Khi gói tin **rời cổng `Fa1` của Router đến Host D**, 4 địa chỉ trong PDU là gì?",
+    "options": [
+      "Src MAC: ...aa · Dst MAC: ...dd · Src IP: 172.16.20.99 · Dst IP: 172.16.20.200",
+      "Src MAC: ...ab · Dst MAC: ...dd · Src IP: 172.16.10.100 · Dst IP: 172.16.20.200",
+      "Src MAC: ...cd (cổng ra Fa1) · Dst MAC: ...dd (Host D) · Src IP: 172.16.10.100 · Dst IP: 172.16.20.200",
+      "Src MAC: ...cd · Dst MAC: ...ab · Src IP: 172.16.10.99 · Dst IP: 172.16.20.200"
+    ],
+    "answer": 2,
+    "explanation": "Quy tắc vàng Hop-by-Hop: **IP nguồn (`172.16.10.100`) và IP đích (`172.16.20.200`) GIỮ NGUYÊN**; trên chặng từ Router sang Host D, Router đóng khung L2 mới với **Src MAC = cổng ra `Fa1` (`...cd`)** và **Dst MAC = Host D (`...dd`)**!"
   },
   {
     "id": "c2-01",
@@ -1370,6 +1720,457 @@ window.MMT_QUESTIONS = [
     "explanation": "Default Gateway luôn phải là một địa chỉ host hợp lệ nằm CÙNG subnet với thiết bị (ở đây phải nằm trong dải `.65`–`.126`, thường là `.65` hoặc `.126`)."
   },
   {
+    "id": "c2-52",
+    "chapter": 2,
+    "topic": "Địa chỉ đặc biệt",
+    "tag": "Lý thuyết",
+    "prompt": "Sự khác biệt giữa Limited Broadcast (`255.255.255.255`) và Directed Broadcast (ví dụ `192.168.10.255/24`) là gì?",
+    "options": [
+      "Hai địa chỉ hoàn toàn giống nhau",
+      "Limited Broadcast đi xuyên qua mọi Router trên Internet",
+      "Limited Broadcast chỉ gửi tới mọi thiết bị trong mạng LAN nội bộ hiện tại (Router luôn chặn); Directed Broadcast nhắm tới toàn bộ host của một mạng đích cụ thể",
+      "Directed Broadcast dùng để kiểm tra card mạng cục bộ như 127.0.0.1"
+    ],
+    "answer": 2,
+    "explanation": "`255.255.255.255` là Limited Broadcast (hay dùng bởi DHCPDISCOVER), không bao giờ đi qua Router. Directed Broadcast (VD `.255` của `/24`) hướng tới tất cả host của mạng đích cụ thể."
+  },
+  {
+    "id": "c2-53",
+    "chapter": 2,
+    "topic": "IPv6 Cấu trúc",
+    "tag": "Lý thuyết",
+    "prompt": "Địa chỉ IPv6 có độ dài bao nhiêu bit và được biểu diễn như thế nào?",
+    "options": [
+      "48 bit, gồm 6 nhóm Hex",
+      "128 bit, gồm 4 nhóm thập phân ngăn cách bằng dấu chấm",
+      "64 bit, gồm 4 nhóm thập phân",
+      "128 bit, gồm 8 nhóm × 4 chữ số thập lục phân (Hex) ngăn cách bằng dấu hai chấm (:)"
+    ],
+    "answer": 3,
+    "explanation": "IPv6 dài 128 bit (2¹²⁸ ≈ 3.4×10³⁸ địa chỉ), chia thành 8 nhóm 16-bit (mỗi nhóm 4 ký tự Hex)."
+  },
+  {
+    "id": "c2-54",
+    "chapter": 2,
+    "topic": "IPv6 Cấu trúc",
+    "tag": "Lý thuyết",
+    "prompt": "Điểm khác biệt nổi bật giữa IPv6 và IPv4 về cách truyền thông quảng bá và chuyển dịch địa chỉ là gì?",
+    "options": [
+      "IPv6 không hỗ trợ địa chỉ Unicast",
+      "IPv6 vẫn bắt buộc dùng NAT và Broadcast như IPv4",
+      "IPv6 không còn địa chỉ Broadcast (thay bằng Multicast/Anycast) và không cần dùng NAT nhờ không gian địa chỉ khổng lồ",
+      "IPv6 có kích thước Header thay đổi phức tạp hơn IPv4"
+    ],
+    "answer": 2,
+    "explanation": "IPv6 bỏ hoàn toàn Broadcast (dùng Multicast thay thế), loại bỏ nhu cầu NAT và dùng Header cố định 40 byte tối ưu xử lý ở Router."
+  },
+  {
+    "id": "c2-55",
+    "chapter": 2,
+    "topic": "IPv6 Cấu trúc",
+    "tag": "Lý thuyết",
+    "prompt": "Trong một địa chỉ IPv6 Global Unicast chuẩn (/64), 128 bit thường được phân chia thành những phần nào?",
+    "options": [
+      "96 bit Prefix + 32 bit MAC",
+      "32 bit Network + 96 bit Host",
+      "48 bit Global Routing Prefix + 16 bit Subnet ID + 64 bit Interface ID",
+      "64 bit Global Routing Prefix + 64 bit Subnet ID"
+    ],
+    "answer": 2,
+    "explanation": "Cấu trúc kinh điển của IPv6 Global Unicast: 48 bit Global Routing Prefix + 16 bit Subnet ID (= 64 bit Network Prefix) + 64 bit Interface ID."
+  },
+  {
+    "id": "c2-56",
+    "chapter": 2,
+    "topic": "IPv6 Rút gọn",
+    "tag": "Tính toán",
+    "prompt": "Dạng rút gọn đúng chuẩn nhất của địa chỉ IPv6 `2001:0db8:0000:0000:0000:ff00:0042:8329` là gì?",
+    "options": [
+      "2001:db8::ff:42:8329",
+      "2001:0db8::ff00:42:8329",
+      "2001:db8::ff00:42:8329",
+      "2001:db8:0::ff00:42:8329"
+    ],
+    "answer": 2,
+    "explanation": "Bỏ 0 đầu mỗi nhóm (0db8→db8, 0042→42; GIỮ nguyên 00 ở cuối ff00!) và thay 3 nhóm 0000 liên tiếp bằng :: → 2001:db8::ff00:42:8329."
+  },
+  {
+    "id": "c2-57",
+    "chapter": 2,
+    "topic": "IPv6 Rút gọn",
+    "tag": "Tính toán",
+    "prompt": "Rút gọn địa chỉ IPv6 `fe80:0000:0000:0000:020c:29ff:fe1a:00b0` thành dạng ngắn gọn nhất:",
+    "options": [
+      "fe80:0::20c:29ff:fe1a:b0",
+      "fe8::20c:29ff:fe1a:b",
+      "fe80::20c:29ff:fe1a:b0",
+      "fe80::2c:29ff:fe1a:b0"
+    ],
+    "answer": 2,
+    "explanation": "Chỉ bỏ số 0 ĐỨNG ĐẦU mỗi nhóm: 020c→20c (giữ 0 giữa), 00b0→b0 (giữ 0 cuối), fe80 giữ nguyên 0 cuối; 3 nhóm 0000 thành :: → fe80::20c:29ff:fe1a:b0."
+  },
+  {
+    "id": "c2-58",
+    "chapter": 2,
+    "topic": "IPv6 Rút gọn",
+    "tag": "Tình huống",
+    "prompt": "Vì sao cách viết IPv6 `2001:db8::1::5` là KHÔNG HỢP LỆ?",
+    "options": [
+      "Vì ký hiệu :: chỉ được phép xuất hiện TỐI ĐA 1 LẦN trong một địa chỉ IPv6 (xuất hiện 2 lần sẽ không biết mỗi chỗ có bao nhiêu nhóm 0)",
+      "Vì thiếu prefix /64",
+      "Vì thiếu số 0 đứng đầu",
+      "Vì IPv6 không cho phép chữ cái d và b"
+    ],
+    "answer": 0,
+    "explanation": "Nếu có 2 dấu :: sẽ không thể khôi phục chính xác số lượng nhóm 0000 bị rút gọn ở từng vị trí, nên chuẩn cấm tuyệt đối dùng :: quá 1 lần."
+  },
+  {
+    "id": "c2-59",
+    "chapter": 2,
+    "topic": "IPv6 Rút gọn",
+    "tag": "Tính toán",
+    "prompt": "Dạng đầy đủ (khai triển 8 nhóm) của địa chỉ IPv6 `2001:db8:0:a00::1` là gì?",
+    "options": [
+      "2001:0db8:0000:a000:0000:0000:0000:0001",
+      "2001:0db8:0000:000a:0000:0000:0000:0001",
+      "2001:0db8:0000:0a00:0000:0000:0000:0001",
+      "2001:0db8:0000:0a00:0000:0000:0001"
+    ],
+    "answer": 2,
+    "explanation": "Địa chỉ có sẵn 5 nhóm (2001, db8, 0, a00, 1) → dấu :: đại diện cho 8 − 5 = 3 nhóm 0000; nhóm a00 bù 0 vào bên trái thành 0a00."
+  },
+  {
+    "id": "c2-60",
+    "chapter": 2,
+    "topic": "IPv6 EUI-64",
+    "tag": "Tính toán",
+    "prompt": "Áp dụng thuật toán EUI-64 cho địa chỉ MAC `00:1A:2B:3C:4D:5E`, phần Interface ID 64-bit thu được là gì?",
+    "options": [
+      "021a:2bfe:ff3c:4d5e",
+      "001a:2bff:fe3c:4d5e",
+      "21a:2bff:fe3c:4d5e (021a:2bff:fe3c:4d5e)",
+      "011a:2bff:fe3c:4d5e"
+    ],
+    "answer": 2,
+    "explanation": "B1: Tách đôi & chèn FFFE → 001A:2BFF:FE3C:4D5E. B2: Đảo bit thứ 7 (trọng số 2) của byte đầu 00₁₆ (0000 0000₂ → 0000 0010₂ = 02₁₆) → 021a:2bff:fe3c:4d5e = 21a:2bff:fe3c:4d5e."
+  },
+  {
+    "id": "c2-61",
+    "chapter": 2,
+    "topic": "IPv6 EUI-64",
+    "tag": "Tính toán",
+    "prompt": "Cho địa chỉ MAC `5C:26:0A:11:22:33`. Sau khi chèn FFFE và đảo bit thứ 7 (U/L) theo EUI-64, byte đầu tiên `5C` sẽ biến đổi thành giá trị Hex nào?",
+    "options": [
+      "5A",
+      "7C",
+      "5D",
+      "5E"
+    ],
+    "answer": 3,
+    "explanation": "C₁₆ = 1100₂; bit thứ 7 (trọng số 2 từ phải sang) đang là 0 → đảo thành 1 → 1110₂ = E₁₆ ⇒ 5C → 5E (Mẹo: 5C XOR 02 = 5E)."
+  },
+  {
+    "id": "c2-62",
+    "chapter": 2,
+    "topic": "IPv6 EUI-64",
+    "tag": "Tính toán",
+    "prompt": "Cho địa chỉ MAC `AA:BB:CC:11:22:33`. Kết quả Interface ID 64-bit tạo bởi EUI-64 là gì?",
+    "options": [
+      "acbb:ccff:fe11:2233",
+      "aabb:ccff:fe11:2233",
+      "abbb:ccff:fe11:2233",
+      "a8bb:ccff:fe11:2233"
+    ],
+    "answer": 3,
+    "explanation": "Byte đầu AA₁₆ có chữ số thứ hai là A = 1010₂ (bit trọng số 2 đang là 1) → đảo thành 0 → 1000₂ = 8 ⇒ AA → A8. Kết quả: a8bb:ccff:fe11:2233."
+  },
+  {
+    "id": "c2-63",
+    "chapter": 2,
+    "topic": "Phân loại IPv6",
+    "tag": "Lý thuyết",
+    "prompt": "Ghép đúng prefix IPv6 tương ứng với 3 loại địa chỉ: Global Unicast, Link-Local và Unique Local (ULA):",
+    "options": [
+      "Global: FC00::/7 · Link-Local: ::1/128 · ULA: FE80::/10",
+      "Global: FF00::/8 · Link-Local: FE80::/10 · ULA: 2000::/3",
+      "Global: 2000::/3 · Link-Local: FE80::/10 · ULA: FC00::/7",
+      "Global: FE80::/10 · Link-Local: 2000::/3 · ULA: FC00::/7"
+    ],
+    "answer": 2,
+    "explanation": "Global Unicast (Public): 2000::/3; Link-Local (nội bộ liên kết, không qua Router): FE80::/10; Unique Local (Private): FC00::/7."
+  },
+  {
+    "id": "c2-64",
+    "chapter": 2,
+    "topic": "Phân loại IPv6",
+    "tag": "Lý thuyết",
+    "prompt": "Trong IPv6, địa chỉ Loopback (tương đương 127.0.0.1), tiền tố Multicast và loại địa chỉ gửi tới nút gần nhất lần lượt là gì?",
+    "options": [
+      "::1/128 · FF00::/8 · Anycast",
+      "::1/128 · FC00::/7 · Unicast",
+      "::/128 · FE80::/10 · Broadcast",
+      "2001::1 · 224::/4 · Multicast"
+    ],
+    "answer": 0,
+    "explanation": "::1/128 là Loopback; FF00::/8 là Multicast; Anycast gán 1 IP cho nhiều nút để gói tin tự động đến nút gần nhất (như DNS Root Server)."
+  },
+  {
+    "id": "c2-65",
+    "chapter": 2,
+    "topic": "NAT 4 thuật ngữ",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Trong cấu hình **NAT**, thuật ngữ địa chỉ **\"Inside Global\"** biểu diễn điều gì?",
+    "options": [
+      "Địa chỉ MAC của Router biên dùng để nối ra Internet",
+      "Địa chỉ Private gắn cho máy tính bên trong mạng LAN",
+      "Địa chỉ IP Public đã đăng ký đại diện cho một máy nội bộ khi giao tiếp với mạng bên ngoài",
+      "Địa chỉ IP của máy chủ đích ngoài Internet"
+    ],
+    "answer": 2,
+    "explanation": "Nhớ 4 thuật ngữ NAT: **Inside Local** = IP Private của máy trong LAN; **Inside Global** = IP Public đại diện cho máy nội bộ khi đi ra ngoài; **Outside Global** = IP Public thật của máy chủ ngoài Internet."
+  },
+  {
+    "id": "c2-66",
+    "chapter": 2,
+    "topic": "Subnetting Lớp B",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Địa chỉ mạng lớp B **`172.16.0.0/19`** cung cấp bao nhiêu mạng con (subnet) và bao nhiêu host dùng được trong mỗi mạng con?",
+    "options": [
+      "8 subnets, mỗi subnet có 2046 hosts",
+      "8 subnets, mỗi subnet có 8190 hosts",
+      "7 subnets, mỗi subnet có 8190 hosts",
+      "8 subnets, mỗi subnet có 30 hosts"
+    ],
+    "answer": 1,
+    "explanation": "Lớp B gốc `/16` lên `/19` ⇒ mượn `n = 3` bit ⇒ `2³ = 8 subnets`. Số bit host còn lại `h = 32 − 19 = 13` bit ⇒ mỗi subnet có `2¹³ − 2 = 8192 − 2 = 8190 hosts`."
+  },
+  {
+    "id": "c2-67",
+    "chapter": 2,
+    "topic": "Tìm Network ID",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Địa chỉ mạng con (Subnetwork address) của máy có địa chỉ IP **`172.16.66.0/21`** và máy có IP **`172.16.210.0/22`** lần lượt là bao nhiêu?",
+    "options": [
+      "172.16.64.0 và 172.16.208.0",
+      "172.16.48.0 và 172.16.204.0",
+      "172.16.64.0 và 172.16.210.0",
+      "172.16.0.0 và 172.16.208.0"
+    ],
+    "answer": 0,
+    "explanation": "• `/21` (Mask `.248.0`): bước nhảy octet 3 = `256 − 248 = 8` → bội gần nhất ≤ 66 là **64** ⇒ `172.16.64.0`.<br>• `/22` (Mask `.252.0`): bước nhảy octet 3 = `256 − 252 = 4` → bội gần nhất ≤ 210 là **208** (`52 × 4`) ⇒ `172.16.208.0`."
+  },
+  {
+    "id": "c2-68",
+    "chapter": 2,
+    "topic": "Chọn Mask Lớp B",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Hệ thống dùng địa chỉ IP **Lớp B** cần chia thành khoảng **500 subnets**, mỗi subnet có khoảng **100 hosts**. Phải dùng Subnet Mask nào?",
+    "options": [
+      "255.255.254.0 (/23)",
+      "255.255.255.0 (/24)",
+      "255.255.255.128 (/25)",
+      "255.255.255.252 (/30)"
+    ],
+    "answer": 2,
+    "explanation": "Lớp B có 16 bit host gốc: cần 500 subnets ⇒ mượn `n = 9` bit (`2⁹ = 512 ≥ 500`); cần 100 hosts ⇒ giữ `h = 7` bit (`2⁷ − 2 = 126 ≥ 100`). Kiểm tra `9 + 7 = 16` vừa khít ⇒ Prefix `16 + 9 = /25` = **`255.255.255.128`**."
+  },
+  {
+    "id": "c2-69",
+    "chapter": 2,
+    "topic": "Chọn Mask Lớp B",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Cho mạng Lớp B `172.16.0.0`, bạn cần khoảng **100 subnets**, mỗi subnet khoảng **500 hosts**. Subnet Mask nào phù hợp nhất?",
+    "options": [
+      "255.255.254.0 (/23)",
+      "255.255.252.0 (/22)",
+      "255.255.255.0 (/24)",
+      "255.255.248.0 (/21)"
+    ],
+    "answer": 0,
+    "explanation": "Cần 100 subnets ⇒ mượn `n = 7` bit (`2⁷ = 128 ≥ 100`); cần 500 hosts ⇒ giữ `h = 9` bit (`2⁹ − 2 = 510 ≥ 500`). Tổng `7 + 9 = 16` ⇒ Prefix `16 + 7 = /23` = **`255.255.254.0`** (nhị phân octet 3 là `11111110`)."
+  },
+  {
+    "id": "c2-70",
+    "chapter": 2,
+    "topic": "Chọn Mask Lớp B",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Trên mạng Lớp B, cần **tối thiểu 300 subnets** và **tối đa 50 hosts mỗi subnet**. Cặp Subnet Mask nào sau đây **đều đáp ứng** yêu cầu?",
+    "options": [
+      "255.255.252.0 và 255.255.255.0",
+      "255.255.255.128 (/25) và 255.255.255.192 (/26)",
+      "255.255.248.0 và 255.255.255.224",
+      "255.255.255.240 và 255.255.255.248"
+    ],
+    "answer": 1,
+    "explanation": "Cần ≥ 300 subnets ⇒ mượn ≥ 9 bit (`2⁹ = 512`), tức prefix ≥ `/25`. Cần ≥ 50 hosts ⇒ giữ ≥ 6 bit (`2⁶ − 2 = 62 ≥ 50`), tức prefix ≤ `/26`. Vậy cả **`/25` (`.128`)** và **`/26` (`.192`)** đều thỏa mãn!"
+  },
+  {
+    "id": "c2-71",
+    "chapter": 2,
+    "topic": "Số Host theo Prefix",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Cổng `Ethernet0` của Router được gán địa chỉ **`172.16.112.1/20`**. Đoạn mạng này chứa được tối đa bao nhiêu địa chỉ Host hợp lệ?",
+    "options": [
+      "2046",
+      "4096",
+      "4094",
+      "8190"
+    ],
+    "answer": 2,
+    "explanation": "Prefix `/20` ⇒ số bit host `h = 32 − 20 = 12` bit ⇒ số host dùng được = `2¹² − 2 = 4096 − 2 = 4094`."
+  },
+  {
+    "id": "c2-72",
+    "chapter": 2,
+    "topic": "Khối CIDR",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Địa chỉ IP nào sau đây **NẰM TRONG** khối CIDR **`115.64.4.0/22`**?",
+    "options": [
+      "115.64.3.255",
+      "115.64.8.32",
+      "115.64.6.255",
+      "115.64.12.128"
+    ],
+    "answer": 2,
+    "explanation": "`/22` có bước nhảy octet 3 bằng `4` ⇒ khối `115.64.4.0/22` phủ từ `115.64.4.0` đến `115.64.7.255`. Vậy **`115.64.6.255`** nằm gọn bên trong khối (và thậm chí còn là IP Host hợp lệ vì không phải `.4.0` hay `.7.255`!)."
+  },
+  {
+    "id": "c2-73",
+    "chapter": 2,
+    "topic": "Tuyến gộp Summary",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Bảng định tuyến Router có tuyến tổng hợp **`192.168.144.0/20`**. Địa chỉ đích nào sau đây sẽ được Router chuyển tiếp theo tuyến này?",
+    "options": [
+      "192.168.143.145",
+      "192.168.151.254 và 192.168.159.2",
+      "192.168.160.11",
+      "192.168.138.41"
+    ],
+    "answer": 1,
+    "explanation": "`/20` (Mask `255.255.240.0`) có bước nhảy octet 3 = `256 − 240 = 16` ⇒ khối `192.168.144.0/20` bao phủ từ **`192.168.144.0` đến `192.168.159.255`** ⇒ `.151.254` và `.159.2` đều khớp!"
+  },
+  {
+    "id": "c2-74",
+    "chapter": 2,
+    "topic": "ip subnet-zero",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Lệnh cấu hình Cisco IOS nào cho phép sử dụng đủ cả **8 subnets** (kể cả subnet toàn 0 và toàn 1) khi chia mạng Lớp C với Subnet Mask `255.255.255.224` (`/27`)?",
+    "options": [
+      "Router(config)#ip all-nets",
+      "Router(config)#ip subnet-zero",
+      "Router(config)#ip unnumbered",
+      "Router(config)#no ip classful"
+    ],
+    "answer": 1,
+    "explanation": "Lệnh **`ip subnet-zero`** (mặc định bật trên các bản Cisco IOS hiện đại) cho phép dùng subnet đầu tiên (all-zeros) và cuối cùng (all-ones), giúp `n = 3` bit tạo đủ `2³ = 8` mạng con."
+  },
+  {
+    "id": "c2-75",
+    "chapter": 2,
+    "topic": "Bẫy IP .0 và .255",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Địa chỉ nào sau đây là **địa chỉ Host hợp lệ** thuộc mạng con **`172.16.16.0/22`** (đừng bị bẫy đuôi `.255`!)?",
+    "options": [
+      "172.16.20.1 255.255.254.0",
+      "172.16.16.0 255.255.252.0",
+      "172.16.18.255 255.255.252.0",
+      "172.16.19.255 255.255.252.0"
+    ],
+    "answer": 2,
+    "explanation": "Mạng `172.16.16.0/22` (`255.255.252.0`) chạy từ Network `172.16.16.0` đến Broadcast `172.16.19.255`. Do đó **`172.16.18.255`** nằm giữa dải Host (`172.16.16.1 → 172.16.19.254`) nên hoàn toàn là **Host hợp lệ**!"
+  },
+  {
+    "id": "c2-76",
+    "chapter": 2,
+    "topic": "Bẫy IP không đặt cho máy",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Trong 4 địa chỉ sau, địa chỉ nào **KHÔNG thể gán** cho một máy tính (Host)?",
+    "options": [
+      "10.0.0.0/8",
+      "192.168.200.10/24",
+      "10.10.10.0/16",
+      "172.16.10.0/16"
+    ],
+    "answer": 0,
+    "explanation": "`10.0.0.0/8` có toàn bộ 24 bit host bằng 0 nên là **Network ID** (không gán cho host được). Ngược lại, với `/16`, phần host của `10.10.10.0/16` là `10.0` (không toàn 0) nên vẫn là IP Host hoàn toàn hợp lệ!"
+  },
+  {
+    "id": "c2-77",
+    "chapter": 2,
+    "topic": "Dải IP cùng mạng",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Xác định dải địa chỉ IP **Host hợp lệ** cùng mạng với máy tính có địa chỉ **`172.16.31.240/23`**?",
+    "options": [
+      "172.16.31.1/23 – 172.16.31.254/23",
+      "172.16.30.0/23 – 172.16.31.255/23",
+      "172.16.30.1/23 – 172.16.31.254/23",
+      "172.16.30.1/23 – 172.16.30.254/23"
+    ],
+    "answer": 2,
+    "explanation": "`/23` (Mask `255.255.254.0`) có bước nhảy octet 3 bằng `2` ⇒ `31` rơi vào khối `30..31`: Network = `172.16.30.0`, Broadcast = `172.16.31.255`, dải Host dùng được = **`172.16.30.1/23 – 172.16.31.254/23`**."
+  },
+  {
+    "id": "c2-78",
+    "chapter": 2,
+    "topic": "Gán IP tĩnh Server",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Cho mạng **`172.16.20.24/29`**. Router được gán **địa chỉ Host đầu tiên**, còn Sale Server được gán **địa chỉ Host cuối cùng**. Cấu hình đúng cho Sale Server là gì?",
+    "options": [
+      "IP: 172.16.20.30 · Mask: 255.255.255.248 · Gateway: 172.16.20.25",
+      "IP: 172.16.20.31 · Mask: 255.255.255.248 · Gateway: 172.16.20.25",
+      "IP: 172.16.20.30 · Mask: 255.255.255.240 · Gateway: 172.16.20.25",
+      "IP: 172.16.20.29 · Mask: 255.255.255.248 · Gateway: 172.16.20.24"
+    ],
+    "answer": 0,
+    "explanation": "`/29` ⇒ Mask `255.255.255.248`, Block Size = `8` ⇒ Network `.24`, Broadcast `.31`, dải Host `.25 → .30`. Router lấy đầu tiên `.25` (làm Default Gateway), Sale Server lấy cuối cùng **`.30`**."
+  },
+  {
+    "id": "c2-79",
+    "chapter": 2,
+    "topic": "Tìm IP sai trên sơ đồ",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Trong nhánh mạng Marketing dùng mặt nạ **`/29`**, cổng Router có IP `192.168.1.81`, Server A có IP `192.168.1.86`, Server B có IP `192.168.1.87`. Vì sao Server B không thể liên lạc được?",
+    "options": [
+      "Vì 192.168.1.81 là địa chỉ Broadcast",
+      "Vì 192.168.1.86 nằm ở subnet khác",
+      "Vì 192.168.1.87 là địa chỉ Broadcast của mạng 192.168.1.80/29 (không gán cho Host được)",
+      "Vì 192.168.1.87 là địa chỉ Network ID"
+    ],
+    "answer": 2,
+    "explanation": "Với `/29` (bước nhảy `8`), bội gần nhất ≤ 81 là `80` ⇒ mạng `192.168.1.80/29` có dải Host `.81–.86` và **Broadcast = `.87`**. Gán `.87` cho Server B là sai quy tắc!"
+  },
+  {
+    "id": "c2-80",
+    "chapter": 2,
+    "topic": "Rút gọn IPv6",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Cho địa chỉ IPv6 **`fd15:0db8:0000:0000:0700:0003:400F:572B`**. Cách rút gọn nào sau đây là **CHÍNH XÁC**?",
+    "options": [
+      "fd15:db8::7:3:4F:572B",
+      "fd15::db8::700:3:400F:572B",
+      "fd15:db8::700:3:400F:572B",
+      "fd15:0db8:0::700:3:4F:572B"
+    ],
+    "answer": 2,
+    "explanation": "Áp 2 quy tắc rút gọn IPv6: (1) Bỏ số 0 **đứng đầu** mỗi nhóm (`0db8→db8`, `0700→700` giữ hai số 0 cuối!, `0003→3`, `400F` giữ nguyên); (2) Thay chuỗi `0000:0000` bằng `::` (tối đa 1 lần) ⇒ **`fd15:db8::700:3:400F:572B`**."
+  },
+  {
     "id": "c3-01",
     "chapter": 3,
     "topic": "Nguyên lý định tuyến",
@@ -2120,6 +2921,276 @@ window.MMT_QUESTIONS = [
     "explanation": "RSTP gộp Disabled+Blocking+Listening thành Discarding (còn Discarding, Learning, Forwarding), hội tụ trong 1–2s, phát hiện lỗi sau 3 BPDU = 6s, và dùng Edge Port (PortFast) cho cổng nối thiết bị đầu cuối."
   },
   {
+    "id": "c3-51",
+    "chapter": 3,
+    "topic": "STP / RSTP",
+    "tag": "Lệnh CLI",
+    "prompt": "Khi cấu hình dự phòng Root Bridge bằng lệnh `spanning-tree vlan 10 root secondary` trên Switch Cisco, Switch sẽ tự động gán giá trị Priority (chưa cộng VLAN ID) bằng bao nhiêu?",
+    "options": [
+      "28672",
+      "32768",
+      "24576",
+      "4096"
+    ],
+    "answer": 0,
+    "explanation": "`root secondary` đặt Priority cố định = 28672 (nhỏ hơn mặc định 32768 đúng 1 bước 4096) để tự động lên làm Root Bridge nếu Root Primary (thường 24576 hoặc thấp hơn) gặp sự cố."
+  },
+  {
+    "id": "c3-52",
+    "chapter": 3,
+    "topic": "OSPFv2",
+    "tag": "Lệnh CLI",
+    "prompt": "Điểm khác biệt về cách cấu hình xác thực MD5 giữa giao thức RIPv2 và giao thức OSPFv2 trên Router Cisco là gì?",
+    "options": [
+      "RIPv2 tự động bật MD5 mặc định",
+      "Cả hai đều không hỗ trợ xác thực MD5",
+      "RIPv2 cấu hình qua `key chain` rồi gắn lên cổng; OSPFv2 cấu hình trực tiếp khóa trên cổng bằng lệnh `ip ospf message-digest-key <id> md5 <pass>`",
+      "OSPFv2 chỉ hỗ trợ xác thực ở chế độ User EXEC"
+    ],
+    "answer": 2,
+    "explanation": "Slide Chương 3 nhấn mạnh: RIPv2 dùng đối tượng `key chain` toàn cục rồi gọi `ip rip authentication key-chain`; OSPFv2 khai báo trực tiếp `ip ospf message-digest-key` và `ip ospf authentication message-digest` trên cổng."
+  },
+  {
+    "id": "c3-53",
+    "chapter": 3,
+    "topic": "Đọc bảng route print",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Kết xuất lệnh `route print` trên máy X có dòng `0.0.0.0 | Mask 0.0.0.0 | GW 172.16.9.1 | Interface 172.16.9.12` và dòng `172.16.9.12 | Mask 255.255.255.255 | GW 127.0.0.1`. Địa chỉ **IP của máy X** và **Default Gateway** lần lượt là gì?",
+    "options": [
+      "IP máy X: 127.0.0.1 · Gateway: 172.16.9.12",
+      "IP máy X: 172.16.9.12 · Gateway: 172.16.9.1",
+      "IP máy X: 172.16.9.0 · Gateway: 172.16.9.1",
+      "IP máy X: 172.16.9.1 · Gateway: 172.16.9.12"
+    ],
+    "answer": 1,
+    "explanation": "Trong `route print` Windows: dòng `0.0.0.0/0` chỉ ra **Default Gateway = `172.16.9.1`** và cổng ra (IP máy mình) = **`172.16.9.12`** (khớp luôn dòng host route `/32` trỏ `127.0.0.1`)."
+  },
+  {
+    "id": "c3-54",
+    "chapter": 3,
+    "topic": "Chẩn đoán lỗi tracert",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Chạy `tracert Workstation1` thu được: `Hop 1: router1 [10.0.0.1] <10ms`, `Hop 2: router2 [10.0.1.2] <10ms`, `Hop 3: * * * Request timed out`. Nên bắt đầu kiểm tra lỗi định tuyến ở vị trí nào?",
+    "options": [
+      "Giữa máy đang ngồi và router1",
+      "Giữa router1 và router2",
+      "Sau router2 (giữa router2 và router3)",
+      "Chắc chắn lỗi card mạng của máy đang ngồi"
+    ],
+    "answer": 2,
+    "explanation": "Gói tin đã đi qua thành công tới tận `router2` (Hop 2 có phản hồi `<10ms`) và bắt đầu mất từ Hop 3 → điểm khoanh vùng lỗi là **sau `router2` (giữa `router2` và `router3`)**."
+  },
+  {
+    "id": "c3-55",
+    "chapter": 3,
+    "topic": "Lệnh route add Linux",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Host1 (`192.168.100.1/24`) nối vào GW1 (`192.168.100.2/24` và `172.16.1.1/16`), GW1 nối trực tiếp GW2 (`172.16.1.2/16`, chưa có default gateway). Lệnh Linux trên **GW2** để định tuyến tới mạng của Host1 là gì?",
+    "options": [
+      "route add -net 192.168.100.0 netmask 255.255.255.0 gw 192.168.100.2",
+      "route add -net 172.16.0.0 netmask 255.255.0.0 gw 172.16.1.2",
+      "route add -net 192.168.100.0 netmask 255.255.255.0 gw 172.16.1.1",
+      "route add -net 172.16.0.0 netmask 255.0.0.0 gw 172.16.1.1"
+    ],
+    "answer": 2,
+    "explanation": "GW2 cần biết đường đến mạng đích **`192.168.100.0 / 255.255.255.0`**, và Next-Hop (`gw`) PHẢI là IP cổng của GW1 nằm **cùng mạng `172.16.0.0/16` với GW2**, tức **`172.16.1.1`**!"
+  },
+  {
+    "id": "c3-56",
+    "chapter": 3,
+    "topic": "Đọc bảng show ip route",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Router chỉ có các tuyến tới `192.168.20.0`, `30.0`, `115.0`, `214.0`, `215.0` (`/24`) và **không có Default Route**. Khi nhận gói tin đích **`192.168.22.3`**, Router sẽ làm gì?",
+    "options": [
+      "Broadcast ra tất cả các cổng để tìm đích 192.168.22.3",
+      "Đẩy gói tin ra cổng Serial0/0",
+      "Hủy bỏ gói tin (discarded) và gửi ICMP Destination Unreachable",
+      "Đẩy gói tin ra cổng FastEthernet0/0"
+    ],
+    "answer": 2,
+    "explanation": "Khác Switch L2 (Flood khi lạ MAC), Router L3 gặp IP đích không khớp bất kỳ tuyến nào (và không có Default Route `0.0.0.0/0`) sẽ **hủy gói tin (Drop/Discard)** và báo ICMP Unreachable."
+  },
+  {
+    "id": "c3-57",
+    "chapter": 3,
+    "topic": "RIP debug & Metric 16",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Chạy lệnh **`debug ip rip`** trên Router thấy mạng `172.16.10.0` được quảng bá với **metric 16**, đồng thời bảng định tuyến đang có mạng `10.0.0.0/8 [120/15]`. Nhận định nào **ĐÚNG**?",
+    "options": [
+      "Mạng 172.16.10.0 cách 16 hop và vẫn ping tới được bình thường",
+      "Mạng 172.16.10.0 không thể truy cập (inaccessible), và mạng 10.0.0.0/8 (đã metric 15) sẽ KHÔNG được đưa vào bảng định tuyến router hàng xóm",
+      "Metric 16 nghĩa là độ trễ đường truyền 16 mili-giây",
+      "Lệnh xem cập nhật RIP theo thời gian thực là show protocols"
+    ],
+    "answer": 1,
+    "explanation": "Trong RIP, giới hạn tối đa là **15 hop**, **metric = 16 = vô cực / không tới được (inaccessible)**. Do đó tuyến đang ở metric 15 khi truyền sang hàng xóm tăng thành 16 → bị loại bỏ!"
+  },
+  {
+    "id": "c3-58",
+    "chapter": 3,
+    "topic": "RIP passive-interface",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Lệnh nào dùng để **ngăn Router gửi các bản tin cập nhật RIP đi ra cổng `s0`**, nhưng **vẫn cho phép nhận** bản tin RIP đi vào cổng này?",
+    "options": [
+      "Router(config-if)#passive-interface",
+      "Router(config-router)#no routing updates",
+      "Router(config-router)#passive-interface s0",
+      "Router(config-if)#no routing"
+    ],
+    "answer": 2,
+    "explanation": "Lệnh **`passive-interface <interface>`** đặt trong chế độ **`(config-router)#`** giúp dừng gửi bản tin quảng bá RIP ra ngoài cổng đó (tiết kiệm băng thông & tăng bảo mật) nhưng vẫn lắng nghe cập nhật đi vào."
+  },
+  {
+    "id": "c3-59",
+    "chapter": 3,
+    "topic": "Static Route & Default Route",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Phát biểu nào sau đây **ĐÚNG** về lệnh `ip route 172.16.4.0 255.255.255.0 192.168.4.2` trên Router Cisco?",
+    "options": [
+      "Đây là lệnh cấu hình Default Route đi ra Internet",
+      "Đây là lệnh thiết lập Static Route tới mạng 172.16.4.0/24 và sử dụng AD mặc định bằng 1",
+      "255.255.255.0 là Subnet Mask của địa chỉ nguồn",
+      "Lệnh này tạo tuyến động RIP có AD bằng 120"
+    ],
+    "answer": 1,
+    "explanation": "Cú pháp `ip route <mạng_đích> <mask_đích> <next-hop>` thiết lập **Static Route**; khi không ghi số AD ở cuối thì Router dùng **AD mặc định = 1** (còn Default Route phải là `0.0.0.0 0.0.0.0`)."
+  },
+  {
+    "id": "c3-60",
+    "chapter": 3,
+    "topic": "VTP (VLAN Trunking Protocol)",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Giao thức nào của Cisco dùng để **tự động phân phối cấu hình VLAN** tới các Switch khác trong cùng miền quản trị, và **chế độ mặc định** của mọi Switch Cisco là gì?",
+    "options": [
+      "STP · Chế độ mặc định là Client",
+      "VTP · Chế độ mặc định là VTP Server (cho phép thêm, sửa, xóa VLAN)",
+      "SNMP · Chế độ mặc định là Transparent",
+      "802.1Q · Chế độ mặc định là Passive"
+    ],
+    "answer": 1,
+    "explanation": "**VTP (VLAN Trunking Protocol)** đồng bộ cơ sở dữ liệu VLAN trong cùng một **VTP Domain**. Mặc định mọi Switch Cisco là **VTP Server** (có thể tạo/sửa/xóa VLAN); để 2 Switch đồng bộ VTP cần đặt **cùng VTP Domain Name** và ít nhất 1 Switch làm Server."
+  },
+  {
+    "id": "c3-61",
+    "chapter": 3,
+    "topic": "Chuẩn Trunk & Chế độ Trunk",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Khi cấu hình mới một đường **Trunk** trên Switch Cisco IOS (`switchport mode trunk`), những VLAN nào được phép đi qua mặc định, và **3 chế độ hợp lệ** của cổng Trunk là gì?",
+    "options": [
+      "Chỉ VLAN 1 được đi qua · 3 chế độ: Blocking, Learning, Forwarding",
+      "Mặc định TẤT CẢ các VLAN đều được phép đi qua · 3 chế độ: On, Auto, Desirable",
+      "Không có VLAN nào cho đến khi khai báo VTP · 3 chế độ: Server, Client, Transparent",
+      "Chỉ các VLAN chẵn · 3 chế độ: Access, Passive, Active"
+    ],
+    "answer": 1,
+    "explanation": "Khi mới bật Trunk trên Cisco IOS, **tất cả các VLAN đều được phép đi qua mặc định** (trừ khi bạn lọc bằng `allowed vlan`). 3 chế độ cổng Trunk hợp lệ là **`On`**, **`Auto`**, **`Desirable`** (2 chuẩn đóng gói Trunk là **802.1Q** và **ISL**)."
+  },
+  {
+    "id": "c3-62",
+    "chapter": 3,
+    "topic": "Lệnh kiểm tra Cisco IOS",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Để kiểm tra cổng `fa0/5` có thuộc **VLAN 10** không, kiểm tra `fa0/5` có đang chạy **Trunk** không, và xem **bảng định tuyến** trên Router, ta dùng lần lượt 3 lệnh nào?",
+    "options": [
+      "show vtp · show ip interface · show routing-table",
+      "show vlan · show interfaces trunk · show ip route",
+      "show interfaces trunk · show vlan · show protocols",
+      "show ip route · show mac address-table · show vlan"
+    ],
+    "answer": 1,
+    "explanation": "3 lệnh kiểm tra kinh điển nhất trong đề thi Cisco/UTE: **`show vlan`** (xem cổng thuộc VLAN nào), **`show interfaces trunk`** (xem cổng Trunk), **`show ip route`** (xem bảng định tuyến)."
+  },
+  {
+    "id": "c3-63",
+    "chapter": 3,
+    "topic": "Router-on-a-Stick",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Router-on-a-Stick cấu hình: `fa0/1.1` (`encapsulation dot1q 10`, IP `192.168.1.65 255.255.255.192`) và `fa0/1.2` (`encapsulation dot1q 20`, IP `192.168.1.129 255.255.255.224`). Máy **HB** cắm vào VLAN 10, máy **HC** cắm vào VLAN 20. Thông số nào sau đây **ĐÚNG**?",
+    "options": [
+      "Subnet Mask của HA/HB là 255.255.255.224",
+      "Địa chỉ IP của HC là 192.168.1.66",
+      "Địa chỉ IP của HB có thể là 192.168.1.100 và Subnet Mask của HC là 255.255.255.224",
+      "Địa chỉ IP của HB có thể là 192.168.1.128"
+    ],
+    "answer": 2,
+    "explanation": "• VLAN 10 (`fa0/1.1`): `192.168.1.65/26` (`.192`) → dải Host `.65–.126` ⇒ **HB = `192.168.1.100`** hoàn toàn hợp lệ (còn `.128` thuộc mạng khác!).<br>• VLAN 20 (`fa0/1.2`): `192.168.1.129/27` (`.224`) ⇒ **Subnet Mask của HC = `255.255.255.224`**!"
+  },
+  {
+    "id": "c3-64",
+    "chapter": 3,
+    "topic": "Router-on-a-Stick Gateway",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Trên Router có 3 subinterface: `fa0/1.1` (`dot1q 1`, `192.168.1.1/24`), `fa0/1.2` (`dot1q 2`, `192.168.2.1/24`), `fa0/1.3` (`dot1q 3`, `192.168.3.1/24`). Máy tính A cắm vào **VLAN 2** cần đặt **IP** và **Default Gateway** như thế nào?",
+    "options": [
+      "IP: 192.168.2.1 · Gateway: 192.168.1.1",
+      "IP: 192.168.2.100 · Gateway: 192.168.2.1",
+      "IP: 192.168.2.255 · Gateway: 192.168.2.1",
+      "IP: 192.168.2.0 · Gateway: 192.168.3.1"
+    ],
+    "answer": 1,
+    "explanation": "Máy A thuộc **VLAN 2** phải lấy IP của subinterface `dot1q 2` làm **Default Gateway (`192.168.2.1`)** và chọn 1 địa chỉ Host hợp lệ trong `192.168.2.2–.254` (như **`192.168.2.100`**; cấm lấy `.0` Network, `.1` trùng Router, `.255` Broadcast)."
+  },
+  {
+    "id": "c3-65",
+    "chapter": 3,
+    "topic": "Đếm Broadcast Domain VLAN",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Hai Switch kết nối với nhau qua 1 đường **VLAN Trunk**, trên cả hai Switch đều cấu hình 3 VLAN là **`VLAN 1`, `VLAN 30`, `VLAN 40`**. Tổng cộng có bao nhiêu **Broadcast Domain** tồn tại trong sơ đồ này?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "Mỗi VLAN tương ứng với đúng **1 Broadcast Domain** (và 1 logical subnet). Đường Trunk chỉ nối dài VLAN đó qua Switch thứ 2 chứ KHÔNG tạo thêm Broadcast Domain mới ⇒ có đúng **3 Broadcast Domain**!"
+  },
+  {
+    "id": "c3-66",
+    "chapter": 3,
+    "topic": "Đọc show spanning-tree",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Xem đầu ra `show spanning-tree` của 4 Switch nối vòng: `Vail` (Priority `32768`), `Breckenridge` (Priority `16384`), `Keystone` (Priority `8192`), `CopperMtn` (Priority `4096`). Switch nào được bầu làm **Root Bridge**?",
+    "options": [
+      "Vail (Priority lớn nhất 32768)",
+      "CopperMtn (Priority nhỏ nhất 4096)",
+      "Keystone",
+      "Breckenridge"
+    ],
+    "answer": 1,
+    "explanation": "STP bầu chọn Root Bridge dựa vào **Bridge ID (Priority + MAC) NHỎ NHẤT** — so Priority trước (`4096 < 8192 < 16384 < 32768`) ⇒ **`CopperMtn`** làm Root Bridge! Muốn ép 1 Switch làm Root chỉ cần hạ Priority nhỏ hơn `32768`."
+  },
+  {
+    "id": "c3-67",
+    "chapter": 3,
+    "topic": "Hội tụ STP",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Phát biểu nào mô tả **ĐÚNG** về một mạng chuyển mạch chạy **STP 802.1D sau khi đã hội tụ (converged)**?",
+    "options": [
+      "Mọi cổng trên tất cả các Switch đều ở trạng thái Forwarding",
+      "Mọi cổng trên Switch đều ở một trong hai trạng thái: Forwarding hoặc Blocking",
+      "Mọi cổng đều được gán là Root Port hoặc Designated Port",
+      "Tất cả các cổng đều ở trạng thái Listening và Learning"
+    ],
+    "answer": 1,
+    "explanation": "Sau khi STP hội tụ ổn định, các cổng chuyển tiếp (RP và DP) nằm ở trạng thái **Forwarding**, còn các cổng dư thừa chặn vòng lặp nằm ở trạng thái **Blocking** (Listening/Learning chỉ là trạng thái chuyển tiếp tạm thời)."
+  },
+  {
     "id": "c4-01",
     "chapter": 4,
     "topic": "Socket & Port",
@@ -2718,6 +3789,210 @@ window.MMT_QUESTIONS = [
     ],
     "answer": 0,
     "explanation": "Bộ ba chống giả mạo Email trên DNS TXT: SPF + DKIM + DMARC."
+  },
+  {
+    "id": "c4-41",
+    "chapter": 4,
+    "topic": "DHCP",
+    "tag": "Lý thuyết",
+    "prompt": "Trên Windows Server DHCP, thời hạn thuê địa chỉ IP (Lease Duration) mặc định cho một Scope mạng có dây thông thường là bao lâu?",
+    "options": [
+      "30 ngày",
+      "8 ngày",
+      "1 giờ",
+      "24 giờ"
+    ],
+    "answer": 1,
+    "explanation": "Mặc định Scope trên Windows Server DHCP có Lease Time là 8 ngày (có thể giảm xuống vài giờ cho mạng Wi-Fi công cộng có nhiều khách vãng lai)."
+  },
+  {
+    "id": "c4-42",
+    "chapter": 4,
+    "topic": "Web HTTP/HTTPS",
+    "tag": "Lý thuyết",
+    "prompt": "Mã trạng thái HTTP `304 Not Modified` mang ý nghĩa gì trong quá trình duyệt Web?",
+    "options": [
+      "Máy chủ bị lỗi quá tải",
+      "Client chưa đăng nhập",
+      "Tài nguyên trên Server không thay đổi so với bản lưu tạm, trình duyệt có thể tái sử dụng ngay dữ liệu trong bộ nhớ đệm (Cache) mà không cần tải lại",
+      "Trang web bị xóa vĩnh viễn"
+    ],
+    "answer": 2,
+    "explanation": "304 Not Modified giúp tiết kiệm đáng kể băng thông và tăng tốc độ tải trang bằng cách xác nhận bản Cache trên trình duyệt vẫn còn mới."
+  },
+  {
+    "id": "c4-43",
+    "chapter": 4,
+    "topic": "DNS",
+    "tag": "Lý thuyết",
+    "prompt": "Bản ghi DNS nào dùng để ánh xạ tên miền sang địa chỉ IPv6 (128-bit)?",
+    "options": [
+      "PTR",
+      "AAAA",
+      "A",
+      "CNAME"
+    ],
+    "answer": 1,
+    "explanation": "Bản ghi `A` trỏ tên miền sang IPv4 (32-bit); `AAAA` (Quad-A) trỏ tên miền sang IPv6 (128-bit = 4 × 32 bit)."
+  },
+  {
+    "id": "c4-44",
+    "chapter": 4,
+    "topic": "DNS",
+    "tag": "Lý thuyết",
+    "prompt": "Hai giao thức mã hóa truy vấn DNS là **DoT (DNS over TLS)** và **DoH (DNS over HTTPS)** lần lượt sử dụng cổng TCP mặc định nào?",
+    "options": [
+      "UDP 67 và UDP 68",
+      "TCP 53 và UDP 53",
+      "TCP 853 và TCP 443",
+      "TCP 22 và TCP 80"
+    ],
+    "answer": 2,
+    "explanation": "DoT bọc truy vấn DNS trong kết nối TLS trên cổng TCP 853; DoH gửi truy vấn DNS qua HTTPS chuẩn trên cổng TCP 443 để chống nghe lén và chặn lọc."
+  },
+  {
+    "id": "c4-45",
+    "chapter": 4,
+    "topic": "Chi tiết gói DHCP",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Hai đặc điểm nào sau đây **ĐÚNG** về bản tin **`DHCPDISCOVER`** do máy trạm gửi đi khi mới kết nối mạng?",
+    "options": [
+      "Dùng giao thức TCP và MAC đích là MAC của DHCP Server",
+      "Dùng giao thức UDP (tầng Transport) và MAC đích tầng 2 là Broadcast FF-FF-FF-FF-FF-FF (MAC nguồn là của Client)",
+      "Không sử dụng địa chỉ tầng 2 và gửi Unicast thẳng tới IP DHCP Server",
+      "MAC nguồn là của DHCP Server và IP đích là 127.0.0.1"
+    ],
+    "answer": 1,
+    "explanation": "Khi mới bật máy, Client chưa có IP và chưa biết DHCP Server ở đâu → `DHCPDISCOVER` chạy trên **UDP (đích cổng 67)**, **MAC nguồn = MAC Client**, **MAC đích = `FF-FF-FF-FF-FF-FF`** (Broadcast L2)."
+  },
+  {
+    "id": "c4-46",
+    "chapter": 4,
+    "topic": "Chi tiết gói DHCPOFFER & Port",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "DHCP Server lắng nghe yêu cầu từ Client ở cổng nào, trả lời về Client ở cổng nào, và **MAC nguồn trong bản tin `DHCPOFFER`** là của thiết bị nào?",
+    "options": [
+      "Lắng nghe TCP/67 · trả lời TCP/68 · MAC nguồn là của Client",
+      "Lắng nghe UDP/67 · trả lời UDP/68 · MAC nguồn là của DHCP Server",
+      "Lắng nghe UDP/68 · trả lời UDP/67 · MAC nguồn là của DHCP Server",
+      "Lắng nghe UDP/53 · trả lời UDP/68 · MAC nguồn là của Router"
+    ],
+    "answer": 1,
+    "explanation": "Nhớ rõ chiều cổng DHCP: **Server lắng nghe ở `UDP/67`** và **trả lời tới Client ở `UDP/68`**. Vì `DHCPOFFER` do Server phát ra nên **MAC nguồn = MAC DHCP Server**."
+  },
+  {
+    "id": "c4-47",
+    "chapter": 4,
+    "topic": "Tham số Scope DHCP",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Khi cấu hình Scope cấp phát IP trên **DHCP Server**, cặp thông số nào sau đây là **tham số tùy chọn (Scope Options)** chứ không phải tham số bắt buộc tối thiểu của dải địa chỉ?",
+    "options": [
+      "IP Address và Subnet Mask",
+      "Default Gateway và DNS Server",
+      "Địa chỉ MAC và IP Address",
+      "Subnet Mask và Lease Time"
+    ],
+    "answer": 1,
+    "explanation": "**IP Address & Subnet Mask** là bắt buộc để thiết lập dải cấp phát (Scope); còn **Default Gateway (Option 003)** và **DNS Server (Option 006)** là các **tham số tùy chọn** (nhưng rất cần thiết để máy đi ra Internet và phân giải tên miền!)."
+  },
+  {
+    "id": "c4-48",
+    "chapter": 4,
+    "topic": "Sự cố truy cập Web",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Một người dùng mở trình duyệt truy cập **`http://www.cisco.com/`** nhưng không thành công (dù vẫn ping được IP nội bộ trong LAN). **Hai thông số cấu hình** nào trên máy tính cần phải thiết lập đúng để truy cập được?",
+    "options": [
+      "Source Port và Destination Port",
+      "Source MAC và Destination MAC",
+      "Default Gateway và DNS Server",
+      "Tên Workgroup và MAC của Switch"
+    ],
+    "answer": 2,
+    "explanation": "Muốn ra mạng ngoài (Internet) bắt buộc phải có **Default Gateway**; muốn truy cập bằng tên miền `www.cisco.com` bắt buộc phải có **DNS Server** để phân giải tên sang IP."
+  },
+  {
+    "id": "c4-49",
+    "chapter": 4,
+    "topic": "DNS Forward & Reverse Zone",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Trong dịch vụ **DNS**, vùng **Forward Lookup Zone** (phân giải thuận) và vùng **Reverse Lookup Zone** (phân giải ngược) gắn liền với hai loại bản ghi nào tương ứng?",
+    "options": [
+      "Forward → PTR · Reverse → A",
+      "Forward → A (Tên miền → IP) · Reverse → PTR (IP → Tên miền)",
+      "Forward → MX · Reverse → SOA",
+      "Forward → CNAME · Reverse → NS"
+    ],
+    "answer": 1,
+    "explanation": "**Forward Lookup Zone** chứa bản ghi **`A` / `AAAA`** (tên miền → IP); **Reverse Lookup Zone** chứa bản ghi **`PTR`** (IP → tên miền)."
+  },
+  {
+    "id": "c4-50",
+    "chapter": 4,
+    "topic": "DNS UDP vs TCP",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Giao thức **DNS** sử dụng giao vận và cổng nào cho **truy vấn trực tiếp** thông thường, và dùng giao vận/cổng nào cho **chuyển tiếp vùng (Zone Transfer)**?",
+    "options": [
+      "Truy vấn trực tiếp: TCP/53 · Zone Transfer: UDP/53",
+      "Truy vấn trực tiếp: UDP/53 · Zone Transfer: TCP/53",
+      "Cả hai đều chỉ dùng UDP/53",
+      "Truy vấn trực tiếp: UDP/67 · Zone Transfer: TCP/68"
+    ],
+    "answer": 1,
+    "explanation": "DNS dùng **cả UDP và TCP trên cổng 53**: **`UDP/53`** cho truy vấn tên miền nhanh, còn **`TCP/53`** cho **Zone Transfer** (đồng bộ dữ liệu vùng lớn cần độ tin cậy cao giữa Primary & Secondary DNS)."
+  },
+  {
+    "id": "c4-51",
+    "chapter": 4,
+    "topic": "HTTP Methods",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Trong giao thức **HTTP**, phương thức nào được dùng khi Client muốn **kiểm tra một đối tượng có tồn tại trên Server hay không** (chỉ nhận phần Header, không tải nội dung Body), và phương thức nào dùng để **gửi dữ liệu lên Server xử lý**?",
+    "options": [
+      "GET (kiểm tra tồn tại) và DELETE (gửi xử lý)",
+      "HEAD (kiểm tra tồn tại / chỉ lấy Header) và POST (gửi thông tin lên Server xử lý)",
+      "PUT (kiểm tra tồn tại) và OPTION (gửi xử lý)",
+      "PUSH và INPUT"
+    ],
+    "answer": 1,
+    "explanation": "**`HEAD`** giống `GET` nhưng chỉ yêu cầu Header (dùng kiểm tra tài nguyên tồn tại, kích thước, ngày cập nhật mà không tốn băng thông tải body); **`POST`** gửi dữ liệu form/payload lên Server xử lý; **`PUT`** tải/cập nhật tài nguyên."
+  },
+  {
+    "id": "c4-52",
+    "chapter": 4,
+    "topic": "FTP Active vs Passive",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "So sánh cơ chế truyền dữ liệu của **FTP Active** và **FTP Passive** sau khi Server xác nhận yêu cầu gửi từ cổng `N` của Client:",
+    "options": [
+      "FTP Active: Server dùng cổng 21 truyền dữ liệu · FTP Passive: Server dùng cổng 20",
+      "FTP Active: Server dùng cổng TCP 20 mở kênh truyền dữ liệu về Client · FTP Passive: Client mở cổng N+1 chủ động kết nối tới cổng động của Server",
+      "Cả Active và Passive đều dùng UDP cổng 69",
+      "FTP Active: Client mở cổng 20 · FTP Passive: Server mở cổng 21"
+    ],
+    "answer": 1,
+    "explanation": "FTP dùng **TCP/21** cho kênh chỉ thị (Control) và **TCP/20** cho kênh dữ liệu ở chế độ **Active** (Server chủ động gọi ngược từ port 20). Ở chế độ **Passive**, Client mở cổng `N+1` chủ động kết nối ra Server nên vượt NAT/Firewall dễ dàng! *(Lưu ý: 1 câu đề cũ trên Studocu ghi nhầm FTP Active truyền data bằng cổng 21 là SAI — chuẩn RFC 959 là cổng 20!)*"
+  },
+  {
+    "id": "c4-53",
+    "chapter": 4,
+    "topic": "Phân loại TCP vs UDP",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Nhóm dịch vụ tầng Application nào sau đây chạy hoàn toàn trên nền **TCP**, và nhóm nào chạy trên nền **UDP**?",
+    "options": [
+      "TCP: DHCP, SNMP, TFTP · UDP: HTTP, FTP, SMTP",
+      "TCP: HTTP, FTP, SMTP · UDP: DHCP, SNMP, TFTP",
+      "TCP: TFTP, DNS truy vấn, VoIP · UDP: HTTPS, SSH, Telnet",
+      "TCP: SNMP, DHCP, SMTP · UDP: HTTP, FTP, POP3"
+    ],
+    "answer": 1,
+    "explanation": "**TCP** (cần tin cậy tuyệt đối): **HTTP (80), HTTPS (443), FTP (21/20), SMTP (25), POP3 (110), IMAP (143), SSH (22), Telnet (23)**. **UDP** (nhẹ, nhanh): **DHCP (67/68), SNMP (161/162), TFTP (69), VoIP, Video stream, DNS truy vấn thường (53)**."
   },
   {
     "id": "c5-01",
@@ -3320,111 +4595,6 @@ window.MMT_QUESTIONS = [
     "explanation": "GPO nhánh User chỉ áp dụng khi đối tượng **User** nằm trong phạm vi OU được gắn GPO (trừ khi bật Loopback Processing). Đồng thời phải di chuyển User/Computer ra khỏi container mặc định `Users`/`Computers` vào các **OU** tự tạo."
   },
   {
-    "id": "c1-41",
-    "chapter": 1,
-    "topic": "Môi trường truyền dẫn",
-    "tag": "Lý thuyết",
-    "prompt": "Khi bấm cáp chéo (Crossover: một đầu T568A, một đầu T568B) trên chuẩn Ethernet 10/100 Mbps, hai cặp chân tín hiệu nào bị hoán đổi vị trí cho nhau?",
-    "options": [
-      "Tất cả 8 sợi đều đảo ngược từ 1 sang 8",
-      "Cặp 4–5 và cặp 7–8",
-      "Cặp 1–8 và cặp 2–7",
-      "Cặp 1–2 (Truyền) và cặp 3–6 (Nhận)"
-    ],
-    "answer": 3,
-    "explanation": "Trong Ethernet 100BASE-TX, chân 1–2 dùng để phát (TX) và chân 3–6 dùng để thu (RX). Bấm chéo T568A–T568B hoán đổi đúng cặp 1–2 sang 3–6 để 2 thiết bị cùng loại giao tiếp được."
-  },
-  {
-    "id": "c1-42",
-    "chapter": 1,
-    "topic": "Truyền thông mạng",
-    "tag": "Lý thuyết",
-    "prompt": "Chế độ truyền dẫn Full-Duplex (song công toàn phần) khác với Half-Duplex (bán song công) ở điểm nào?",
-    "options": [
-      "Full-Duplex cho phép gửi và nhận dữ liệu ĐỒNG THỜI trên cùng một liên kết; Half-Duplex tại một thời điểm chỉ gửi HOẶC nhận",
-      "Full-Duplex bắt buộc dùng giao thức CSMA/CD",
-      "Half-Duplex nhanh gấp đôi Full-Duplex",
-      "Full-Duplex chỉ chạy trên Hub, Half-Duplex chỉ chạy trên Switch"
-    ],
-    "answer": 0,
-    "explanation": "Full-Duplex gửi và nhận đồng thời nên gấp đôi hiệu suất truyền và triệt tiêu va chạm; Half-Duplex (Hub) chia sẻ đường truyền nên cần CSMA/CD."
-  },
-  {
-    "id": "c2-52",
-    "chapter": 2,
-    "topic": "Địa chỉ đặc biệt",
-    "tag": "Lý thuyết",
-    "prompt": "Sự khác biệt giữa Limited Broadcast (`255.255.255.255`) và Directed Broadcast (ví dụ `192.168.10.255/24`) là gì?",
-    "options": [
-      "Hai địa chỉ hoàn toàn giống nhau",
-      "Limited Broadcast đi xuyên qua mọi Router trên Internet",
-      "Limited Broadcast chỉ gửi tới mọi thiết bị trong mạng LAN nội bộ hiện tại (Router luôn chặn); Directed Broadcast nhắm tới toàn bộ host của một mạng đích cụ thể",
-      "Directed Broadcast dùng để kiểm tra card mạng cục bộ như 127.0.0.1"
-    ],
-    "answer": 2,
-    "explanation": "`255.255.255.255` là Limited Broadcast (hay dùng bởi DHCPDISCOVER), không bao giờ đi qua Router. Directed Broadcast (VD `.255` của `/24`) hướng tới tất cả host của mạng đích cụ thể."
-  },
-  {
-    "id": "c3-51",
-    "chapter": 3,
-    "topic": "STP / RSTP",
-    "tag": "Lệnh CLI",
-    "prompt": "Khi cấu hình dự phòng Root Bridge bằng lệnh `spanning-tree vlan 10 root secondary` trên Switch Cisco, Switch sẽ tự động gán giá trị Priority (chưa cộng VLAN ID) bằng bao nhiêu?",
-    "options": [
-      "28672",
-      "32768",
-      "24576",
-      "4096"
-    ],
-    "answer": 0,
-    "explanation": "`root secondary` đặt Priority cố định = 28672 (nhỏ hơn mặc định 32768 đúng 1 bước 4096) để tự động lên làm Root Bridge nếu Root Primary (thường 24576 hoặc thấp hơn) gặp sự cố."
-  },
-  {
-    "id": "c3-52",
-    "chapter": 3,
-    "topic": "OSPFv2",
-    "tag": "Lệnh CLI",
-    "prompt": "Điểm khác biệt về cách cấu hình xác thực MD5 giữa giao thức RIPv2 và giao thức OSPFv2 trên Router Cisco là gì?",
-    "options": [
-      "RIPv2 tự động bật MD5 mặc định",
-      "Cả hai đều không hỗ trợ xác thực MD5",
-      "RIPv2 cấu hình qua `key chain` rồi gắn lên cổng; OSPFv2 cấu hình trực tiếp khóa trên cổng bằng lệnh `ip ospf message-digest-key <id> md5 <pass>`",
-      "OSPFv2 chỉ hỗ trợ xác thực ở chế độ User EXEC"
-    ],
-    "answer": 2,
-    "explanation": "Slide Chương 3 nhấn mạnh: RIPv2 dùng đối tượng `key chain` toàn cục rồi gọi `ip rip authentication key-chain`; OSPFv2 khai báo trực tiếp `ip ospf message-digest-key` và `ip ospf authentication message-digest` trên cổng."
-  },
-  {
-    "id": "c4-41",
-    "chapter": 4,
-    "topic": "DHCP",
-    "tag": "Lý thuyết",
-    "prompt": "Trên Windows Server DHCP, thời hạn thuê địa chỉ IP (Lease Duration) mặc định cho một Scope mạng có dây thông thường là bao lâu?",
-    "options": [
-      "30 ngày",
-      "8 ngày",
-      "1 giờ",
-      "24 giờ"
-    ],
-    "answer": 1,
-    "explanation": "Mặc định Scope trên Windows Server DHCP có Lease Time là 8 ngày (có thể giảm xuống vài giờ cho mạng Wi-Fi công cộng có nhiều khách vãng lai)."
-  },
-  {
-    "id": "c4-42",
-    "chapter": 4,
-    "topic": "Web HTTP/HTTPS",
-    "tag": "Lý thuyết",
-    "prompt": "Mã trạng thái HTTP `304 Not Modified` mang ý nghĩa gì trong quá trình duyệt Web?",
-    "options": [
-      "Máy chủ bị lỗi quá tải",
-      "Client chưa đăng nhập",
-      "Tài nguyên trên Server không thay đổi so với bản lưu tạm, trình duyệt có thể tái sử dụng ngay dữ liệu trong bộ nhớ đệm (Cache) mà không cần tải lại",
-      "Trang web bị xóa vĩnh viễn"
-    ],
-    "answer": 2,
-    "explanation": "304 Not Modified giúp tiết kiệm đáng kể băng thông và tăng tốc độ tải trang bằng cách xác nhận bản Cache trên trình duyệt vẫn còn mới."
-  },
-  {
     "id": "c5-41",
     "chapter": 5,
     "topic": "Workgroup vs Domain",
@@ -3455,214 +4625,164 @@ window.MMT_QUESTIONS = [
     "explanation": "Nếu Forest có nhiều Domain và không phải tất cả DC đều là GC, đặt Infrastructure Master chung với GC sẽ làm vô hiệu hóa tiến trình quét cập nhật tham chiếu đối tượng giữa các Domain."
   },
   {
-    "id": "c2-53",
-    "chapter": 2,
-    "topic": "IPv6 Cấu trúc",
-    "tag": "Lý thuyết",
-    "prompt": "Địa chỉ IPv6 có độ dài bao nhiêu bit và được biểu diễn như thế nào?",
+    "id": "c5-43",
+    "chapter": 5,
+    "topic": "Kiến trúc Logic vs Vật lý AD",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Trong Active Directory, thành phần nào sau đây **KHÔNG thuộc kiến trúc Logic** mà thuộc **kiến trúc Vật lý**?",
     "options": [
-      "48 bit, gồm 6 nhóm Hex",
-      "128 bit, gồm 4 nhóm thập phân ngăn cách bằng dấu chấm",
-      "64 bit, gồm 4 nhóm thập phân",
-      "128 bit, gồm 8 nhóm × 4 chữ số thập lục phân (Hex) ngăn cách bằng dấu hai chấm (:)"
-    ],
-    "answer": 3,
-    "explanation": "IPv6 dài 128 bit (2¹²⁸ ≈ 3.4×10³⁸ địa chỉ), chia thành 8 nhóm 16-bit (mỗi nhóm 4 ký tự Hex)."
-  },
-  {
-    "id": "c2-54",
-    "chapter": 2,
-    "topic": "IPv6 Cấu trúc",
-    "tag": "Lý thuyết",
-    "prompt": "Điểm khác biệt nổi bật giữa IPv6 và IPv4 về cách truyền thông quảng bá và chuyển dịch địa chỉ là gì?",
-    "options": [
-      "IPv6 không hỗ trợ địa chỉ Unicast",
-      "IPv6 vẫn bắt buộc dùng NAT và Broadcast như IPv4",
-      "IPv6 không còn địa chỉ Broadcast (thay bằng Multicast/Anycast) và không cần dùng NAT nhờ không gian địa chỉ khổng lồ",
-      "IPv6 có kích thước Header thay đổi phức tạp hơn IPv4"
+      "Organizational Unit (OU) và Object",
+      "Domain và Domain Tree",
+      "Domain Controller (DC) và Site",
+      "Forest và Domain"
     ],
     "answer": 2,
-    "explanation": "IPv6 bỏ hoàn toàn Broadcast (dùng Multicast thay thế), loại bỏ nhu cầu NAT và dùng Header cố định 40 byte tối ưu xử lý ở Router."
+    "explanation": "Phân biệt dứt khoát 2 nhóm hay ra thi: **Kiến trúc Logic** = `Object, OU, Domain, Domain Tree, Forest`; **Kiến trúc Vật lý** = **`Domain Controller (DC)`** và **`Site`**!"
   },
   {
-    "id": "c2-55",
-    "chapter": 2,
-    "topic": "IPv6 Cấu trúc",
-    "tag": "Lý thuyết",
-    "prompt": "Trong một địa chỉ IPv6 Global Unicast chuẩn (/64), 128 bit thường được phân chia thành những phần nào?",
+    "id": "c5-44",
+    "chapter": 5,
+    "topic": "OU & AD DS",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Trong Active Directory, **Organizational Unit (OU)** có thể chứa gì, và dịch vụ nào đảm nhiệm việc lưu trữ toàn bộ thông tin đối tượng trong Domain?",
     "options": [
-      "96 bit Prefix + 32 bit MAC",
-      "32 bit Network + 96 bit Host",
-      "48 bit Global Routing Prefix + 16 bit Subnet ID + 64 bit Interface ID",
-      "64 bit Global Routing Prefix + 64 bit Subnet ID"
-    ],
-    "answer": 2,
-    "explanation": "Cấu trúc kinh điển của IPv6 Global Unicast: 48 bit Global Routing Prefix + 16 bit Subnet ID (= 64 bit Network Prefix) + 64 bit Interface ID."
-  },
-  {
-    "id": "c2-56",
-    "chapter": 2,
-    "topic": "IPv6 Rút gọn",
-    "tag": "Tính toán",
-    "prompt": "Dạng rút gọn đúng chuẩn nhất của địa chỉ IPv6 `2001:0db8:0000:0000:0000:ff00:0042:8329` là gì?",
-    "options": [
-      "2001:db8::ff:42:8329",
-      "2001:0db8::ff00:42:8329",
-      "2001:db8::ff00:42:8329",
-      "2001:db8:0::ff00:42:8329"
-    ],
-    "answer": 2,
-    "explanation": "Bỏ 0 đầu mỗi nhóm (0db8→db8, 0042→42; GIỮ nguyên 00 ở cuối ff00!) và thay 3 nhóm 0000 liên tiếp bằng :: → 2001:db8::ff00:42:8329."
-  },
-  {
-    "id": "c2-57",
-    "chapter": 2,
-    "topic": "IPv6 Rút gọn",
-    "tag": "Tính toán",
-    "prompt": "Rút gọn địa chỉ IPv6 `fe80:0000:0000:0000:020c:29ff:fe1a:00b0` thành dạng ngắn gọn nhất:",
-    "options": [
-      "fe80:0::20c:29ff:fe1a:b0",
-      "fe8::20c:29ff:fe1a:b",
-      "fe80::20c:29ff:fe1a:b0",
-      "fe80::2c:29ff:fe1a:b0"
-    ],
-    "answer": 2,
-    "explanation": "Chỉ bỏ số 0 ĐỨNG ĐẦU mỗi nhóm: 020c→20c (giữ 0 giữa), 00b0→b0 (giữ 0 cuối), fe80 giữ nguyên 0 cuối; 3 nhóm 0000 thành :: → fe80::20c:29ff:fe1a:b0."
-  },
-  {
-    "id": "c2-58",
-    "chapter": 2,
-    "topic": "IPv6 Rút gọn",
-    "tag": "Tình huống",
-    "prompt": "Vì sao cách viết IPv6 `2001:db8::1::5` là KHÔNG HỢP LỆ?",
-    "options": [
-      "Vì ký hiệu :: chỉ được phép xuất hiện TỐI ĐA 1 LẦN trong một địa chỉ IPv6 (xuất hiện 2 lần sẽ không biết mỗi chỗ có bao nhiêu nhóm 0)",
-      "Vì thiếu prefix /64",
-      "Vì thiếu số 0 đứng đầu",
-      "Vì IPv6 không cho phép chữ cái d và b"
-    ],
-    "answer": 0,
-    "explanation": "Nếu có 2 dấu :: sẽ không thể khôi phục chính xác số lượng nhóm 0000 bị rút gọn ở từng vị trí, nên chuẩn cấm tuyệt đối dùng :: quá 1 lần."
-  },
-  {
-    "id": "c2-59",
-    "chapter": 2,
-    "topic": "IPv6 Rút gọn",
-    "tag": "Tính toán",
-    "prompt": "Dạng đầy đủ (khai triển 8 nhóm) của địa chỉ IPv6 `2001:db8:0:a00::1` là gì?",
-    "options": [
-      "2001:0db8:0000:a000:0000:0000:0000:0001",
-      "2001:0db8:0000:000a:0000:0000:0000:0001",
-      "2001:0db8:0000:0a00:0000:0000:0000:0001",
-      "2001:0db8:0000:0a00:0000:0000:0001"
-    ],
-    "answer": 2,
-    "explanation": "Địa chỉ có sẵn 5 nhóm (2001, db8, 0, a00, 1) → dấu :: đại diện cho 8 − 5 = 3 nhóm 0000; nhóm a00 bù 0 vào bên trái thành 0a00."
-  },
-  {
-    "id": "c2-60",
-    "chapter": 2,
-    "topic": "IPv6 EUI-64",
-    "tag": "Tính toán",
-    "prompt": "Áp dụng thuật toán EUI-64 cho địa chỉ MAC `00:1A:2B:3C:4D:5E`, phần Interface ID 64-bit thu được là gì?",
-    "options": [
-      "021a:2bfe:ff3c:4d5e",
-      "001a:2bff:fe3c:4d5e",
-      "21a:2bff:fe3c:4d5e (021a:2bff:fe3c:4d5e)",
-      "011a:2bff:fe3c:4d5e"
-    ],
-    "answer": 2,
-    "explanation": "B1: Tách đôi & chèn FFFE → 001A:2BFF:FE3C:4D5E. B2: Đảo bit thứ 7 (trọng số 2) của byte đầu 00₁₆ (0000 0000₂ → 0000 0010₂ = 02₁₆) → 021a:2bff:fe3c:4d5e = 21a:2bff:fe3c:4d5e."
-  },
-  {
-    "id": "c2-61",
-    "chapter": 2,
-    "topic": "IPv6 EUI-64",
-    "tag": "Tính toán",
-    "prompt": "Cho địa chỉ MAC `5C:26:0A:11:22:33`. Sau khi chèn FFFE và đảo bit thứ 7 (U/L) theo EUI-64, byte đầu tiên `5C` sẽ biến đổi thành giá trị Hex nào?",
-    "options": [
-      "5A",
-      "7C",
-      "5D",
-      "5E"
-    ],
-    "answer": 3,
-    "explanation": "C₁₆ = 1100₂; bit thứ 7 (trọng số 2 từ phải sang) đang là 0 → đảo thành 1 → 1110₂ = E₁₆ ⇒ 5C → 5E (Mẹo: 5C XOR 02 = 5E)."
-  },
-  {
-    "id": "c2-62",
-    "chapter": 2,
-    "topic": "IPv6 EUI-64",
-    "tag": "Tính toán",
-    "prompt": "Cho địa chỉ MAC `AA:BB:CC:11:22:33`. Kết quả Interface ID 64-bit tạo bởi EUI-64 là gì?",
-    "options": [
-      "acbb:ccff:fe11:2233",
-      "aabb:ccff:fe11:2233",
-      "abbb:ccff:fe11:2233",
-      "a8bb:ccff:fe11:2233"
-    ],
-    "answer": 3,
-    "explanation": "Byte đầu AA₁₆ có chữ số thứ hai là A = 1010₂ (bit trọng số 2 đang là 1) → đảo thành 0 → 1000₂ = 8 ⇒ AA → A8. Kết quả: a8bb:ccff:fe11:2233."
-  },
-  {
-    "id": "c2-63",
-    "chapter": 2,
-    "topic": "Phân loại IPv6",
-    "tag": "Lý thuyết",
-    "prompt": "Ghép đúng prefix IPv6 tương ứng với 3 loại địa chỉ: Global Unicast, Link-Local và Unique Local (ULA):",
-    "options": [
-      "Global: FC00::/7 · Link-Local: ::1/128 · ULA: FE80::/10",
-      "Global: FF00::/8 · Link-Local: FE80::/10 · ULA: 2000::/3",
-      "Global: 2000::/3 · Link-Local: FE80::/10 · ULA: FC00::/7",
-      "Global: FE80::/10 · Link-Local: 2000::/3 · ULA: FC00::/7"
-    ],
-    "answer": 2,
-    "explanation": "Global Unicast (Public): 2000::/3; Link-Local (nội bộ liên kết, không qua Router): FE80::/10; Unique Local (Private): FC00::/7."
-  },
-  {
-    "id": "c2-64",
-    "chapter": 2,
-    "topic": "Phân loại IPv6",
-    "tag": "Lý thuyết",
-    "prompt": "Trong IPv6, địa chỉ Loopback (tương đương 127.0.0.1), tiền tố Multicast và loại địa chỉ gửi tới nút gần nhất lần lượt là gì?",
-    "options": [
-      "::1/128 · FF00::/8 · Anycast",
-      "::1/128 · FC00::/7 · Unicast",
-      "::/128 · FE80::/10 · Broadcast",
-      "2001::1 · 224::/4 · Multicast"
-    ],
-    "answer": 0,
-    "explanation": "::1/128 là Loopback; FF00::/8 là Multicast; Anycast gán 1 IP cho nhiều nút để gói tin tự động đến nút gần nhất (như DNS Root Server)."
-  },
-  {
-    "id": "c4-43",
-    "chapter": 4,
-    "topic": "DNS",
-    "tag": "Lý thuyết",
-    "prompt": "Bản ghi DNS nào dùng để ánh xạ tên miền sang địa chỉ IPv6 (128-bit)?",
-    "options": [
-      "PTR",
-      "AAAA",
-      "A",
-      "CNAME"
+      "OU chứa Forest và Domain · Dịch vụ: AD FS",
+      "OU chứa các Objects (User, Group, Computer, OU con) · Dịch vụ: Active Directory Domain Services (AD DS)",
+      "OU chỉ chứa Domain Controller · Dịch vụ: AD RMS",
+      "OU chứa Domain Tree · Dịch vụ: AD LDS"
     ],
     "answer": 1,
-    "explanation": "Bản ghi `A` trỏ tên miền sang IPv4 (32-bit); `AAAA` (Quad-A) trỏ tên miền sang IPv6 (128-bit = 4 × 32 bit)."
+    "explanation": "**OU** nằm bên trong Domain dùng chứa **Objects** (User, Computer, Group, Printer, OU con) để tổ chức, ủy quyền và gắn GPO. Dịch vụ lưu trữ thông tin đối tượng cốt lõi là **AD DS (Active Directory Domain Services)**."
   },
   {
-    "id": "c4-44",
-    "chapter": 4,
-    "topic": "DNS",
-    "tag": "Lý thuyết",
-    "prompt": "Hai giao thức mã hóa truy vấn DNS là **DoT (DNS over TLS)** và **DoH (DNS over HTTPS)** lần lượt sử dụng cổng TCP mặc định nào?",
+    "id": "c5-45",
+    "chapter": 5,
+    "topic": "Roaming Profile",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Để cấu hình **Roaming Profile** cho các user lưu tập trung trên máy chủ `DC1` trong thư mục đã chia sẻ tên `Homedir`, đường dẫn khai báo chuẩn là gì?",
     "options": [
-      "UDP 67 và UDP 68",
-      "TCP 53 và UDP 53",
-      "TCP 853 và TCP 443",
-      "TCP 22 và TCP 80"
+      "\\\\DC1\\Homedir\\User",
+      "\\\\DC1\\Homedir\\%User%",
+      "\\\\DC1\\Homedir\\%Username%",
+      "\\\\DC1\\Homedir\\Username"
     ],
     "answer": 2,
-    "explanation": "DoT bọc truy vấn DNS trong kết nối TLS trên cổng TCP 853; DoH gửi truy vấn DNS qua HTTPS chuẩn trên cổng TCP 443 để chống nghe lén và chặn lọc."
+    "explanation": "Biến môi trường chuẩn của Windows để tự động thay bằng tên đăng nhập của từng người dùng là **`%Username%`** ⇒ đường dẫn chuẩn: **`\\\\DC1\\Homedir\\%Username%`**."
+  },
+  {
+    "id": "c5-46",
+    "chapter": 5,
+    "topic": "User Profile",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Trong hệ điều hành Windows, **User Profile** là gì?",
+    "options": [
+      "Là thư mục chứa toàn bộ file cài đặt hệ điều hành Windows",
+      "Là nơi lưu tất cả thông tin cấu hình & dữ liệu môi trường gắn với từng user (Desktop, Start Menu, Documents, thiết lập cá nhân…)",
+      "Là thư mục dùng chung mà mọi user khác đều tự động có quyền đọc/xóa",
+      "Là mật khẩu mã hóa lưu trong BIOS máy tính"
+    ],
+    "answer": 1,
+    "explanation": "**User Profile** (`C:\\Users\\<Username>`) lưu toàn bộ thiết lập môi trường cá nhân của người dùng (Desktop, Start Menu, Documents, AppData…), giúp tách biệt không gian làm việc giữa các tài khoản."
+  },
+  {
+    "id": "c5-47",
+    "chapter": 5,
+    "topic": "Share ẩn ($)",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Để **chia sẻ ẩn (Hidden Share)** thư mục `Data` trên máy `PC01` (không hiển thị khi duyệt mạng), ta đặt tên chia sẻ và truy cập bằng lệnh UNC nào?",
+    "options": [
+      "Thêm chữ & vào sau tên chia sẻ · truy cập bằng \\\\Data&",
+      "Thêm chữ $ vào trước tên chia sẻ · truy cập bằng \\\\PC01\\$Data",
+      "Thêm dấu $ vào SAU tên chia sẻ (Data$) · truy cập bằng \\\\PC01\\Data$",
+      "Chỉ cần gõ \\\\Data$ mà không cần tên máy PC01"
+    ],
+    "answer": 2,
+    "explanation": "Chuẩn SMB Windows: đặt dấu **`$`** ở **CUỐI tên chia sẻ** (`Data$`) để ẩn khỏi danh sách duyệt mạng, và truy cập trực tiếp bằng đường dẫn đầy đủ **`\\\\PC01\\Data$`**! *(Lưu ý: đề cũ trên Studocu Q192 & Q201 bị lệch key chọn `\\\\Data$` và chữ `&` là SAI hoàn toàn!)*"
+  },
+  {
+    "id": "c5-48",
+    "chapter": 5,
+    "topic": "Truy cập Share Name",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Máy **`PC01`** chia sẻ thư mục gốc tên `Shared` nhưng đặt **Share Name (tên chia sẻ)** là **`Shared_PC01`**. Máy khác trong LAN truy cập trực tiếp thư mục này bằng đường dẫn UNC nào?",
+    "options": [
+      "\\\\PC01\\Shared",
+      "\\\\PC01\\Shared_PC01",
+      "\\\\PC01/SharedShared_PC01",
+      "\\\\PC01"
+    ],
+    "answer": 1,
+    "explanation": "Khi truy cập qua mạng SMB, Windows dùng **Tên chia sẻ (Share Name)** chứ không dùng tên thư mục cục bộ trên ổ đĩa, và dùng dấu gạch chéo ngược `\\` ⇒ **`\\\\PC01\\Shared_PC01`**."
+  },
+  {
+    "id": "c5-49",
+    "chapter": 5,
+    "topic": "Quyền Share",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "**3 mức quyền** trên thư mục chia sẻ (**Share Permissions**) của Windows là gì, và quyền **`Change`** KHÔNG được phép làm hành động nào?",
+    "options": [
+      "Full Control, Read, Write · Change không được tạo file",
+      "Full Control, Change, Read · Change KHÔNG được đổi phân quyền hoặc gán/rút quyền sở hữu (Take Ownership)",
+      "Read, Write, Execute · Change không được xóa file",
+      "Modify, Read, List · Change không được sửa nội dung file"
+    ],
+    "answer": 1,
+    "explanation": "Share Permissions chỉ có đúng **3 mức: `Read`, `Change`, `Full Control`**. Quyền `Change` cho phép đọc, tạo, sửa, xóa file/thư mục nhưng **KHÔNG được thay đổi quyền (Permissions) hay chiếm quyền sở hữu (Take Ownership)** — chỉ `Full Control` mới có!"
+  },
+  {
+    "id": "c5-50",
+    "chapter": 5,
+    "topic": "NTFS Basic vs Special",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Trong phân quyền **NTFS**, quyền nào thuộc **Quyền cơ bản (Basic Permissions)** và quyền nào thuộc **Quyền đặc biệt (Special Permissions)**?",
+    "options": [
+      "Cơ bản: Take Ownership · Đặc biệt: Modify",
+      "Cơ bản: Modify · Đặc biệt: Take Ownership (chiếm quyền sở hữu)",
+      "Cơ bản: Synchronize · Đặc biệt: Read",
+      "Cơ bản: Delete Subfolders · Đặc biệt: Full Control"
+    ],
+    "answer": 1,
+    "explanation": "**Quyền cơ bản NTFS (Basic):** `Full Control, Modify, Read & Execute, List Folder Contents, Read, Write`. **Quyền đặc biệt (Special):** `Take Ownership, Change Permissions, Delete, Synchronize...`"
+  },
+  {
+    "id": "c5-51",
+    "chapter": 5,
+    "topic": "Copy vs Move NTFS",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Thư mục `C:\\DATA` có quyền NTFS là **`Read & Execute`** được **COPY** sang `D:\\SAVE` (có quyền NTFS là **`Write`**). Sau khi copy xong, thư mục `DATA` trong `D:\\SAVE` có quyền NTFS gì?",
+    "options": [
+      "Giữ nguyên Read & Execute",
+      "Mang quyền của thư mục đích là Write",
+      "Cộng dồn thành Read, Write và Execute",
+      "Tự động thành Full Control"
+    ],
+    "answer": 1,
+    "explanation": "Quy tắc vàng NTFS: Khi **COPY** (dù cùng ổ hay khác ổ `C: → D:`) hoặc **MOVE khác ổ**, hệ điều hành tạo đối tượng mới tại nơi đến nên **kế thừa quyền của thư mục đích (`Write`)**!"
+  },
+  {
+    "id": "c5-52",
+    "chapter": 5,
+    "topic": "Copy vs Move NTFS",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Thư mục `D:\\DATA` có quyền NTFS là **`Read & Execute`** được **DI CHUYỂN (MOVE)** sang `D:\\SAVE` (cùng phân vùng NTFS `D:`, có quyền **`Write`**). Sau khi di chuyển xong, `DATA` có quyền NTFS gì?",
+    "options": [
+      "Đổi thành quyền đích là Write",
+      "Giữ nguyên quyền cũ là Read & Execute",
+      "Bị xóa sạch mọi quyền",
+      "Tự động cộng dồn thành Full Control"
+    ],
+    "answer": 1,
+    "explanation": "**CHỈ CÓ MOVE (di chuyển) TRONG CÙNG MỘT PHÂN VÙNG NTFS** mới **GIỮ NGUYÊN** quyền đã thiết lập (`Read & Execute`) vì Windows chỉ đổi con trỏ vị trí trong bảng MFT chứ không tạo đối tượng mới! *(Nhớ: Copy cùng ổ, Copy khác ổ, Move khác ổ đều kế thừa quyền đích!)*"
   },
   {
     "id": "c6-01",
@@ -4353,5 +5473,133 @@ window.MMT_QUESTIONS = [
     ],
     "answer": 2,
     "explanation": "4 bước Incident Response chuẩn (theo NIST/slide Chương 6): Chuẩn bị → Phát hiện & phân tích → Ngăn chặn, loại bỏ & khôi phục → Hoạt động sau sự cố (Lessons Learned)."
+  },
+  {
+    "id": "c6-47",
+    "chapter": 6,
+    "topic": "Giám sát SNMP",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Trong hệ thống giám sát mạng, giao thức nào truyền thông tin giám sát giữa **Manager và Agent**, và hệ thống này theo dõi **2 nhóm thông tin** chính nào?",
+    "options": [
+      "ICMP · Nguồn điện và mật khẩu user",
+      "SNMP (UDP 161/162) · Lưu lượng mạng và Thông tin/trạng thái thiết bị",
+      "HTTP · Chỉ ghi hình màn hình người dùng",
+      "SMTP · Chỉ theo dõi nhiệt độ phòng máy"
+    ],
+    "answer": 1,
+    "explanation": "**SNMP (Simple Network Management Protocol)** chạy giữa **SNMP Manager** và **SNMP Agent** (cài trên Router/Switch/Server) để giám sát **lưu lượng mạng** và **thông tin trạng thái thiết bị** (CPU, RAM, trạng thái cổng)."
+  },
+  {
+    "id": "c6-48",
+    "chapter": 6,
+    "topic": "Tấn công Thụ động vs Chủ động",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Hành vi nào sau đây thuộc dạng **tấn công thụ động (Passive Attack)**, và tấn công thụ động đánh trực tiếp vào nguyên tắc cốt lõi nào của **CIA**?",
+    "options": [
+      "DoS/DDoS · Đánh vào tính Sẵn sàng",
+      "Scan port / Nghe lén lưu lượng · Đánh vào tính Bí mật (Confidentiality)",
+      "Mã hóa dữ liệu Ransomware · Đánh vào tính Toàn vẹn",
+      "Bẻ mật khẩu chiếm quyền · Đánh vào tính Sẵn sàng"
+    ],
+    "answer": 1,
+    "explanation": "**Tấn công thụ động (Passive)** như nghe lén (sniffing), phân tích lưu lượng, quét cổng (**Scan port**) không sửa đổi hay phá hủy dữ liệu mà âm thầm thu thập thông tin → vi phạm **Tính bí mật (Confidentiality)**."
+  },
+  {
+    "id": "c6-49",
+    "chapter": 6,
+    "topic": "Tấn công DoS",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Tấn công **DoS (Denial of Service)** thuộc loại tấn công chủ động (Active Attack). Đặc điểm nào sau đây **KHÔNG** phải là mô tả của tấn công DoS?",
+    "options": [
+      "Chiếm dụng băng thông đường truyền mạng",
+      "Chiếm dụng cạn kiệt tài nguyên (CPU, RAM, hàng đợi kết nối) của Server",
+      "Làm người dùng hợp pháp không thể truy xuất được vào Server",
+      "Trực tiếp xóa dữ liệu lưu trữ trên ổ cứng của Server"
+    ],
+    "answer": 3,
+    "explanation": "Mục tiêu của **DoS/DDoS** là đánh sập **tính Sẵn sàng (Availability)** bằng cách làm cạn băng thông/tài nguyên khiến người dùng hợp lệ không truy cập được — DoS **không trực tiếp xóa dữ liệu** trên Server."
+  },
+  {
+    "id": "c6-50",
+    "chapter": 6,
+    "topic": "Mã hóa & CIA",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Phương pháp **mã hóa dữ liệu (Encryption)** đảm bảo trực tiếp nguyên tắc nào của CIA, và khác biệt cốt lõi giữa **mã hóa đối xứng** và **bất đối xứng** là gì?",
+    "options": [
+      "Đảm bảo Sẵn sàng · Đối xứng dùng 2 khóa, bất đối xứng dùng 1 khóa",
+      "Đảm bảo Bí mật (Confidentiality) · Đối xứng dùng chung 1 khóa bí mật; bất đối xứng dùng cặp khóa Công khai (Public) & Riêng tư (Private)",
+      "Đảm bảo Chống chối bỏ · Cả hai đều không cần khóa",
+      "Đảm bảo Toàn vẹn · Đối xứng chỉ dùng cho Email"
+    ],
+    "answer": 1,
+    "explanation": "**Mã hóa** chuyển bản rõ thành bản mã giúp bảo vệ **Tính bí mật (Confidentiality)**: **Đối xứng** (AES) dùng chung 1 khóa bí mật để mã hóa & giải mã; **Bất đối xứng** (RSA/ECC) dùng cặp khóa Public Key & Private Key."
+  },
+  {
+    "id": "c6-51",
+    "chapter": 6,
+    "topic": "Bảo mật nhiều lớp",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Trong chiến lược **Bảo mật nhiều lớp (Defense in Depth)**, biện pháp nào thuộc lớp **Physical (Vật lý)** và biện pháp nào thuộc lớp **Application (Ứng dụng)**?",
+    "options": [
+      "Physical: Firewall · Application: Camera giám sát",
+      "Physical: Camera, khóa cửa, kiểm soát ra vào · Application: Antivirus, WAF",
+      "Physical: Mã hóa dữ liệu · Application: Cáp quang",
+      "Physical: Antivirus · Application: Firewall lọc gói"
+    ],
+    "answer": 1,
+    "explanation": "Phân lớp phòng thủ rõ ràng: **Physical** (Camera, khóa từ, tủ rack) → **Network** (Firewall, IDS/IPS, VLAN) → **Application** (Antivirus, WAF, vá lỗi phần mềm) → **Data** (Mã hóa, sao lưu)."
+  },
+  {
+    "id": "c6-52",
+    "chapter": 6,
+    "topic": "3 mục tiêu thời gian bảo mật",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Để đảm bảo một hệ thống CNTT an toàn, **3 mục tiêu quản trị thời gian** đúng của người quản trị bảo mật là gì?",
+    "options": [
+      "Giảm Time to compromise · Tăng Time to detect · Tăng Time to recover",
+      "Tăng Time to compromise (khó bị phá vỡ hơn) · Giảm Time to detect (phát hiện nhanh hơn) · Giảm Time to recover (khôi phục nhanh hơn)",
+      "Tăng cả 3 chỉ số thời gian trên",
+      "Giảm cả 3 chỉ số thời gian trên"
+    ],
+    "answer": 1,
+    "explanation": "Bất đẳng thức vàng của an toàn thông tin: hệ thống an toàn khi **`Time to Compromise > Time to Detect + Time to Recover`** → phải **Tăng** thời gian bị xâm nhập và **Giảm** thời gian phát hiện (MTTD) & khôi phục (MTTR)!"
+  },
+  {
+    "id": "c6-53",
+    "chapter": 6,
+    "topic": "3 trụ cột an toàn CNTT",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Để nâng cao hiệu quả giải pháp an toàn cho hệ thống CNTT, tổ chức cần tập trung đầu tư đồng bộ vào **3 trụ cột chính** nào?",
+    "options": [
+      "Phần cứng, Cáp mạng, Điện dự phòng",
+      "Con người (People), Quy trình (Process) và Công nghệ (Technology)",
+      "Chỉ mua Firewall đắt tiền, tăng ngân sách và thuê thêm nhân viên",
+      "Mật khẩu dài, VPN và đổi địa chỉ IP hằng ngày"
+    ],
+    "answer": 1,
+    "explanation": "An toàn thông tin không chỉ là mua công cụ: mọi hệ thống bảo mật bền vững (và SOC) đều dựa trên **3 trụ cột: Con người – Quy trình – Công nghệ**."
+  },
+  {
+    "id": "c6-54",
+    "chapter": 6,
+    "topic": "Phân loại lỗ hổng",
+    "tag": "Đề thi UTE",
+    "examHot": true,
+    "prompt": "Người quản trị để nguyên **cấu hình mặc định** của thiết bị mạng và **đặt mật khẩu đơn giản** (`admin/123456`) đã gây ra loại lỗ hổng nào?",
+    "options": [
+      "Lỗ hổng về mặt kỹ thuật phần cứng",
+      "Lỗ hổng về mặt quản trị hệ thống",
+      "Lỗ hổng của giao thức TCP/IP",
+      "Lỗ hổng vật lý đường truyền"
+    ],
+    "answer": 1,
+    "explanation": "Giữ cấu hình mặc định, không tắt dịch vụ thừa và đặt mật khẩu yếu là sai sót trong khâu vận hành → thuộc nhóm **lỗ hổng về mặt quản trị hệ thống**."
   }
 ];

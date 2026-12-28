@@ -3,41 +3,126 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tờ A4 Tổng Hợp Toàn Bộ Kiến Thức – Mạng Máy Tính Căn Bản (NEES330380 · 6 Chương)</title>
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+        document.documentElement.dataset.theme = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>Sổ Tay Tổng Hợp Tư Duy &amp; Ôn Nhanh 6 Chương – Mạng Máy Tính Căn Bản (NEES330380)</title>
   <style>
     :root {
-      --ink: #0f172a;
-      --muted: #334155;
-      --line: #cbd5e1;
-      --soft: #f8fafc;
-      --c1: #1d4ed8;
-      --c2: #0f766e;
-      --c3: #6d28d9;
-      --c4: #b45309;
-      --c5: #0369a1;
-      --c6: #be123c;
+      color-scheme: light dark;
+      --bg-l: #f1f5f9;
+      --bg-d: #0b1220;
+      --surface-l: #ffffff;
+      --surface-d: #111b2e;
+      --soft-l: #f8fafc;
+      --soft-d: #17233a;
+      --ink-l: #0f172a;
+      --ink-d: #e2e8f0;
+      --muted-l: #475569;
+      --muted-d: #94a3b8;
+      --line-l: #cbd5e1;
+      --line-d: #253451;
+      --code-bg-l: #eff6ff;
+      --code-bg-d: #172542;
+      --code-ink-l: #1d4ed8;
+      --code-ink-d: #93c5fd;
+
+      --bg: var(--bg-l);
+      --surface: var(--surface-l);
+      --soft: var(--soft-l);
+      --ink: var(--ink-l);
+      --muted: var(--muted-l);
+      --line: var(--line-l);
+      --code-bg: var(--code-bg-l);
+      --code-ink: var(--code-ink-l);
+
+      --c1: #2563eb;
+      --c2: #0d9488;
+      --c3: #7c3aed;
+      --c4: #d97706;
+      --c5: #0284c7;
+      --c6: #e11d48;
+      --accent: #f97316;
     }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: var(--bg-d);
+        --surface: var(--surface-d);
+        --soft: var(--soft-d);
+        --ink: var(--ink-d);
+        --muted: var(--muted-d);
+        --line: var(--line-d);
+        --code-bg: var(--code-bg-d);
+        --code-ink: var(--code-ink-d);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-l), var(--bg-d));
+        --surface: light-dark(var(--surface-l), var(--surface-d));
+        --soft: light-dark(var(--soft-l), var(--soft-d));
+        --ink: light-dark(var(--ink-l), var(--ink-d));
+        --muted: light-dark(var(--muted-l), var(--muted-d));
+        --line: light-dark(var(--line-l), var(--line-d));
+        --code-bg: light-dark(var(--code-bg-l), var(--code-bg-d));
+        --code-ink: light-dark(var(--code-ink-l), var(--code-ink-d));
+      }
+    }
+
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
 
     *, *::before, *::after { box-sizing: border-box; }
 
     body {
       margin: 0;
       font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.6;
+      background: var(--bg);
       color: var(--ink);
-      background: #1e293b;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
     }
 
-    /* Screen Toolbar (Hidden when printing) */
-    .toolbar {
+    code {
+      font-family: "Consolas", "Cascadia Code", ui-monospace, monospace;
+      font-size: 0.88em;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      padding: 0.12em 0.38em;
+      border-radius: 5px;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    /* Sticky Control Bar */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: #0f172a;
-      color: #f8fafc;
-      border-bottom: 1px solid #334155;
-      padding: 0.6rem 1rem;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 0.7rem 1rem;
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .topbar-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -45,623 +130,809 @@
       flex-wrap: wrap;
     }
 
-    .toolbar-left {
+    .brand-group {
       display: flex;
       align-items: center;
-      gap: 0.7rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
     }
 
-    .toolbar-title {
+    .page-title {
+      margin: 0;
+      font-size: 1.05rem;
       font-weight: 800;
-      font-size: 0.95rem;
-      color: #ffffff;
+      letter-spacing: -0.01em;
     }
 
-    .toolbar-sub {
-      font-size: 0.8rem;
-      color: #94a3b8;
+    .page-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
     }
 
-    .toolbar-actions {
+    .controls {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       flex-wrap: wrap;
     }
 
-    .tbtn {
+    .btn {
       appearance: none;
-      border: 1px solid #475569;
-      background: #1e293b;
-      color: #f8fafc;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
       font: inherit;
       font-size: 0.84rem;
       font-weight: 650;
-      padding: 0.42rem 0.85rem;
-      border-radius: 8px;
+      padding: 0.42rem 0.82rem;
+      border-radius: 9px;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
 
-    .tbtn:hover { background: #334155; border-color: #60a5fa; }
-    .tbtn-primary { background: #2563eb; border-color: #2563eb; color: #fff; }
-    .tbtn-primary:hover { background: #1d4ed8; }
+    .btn:hover { border-color: var(--c1); background: var(--soft); }
+    .btn:focus-visible, .chip:focus-visible, .rk:focus-visible {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 2px;
+    }
 
-    /* Sheets Container on Screen */
-    .sheets-wrap {
-      padding: 16px;
+    .btn-recall[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary {
+      background: var(--c1);
+      border-color: var(--c1);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #1d4ed8; color: #ffffff; }
+
+    .recall-meter {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+    }
+
+    /* Filter Chips */
+    .filter-bar {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 18px;
+      gap: 0.4rem;
       overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: thin;
     }
 
-    /* Exact A4 Landscape Sheet (297mm x 210mm) */
-    .a4-sheet {
-      width: 297mm;
-      height: 210mm;
-      background: #ffffff;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
-      border-radius: 4px;
-      padding: 4.5mm 5mm;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+    .chip {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--soft);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 650;
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .sheet-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1.5px solid #0f172a;
-      padding-bottom: 1.5mm;
-      margin-bottom: 2mm;
-      font-size: 7.4pt;
-      line-height: 1.1;
+    .chip[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink);
     }
 
-    .sheet-head strong {
-      font-size: 8.6pt;
-      letter-spacing: 0.02em;
-      color: #0f172a;
-    }
-
-    .sheet-pill {
-      background: #0f172a;
-      color: #ffffff;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 3px;
-      font-size: 7pt;
-    }
-
-    /* Proportional 3-column grid per side */
-    .grid-front {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 0.99fr 1.05fr 1.29fr;
-      gap: 2.5mm;
-      min-height: 0;
-    }
-
-    .grid-back {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1.02fr 1.02fr 1.18fr;
-      gap: 2.6mm;
-      min-height: 0;
-    }
-
-    .col {
-      border: 0.9px solid var(--line);
-      border-radius: 4px;
-      padding: 1.8mm 2.1mm;
+    /* Main Content Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.15rem 1rem 3rem;
       display: flex;
       flex-direction: column;
-      gap: 1.05mm;
-      background: #ffffff;
+      gap: 1.15rem;
+    }
+
+    /* Study Strategy Banner */
+    .study-banner {
+      background: linear-gradient(135deg, #0b1e3d, #1e3a8a);
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      border: 1px solid #1e40af;
+    }
+
+    .step-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+    }
+
+    .step-pill strong {
+      display: block;
+      color: #fb923c;
+      font-size: 0.86rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .step-pill p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      line-height: 1.48;
+    }
+
+    /* Module Cards (Native Details for Accessible Disclosure) */
+    .study-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
       overflow: hidden;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
     }
 
-    .ch-bar {
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 7.9pt;
-      padding: 1.1mm 2mm;
-      border-radius: 3px;
+    .study-card[hidden] { display: none; }
+
+    .study-card > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.85rem 1.1rem;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      letter-spacing: 0.01em;
-    }
-
-    .ch1 { background: var(--c1); }
-    .ch2 { background: var(--c2); }
-    .ch3 { background: var(--c3); }
-    .ch4 { background: var(--c4); }
-    .ch5 { background: var(--c5); }
-    .ch6 { background: var(--c6); }
-
-    .sec {
-      font-size: 6.32pt;
-      line-height: 1.21;
-    }
-
-    .sec-h {
-      font-size: 6.9pt;
+      gap: 0.65rem;
       font-weight: 800;
-      color: #0f172a;
-      border-bottom: 0.7px solid #cbd5e1;
-      margin: 0 0 0.7mm;
-      padding-bottom: 0.3mm;
-      text-transform: uppercase;
-      letter-spacing: 0.015em;
+      font-size: 1rem;
+      background: var(--soft);
+      border-bottom: 1px solid var(--line);
+      user-select: none;
     }
 
-    .c1-t { color: var(--c1); border-color: #bfdbfe; }
-    .c2-t { color: var(--c2); border-color: #99f6e4; }
-    .c3-t { color: var(--c3); border-color: #ddd6fe; }
-    .c4-t { color: var(--c4); border-color: #fde68a; }
-    .c5-t { color: var(--c5); border-color: #bae6fd; }
-    .c6-t { color: var(--c6); border-color: #fecdd3; }
+    .study-card > summary::-webkit-details-marker { display: none; }
 
-    p { margin: 0 0 0.65mm; }
-    ul { margin: 0; padding-left: 3.2mm; }
-    li { margin-bottom: 0.45mm; }
-
-    code {
-      font-family: Consolas, "Cascadia Code", monospace;
-      font-size: 6.1pt;
-      font-weight: 700;
-      background: #f1f5f9;
-      padding: 0 2px;
-      border-radius: 2px;
-      color: #0f172a;
+    .study-card > summary::before {
+      content: "▸";
+      font-size: 0.95rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
     }
 
-    .mini-tbl {
+    .study-card[open] > summary::before { transform: rotate(90deg); }
+
+    .ch-dot {
+      display: inline-grid;
+      place-items: center;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .c1-bg { background: var(--c1); }
+    .c2-bg { background: var(--c2); }
+    .c3-bg { background: var(--c3); }
+    .c4-bg { background: var(--c4); }
+    .c5-bg { background: var(--c5); }
+    .c6-bg { background: var(--c6); }
+    .hot-bg { background: var(--accent); }
+    .err-bg { background: #dc2626; }
+
+    .card-body {
+      padding: 1rem 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .sub-box {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.8rem 0.95rem;
+    }
+
+    .sub-box h3 {
+      margin: 0 0 0.45rem;
+      font-size: 0.93rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .sub-box ul, .sub-box ol {
+      margin: 0;
+      padding-left: 1.15rem;
+    }
+
+    .sub-box li { margin-bottom: 0.36rem; }
+    .sub-box li:last-child { margin-bottom: 0; }
+
+    /* Callouts */
+    .callout {
+      border-radius: 10px;
+      padding: 0.75rem 0.95rem;
+      border: 1px solid var(--line);
+      border-left-width: 4px;
+    }
+
+    .callout-rule {
+      background: color-mix(in srgb, var(--c1) 9%, var(--surface));
+      border-left-color: var(--c1);
+    }
+
+    .callout-trap {
+      background: color-mix(in srgb, var(--accent) 11%, var(--surface));
+      border-left-color: var(--accent);
+    }
+
+    .callout-fix {
+      background: color-mix(in srgb, #dc2626 9%, var(--surface));
+      border-left-color: #dc2626;
+    }
+
+    .callout strong.c-title {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Accessible Data Tables */
+    .table-wrap {
+      overflow-x: auto;
+      max-inline-size: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 6.05pt;
-      line-height: 1.18;
-      margin: 0.5mm 0 0.8mm;
+      font-size: 0.88rem;
+      background: var(--surface);
     }
 
-    .mini-tbl th, .mini-tbl td {
-      border: 0.6px solid #cbd5e1;
-      padding: 0.45mm 1mm;
+    th, td {
+      padding: 0.5rem 0.65rem;
+      border-bottom: 1px solid var(--line);
       text-align: left;
       vertical-align: top;
     }
 
-    .mini-tbl th {
-      background: #f1f5f9;
-      font-weight: 800;
-      color: #0f172a;
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--soft);
+      font-weight: 750;
+      white-space: nowrap;
     }
 
-    .box-hl {
-      background: #fefce8;
-      border: 0.7px solid #facc15;
-      border-left: 2.2px solid #d97706;
-      border-radius: 2.5px;
-      padding: 0.8mm 1.4mm;
-      margin: 0.4mm 0;
-      font-size: 6.2pt;
+    tbody tr:last-child td { border-bottom: 0; }
+
+    /* Active Recall Interactive Masking Pill */
+    .rk {
+      position: relative;
+      appearance: none;
+      border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      color: inherit;
+      font: inherit;
+      font-weight: 750;
+      padding: 0.05em 0.38em;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-block;
+      vertical-align: baseline;
+      line-height: 1.45;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
     }
 
-    .box-formula {
-      background: #eff6ff;
-      border: 0.7px solid #93c5fd;
-      border-left: 2.2px solid #1d4ed8;
-      border-radius: 2.5px;
-      padding: 0.8mm 1.4mm;
-      margin: 0.4mm 0;
-      font-size: 6.2pt;
+    body.recall-mode .rk:not(.revealed) {
+      background: light-dark(#1e293b, #334155);
+      color: transparent !important;
+      border-color: light-dark(#0f172a, #475569);
+      user-select: none;
+      min-width: 2.4em;
     }
 
-    .two-col-mini {
+    body.recall-mode .rk:not(.revealed) * {
+      color: transparent !important;
+      background: transparent !important;
+      border-color: transparent !important;
+    }
+
+    body.recall-mode .rk:not(.revealed)::after {
+      content: "?";
+      position: absolute;
+      inset: 0;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.6mm;
+      place-items: center;
+      color: #fb923c;
+      font-weight: 800;
+      font-size: 0.9em;
     }
 
-    /* Compact Print Setup: EXACTLY 2 Landscape A4 Pages = 1 Double-Sided A4 Sheet */
-    @page {
-      size: A4 landscape;
-      margin: 0;
+    body.recall-mode .rk:not(.revealed):hover,
+    body.recall-mode .rk:not(.revealed):focus-visible {
+      background: light-dark(#334155, #475569);
+      border-color: #fb923c;
     }
+
+    body.recall-mode .rk.revealed,
+    body.recall-mode .rk.revealed:hover {
+      background: light-dark(#dcfce7, #14532d);
+      color: light-dark(#14532d, #bbf7d0);
+      border-color: light-dark(#16a34a, #22c55e);
+    }
+
+    /* Embedded inside index.html modal: hide duplicate top title & print button */
+    body.in-modal .btn-back-app,
+    body.in-modal .page-title-wrap,
+    body.in-modal .btn-print-doc { display: none; }
 
     @media print {
-      body { background: #ffffff; }
-      .toolbar { display: none !important; }
-      .sheets-wrap { padding: 0; gap: 0; display: block; }
-      .a4-sheet {
-        box-shadow: none;
-        border-radius: 0;
-        page-break-after: always;
-        break-after: page;
+      :root {
+        color-scheme: light;
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --soft: #f8fafc;
+        --ink: #0f172a;
+        --muted: #334155;
+        --line: #cbd5e1;
       }
-      .a4-sheet:last-child {
-        page-break-after: auto;
-        break-after: auto;
-      }
-    }
-
-    /* Embedded iframe mode (clean slim page switcher — hides duplicate title & print button inside modal) */
-    body.in-modal .btn-back-app,
-    body.in-modal .toolbar-left,
-    body.in-modal .tbtn-primary { display: none; }
-    body.in-modal .toolbar {
-      padding: 0.38rem 0.8rem;
-      justify-content: center;
-      background: #162032;
+      body { font-size: 9.5pt; line-height: 1.4; background: #ffffff; }
+      .topbar { display: none !important; }
+      .container { max-width: 100%; padding: 0; gap: 0.6rem; }
+      .study-card { break-inside: avoid; box-shadow: none; }
+      body.recall-mode .rk:not(.revealed),
+      body.recall-mode .rk:not(.revealed) * { color: inherit !important; background: #ffedd5 !important; border-color: #fb923c !important; }
+      body.recall-mode .rk:not(.revealed)::after { content: none; }
     }
   </style>
 </head>
 <body>
-  <header class="toolbar">
-    <div class="toolbar-left">
-      <a href="index.html" class="tbtn btn-back-app">← Về trang ôn thi</a>
-      <div>
-        <div class="toolbar-title">📄 Tờ A4 Tổng Hợp Trọn Bộ 6 Chương – Mạng Máy Tính Căn Bản (NEES330380)</div>
-        <div class="toolbar-sub">Đúng chuẩn 1 tờ giấy A4 in 2 mặt (Mặt 1: Chương 1–3 · Mặt 2: Chương 4–6) · Phủ kín 100% 521 slides, không học tủ</div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="brand-group">
+          <a href="index.html" class="btn btn-back-app">← Về trang ôn thi</a>
+          <div class="page-title-wrap">
+            <h1 class="page-title">📘 Sổ Tay Tổng Hợp Tư Duy &amp; Ôn Nhanh 6 Chương (NEES330380)</h1>
+            <div class="page-sub">Thiết kế để học hiểu bản chất &amp; tự kiểm tra trí nhớ (Active Recall) — bám sát slide HCM-UTE + đề thi cuối kỳ thật</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button type="button" id="btn-recall" class="btn btn-recall" aria-pressed="false" title="Ẩn các từ khóa quan trọng để tự kiểm tra xem mình nhớ bao nhiêu">
+            🧠 Chế độ Tự kiểm tra (Ẩn từ khóa)
+          </button>
+          <span id="recall-meter" class="recall-meter" hidden>Đã lật: 0 / 0</span>
+          <button type="button" id="btn-expand-all" class="btn">Thu gọn / Mở tất cả</button>
+          <button type="button" class="btn btn-primary btn-print-doc" onclick="window.print()">🖨️ In / Lưu PDF</button>
+        </div>
       </div>
-    </div>
-    <div class="toolbar-actions">
-      <a href="#mat-1" class="tbtn">Mặt 1 (Ch 1–3)</a>
-      <a href="#mat-2" class="tbtn">Mặt 2 (Ch 4–6)</a>
-      <button type="button" class="tbtn tbtn-primary" onclick="window.print()">🖨️ In / Lưu PDF (1 tờ A4 – 2 mặt)</button>
+
+      <nav class="filter-bar" aria-label="Lọc nhanh nội dung sổ tay">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">Tất cả</button>
+        <button type="button" class="chip" data-filter="c1" aria-pressed="false">C1 · Tổng quan</button>
+        <button type="button" class="chip" data-filter="c2" aria-pressed="false">C2 · IP &amp; Subnet</button>
+        <button type="button" class="chip" data-filter="c3" aria-pressed="false">C3 · Routing / VLAN / STP</button>
+        <button type="button" class="chip" data-filter="c4" aria-pressed="false">C4 · Dịch vụ mạng</button>
+        <button type="button" class="chip" data-filter="c5" aria-pressed="false">C5 · AD &amp; NTFS</button>
+        <button type="button" class="chip" data-filter="c6" aria-pressed="false">C6 · An ninh mạng</button>
+        <button type="button" class="chip" data-filter="formulas" aria-pressed="false">⚡ 5 Dạng bài tính UTE</button>
+        <button type="button" class="chip" data-filter="fixes" aria-pressed="false">🚨 Đính chính đề cũ</button>
+      </nav>
     </div>
   </header>
 
-  <main class="sheets-wrap">
-    <!-- ====================================================================
-         MẶT 1 (TRANG 1 A4 NGANG): CHƯƠNG 1 · CHƯƠNG 2 · CHƯƠNG 3
-         ==================================================================== -->
-    <section class="a4-sheet" id="mat-1" aria-label="Mặt 1 tờ A4: Chương 1, 2, 3">
-      <div class="sheet-head">
-        <strong>TỔNG HỢP KIẾN THỨC CUỐI KỲ · MẠNG MÁY TÍNH CĂN BẢN (NEES330380 · HCM-UTE · Ths. Đỗ Minh Hậu)</strong>
-        <span class="sheet-pill">MẶT 1 / 2 · CHƯƠNG 1 – 2 – 3</span>
+  <main class="container">
+    <!-- LỘ TRÌNH HỌC HIỆU QUẢ 3 VÒNG -->
+    <section class="study-banner" aria-label="Chiến lược ôn thi hiệu quả 3 vòng">
+      <div class="step-pill">
+        <strong>Vòng 1 · Nắm bản chất (25 phút)</strong>
+        <p>Đọc khung quy luật từng chương bên dưới + xem 6 video 28net (1.5–2 phút/chương) để hình dung gói tin chạy thật thay vì học vẹt.</p>
       </div>
-
-      <div class="grid-front">
-        <!-- CỘT 1: CHƯƠNG 1 -->
-        <article class="col">
-          <div class="ch-bar ch1"><span>CHƯƠNG 1: TỔNG QUAN MẠNG</span><span>38 slides</span></div>
-
-          <div class="sec">
-            <div class="sec-h c1-t">1. Phân loại &amp; Thiết bị (Miền va chạm CD / Quảng bá BD)</div>
-            <p><strong>Phạm vi:</strong> <b>PAN</b> (vài m, Bluetooth) · <b>LAN</b> (phòng/tòa nhà) · <b>MAN</b> (thành phố) · <b>WAN</b> (quốc gia/Internet).</p>
-            <table class="mini-tbl">
-              <thead><tr><th>Thiết bị</th><th>Tầng</th><th>Địa chỉ</th><th>Miền CD / BD &amp; Nguyên lý</th></tr></thead>
-              <tbody>
-                <tr><td><b>Hub</b></td><td>L1</td><td>Không</td><td>Flood mọi cổng; <b>1 CD, 1 BD</b>; Half-duplex</td></tr>
-                <tr><td><b>Switch</b></td><td>L2</td><td><b>MAC</b> 48b</td><td>Học MAC Table; <b>mỗi cổng = 1 CD</b> (Full-duplex), <b>chung 1 BD</b> (chưa VLAN)</td></tr>
-                <tr><td><b>Router</b></td><td>L3</td><td><b>IP</b></td><td>Định tuyến liên mạng; <b>mỗi cổng = 1 BD riêng</b> (chặn Broadcast)</td></tr>
-                <tr><td><b>AP</b></td><td>L2</td><td>MAC</td><td>Cầu nối không dây 802.11 ↔ LAN 802.3</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="sec">
-            <div class="sec-h c1-t">2. Môi trường truyền dẫn (Cáp đồng &amp; Cáp quang)</div>
-            <ul>
-              <li><b>Xoắn đôi RJ-45:</b> Xoắn triệt tiêu EMI &amp; Crosstalk. <b>UTP</b> (không bọc, phổ biến) vs <b>STP</b> (có vỏ bọc chống nhiễu).</li>
-              <li><b>Cat5e:</b> 1G/100m/100MHz · <b>Cat6:</b> 1G (100m) / <b>10G (55m)</b> / 250MHz, lõi chữ thập · <b>Cat6a:</b> <b>10G/100m</b>/500MHz.</li>
-              <li><b>Bấm cáp T568A/B:</b> <b>Thẳng</b> (cùng chuẩn) nối <i>khác loại</i> (PC–SW, SW–R); <b>Chéo</b> (đảo 1-2 ↔ 3-6) nối <i>cùng loại</i> (SW–SW, R–R, PC–PC).</li>
-              <li><b>Quang SMF (đơn mốt):</b> lõi <b>~9µm</b>, <b>Laser</b>, 1 tia, <b>chục–trăm km</b>, vỏ <b>vàng</b>. <b>MMF (đa mốt):</b> lõi <b>50/62.5µm</b>, <b>LED/VCSEL</b>, vài trăm m, vỏ <b>cam/aqua</b>.</li>
-            </ul>
-          </div>
-
-          <div class="sec">
-            <div class="sec-h c1-t">3. Mô hình OSI (7) ↔ TCP/IP (4) &amp; PDU</div>
-            <table class="mini-tbl">
-              <thead><tr><th>OSI</th><th>TCP/IP</th><th>PDU</th><th>Chức năng / Giao thức</th></tr></thead>
-              <tbody>
-                <tr><td>7. App · 6. Pres · 5. Sess</td><td>4. Application</td><td><b>Data</b></td><td>HTTP/S, DNS, DHCP, FTP, Mail; 6: mã hóa/nén; 5: phiên</td></tr>
-                <tr><td>4. Transport</td><td>3. Transport</td><td><b>Segment / Datagram</b></td><td>Port 16b, đầu-cuối: <b>TCP / UDP</b></td></tr>
-                <tr><td>3. Network</td><td>2. Internet</td><td><b>Packet</b></td><td>Địa chỉ IP, định tuyến: IPv4/v6, ICMP, OSPF, RIP</td></tr>
-                <tr><td>2. Data Link · 1. Phys</td><td>1. Net Access</td><td><b>Frame · Bit</b></td><td>L2: MAC + Trailer <b>FCS/CRC</b>; L1: tín hiệu/bit</td></tr>
-              </tbody>
-            </table>
-            <p><b>Đóng gói (gửi):</b> L7→L1 (thêm Header; L2 thêm cả Trailer FCS). <b>Giải đóng gói (nhận):</b> L1→L7.</p>
-          </div>
-
-          <div class="sec">
-            <div class="sec-h c1-t">4. So sánh TCP vs UDP</div>
-            <ul>
-              <li><b>TCP:</b> Hướng kết nối (<b>3-Way: SYN→SYN-ACK→ACK</b>, đóng FIN), <b>Header ≥20B</b>, có ACK/gửi lại/kiểm soát luồng &amp; tắc nghẽn → <b>Web, FTP, Mail, SSH</b>.</li>
-              <li><b>UDP:</b> Phi kết nối, <b>Header 8B</b>, không ACK/không gửi lại, trễ cực thấp → <b>VoIP, Live Stream, Game, DNS, DHCP, TFTP</b>.</li>
-            </ul>
-          </div>
-
-          <div class="sec">
-            <div class="sec-h c1-t">5. Ethernet 802.3, CSMA/CD, ARP &amp; Wi-Fi 802.11</div>
-            <ul>
-              <li><b>Ethernet (L1–2):</b> MAC <b>48-bit</b> (24b OUI + 24b NIC, BC <code>FF:FF:FF:FF:FF:FF</code>); Payload <b>46–1500B</b> (khung 64–1518B).</li>
-              <li><b>CSMA/CD (Hub Half-Duplex):</b> Nghe → Truyền &amp; nghe → Va chạm gửi <b>Jamming 32b</b> → Backoff <code>k∈[0,2ⁿ−1]</code> slot, <b>max 16 lần</b> hủy. <i>Switch Full-Duplex không còn va chạm!</i></li>
-              <li><b>ARP (cầu L3–L2):</b> Biết IP cùng LAN tìm MAC. Request = <b>Broadcast</b>, Reply = <b>Unicast</b> → lưu <b>ARP Cache</b> (<code>arp -a</code>).</li>
-              <li><b>Wi-Fi 802.11:</b> Dùng <b>CSMA/CA</b> (RTS/CTS + ACK, tránh nút ẩn). <b>BSS</b> (1 AP) vs <b>ESS</b> (nhiều AP chung SSID). <b>2.4GHz</b> (xa, xuyên tường, 3 kênh 1-6-11), <b>5/6GHz</b> (nhanh, ít nhiễu, gần hơn).</li>
-            </ul>
-            <div class="box-hl"><b>⚡ QUY TẮC HOP-BY-HOP:</b> Cùng LAN → ARP máy đích; Khác LAN → ARP <b>Default Gateway</b>. Qua mỗi Router: <b>IP nguồn/đích GIỮ NGUYÊN · MAC nguồn/đích ĐỔI TỪNG CHẶNG · TTL − 1</b>! (Switch giữ cả IP &amp; MAC).</div>
-          </div>
-        </article>
-
-        <!-- CỘT 2: CHƯƠNG 2 -->
-        <article class="col">
-          <div class="ch-bar ch2"><span>CHƯƠNG 2: ĐỊA CHỈ IP (IPv4 &amp; IPv6)</span><span>113 slides</span></div>
-
-          <div class="sec">
-            <div class="sec-h c2-t">1. IPv4 32-bit, Phân lớp A–E &amp; Địa chỉ đặc biệt</div>
-            <p>4 octet, trọng số <code>128 · 64 · 32 · 16 · 8 · 4 · 2 · 1</code>. Mask hợp lệ chỉ gồm 9 số: <code>0,128,192,224,240,248,252,254,255</code> (bit 1 liên tiếp).</p>
-            <table class="mini-tbl">
-              <thead><tr><th>Lớp</th><th>Bit</th><th>Octet 1</th><th>Mask</th><th>Mạng / Host</th></tr></thead>
-              <tbody>
-                <tr><td><b>A</b></td><td><code>0</code></td><td><b>1–126</b></td><td>/8</td><td>126 mạng · 2²⁴−2 (bỏ 0/8 &amp; 127/8)</td></tr>
-                <tr><td><b>B</b></td><td><code>10</code></td><td><b>128–191</b></td><td>/16</td><td>16.384 · 65.534 host</td></tr>
-                <tr><td><b>C</b></td><td><code>110</code></td><td><b>192–223</b></td><td>/24</td><td>2.097.152 · 254 host</td></tr>
-                <tr><td><b>D/E</b></td><td><code>1110/1</code></td><td>224–239 / 240–255</td><td>—</td><td><b>D Multicast</b> (<code>.1</code> host, <code>.2</code> R, <code>.5/.6</code> OSPF, <code>.9</code> RIPv2, <code>.10</code> EIGRP); <b>E</b> dự phòng</td></tr>
-              </tbody>
-            </table>
-            <p><b>Đặc biệt:</b> Net (host=0), BC (host=1), Limited BC <code>255.255.255.255</code>, Loopback <code>127.0.0.0/8</code>, <b>APIPA</b> <code>169.254.0.0/16</code> (mất DHCP), <code>0.0.0.0</code>.</p>
-          </div>
-
-          <div class="sec">
-            <div class="sec-h c2-t">2. IP Private (RFC 1918), NAT/PAT &amp; CGNAT</div>
-            <ul>
-              <li><b>Private:</b> <code>10.0.0.0/8</code> · <code>172.16.0.0/12</code> (<b>172.16–31.x.x</b> — bẫy: <code>172.32</code> là Public!) · <code>192.168.0.0/16</code>. <b>CGNAT (ISP):</b> <code>100.64.0.0/10</code>.</li>
-              <li><b>NAT:</b> <b>Static</b> (1–1 cho Server) · <b>Dynamic</b> (pool Public) · <b>PAT/Overload</b> (nhiều Private → 1 Public phân biệt bằng <b>Port</b>).</li>
-            </ul>
-          </div>
-
-          <div class="sec">
-            <div class="sec-h c2-t">3. Subnetting FLSM, VLSM &amp; Gộp mạng (CIDR/Supernet)</div>
-            <div class="box-formula">
-              <b>Net = IP AND Mask</b> · Mượn <code>n</code> bit → <b>2ⁿ mạng</b> · Còn <code>h=32−prefix</code> → <b>2ʰ−2 host</b> · <b>Block B = 256−mask = 2ʰ</b> · ĐK chia được: <b>n + h ≤ host_bits_gốc</b> · GW phải <b>cùng subnet</b>!
-            </div>
-            <table class="mini-tbl">
-              <thead><tr><th>Prefix</th><th>/24</th><th>/25</th><th>/26</th><th>/27</th><th>/28</th><th>/29</th><th>/30 (WAN)</th></tr></thead>
-              <tbody>
-                <tr><td><b>Mask .x</b></td><td>.0</td><td>.128</td><td>.192</td><td>.224</td><td>.240</td><td>.248</td><td>.252</td></tr>
-                <tr><td><b>Block B</b></td><td>256</td><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td></tr>
-                <tr><td><b>Host</b></td><td>254</td><td>126</td><td>62</td><td>30</td><td>14</td><td>6</td><td><b>2</b></td></tr>
-              </tbody>
-            </table>
-            <ul>
-              <li><b>VLSM:</b> Xếp <b>host giảm dần</b>, chọn <code>h</code> nhỏ nhất (<code>2ʰ−2≥cần</code>), Net ID <b>phải chia hết cho B</b>. Classless (RIPv2/OSPF/EIGRP/BGP) gửi Mask → hỗ trợ VLSM; Classful (RIPv1) thì không.</li>
-              <li><b>Gộp mạng (Supernet):</b> Gộp <code>2ᵏ</code> mạng /24 liên tiếp → giảm <code>k</code> bit; octet đầu <b>phải chia hết cho 2ᵏ</b> (VD: <code>.4–.7/24 → .4/22</code>; <code>.5–.8</code> KHÔNG gộp được thành 1 <code>/22</code>!).</li>
-            </ul>
-          </div>
-
-          <div class="sec">
-            <div class="sec-h c2-t">4. Địa chỉ IPv6 (128-bit), Rút gọn &amp; EUI-64</div>
-            <ul>
-              <li><b>Cấu trúc:</b> <b>128 bit</b> = 8 nhóm × 4 Hex = <b>48b Global Prefix + 16b Subnet + 64b Interface ID</b>. Không NAT, <b>không Broadcast</b> (dùng Multicast/Anycast), Header cố định 40B, SLAAC.</li>
-              <li><b>2 Quy tắc rút gọn:</b> (1) Bỏ số <b>0 đứng đầu</b> mỗi nhóm (<i>CẤM bỏ 0 cuối như <code>ff00</code>!</i>); (2) Thay 1 chuỗi <code>0000</code> bằng <b><code>::</code> tối đa 1 LẦN</b> (<code>::1::5</code> là SAI!).</li>
-              <li><b>EUI-64 từ MAC 48b:</b> (1) Tách đôi + chèn <b><code>FFFE</code></b> vào giữa → (2) <b>Đảo bit thứ 7 (U/L, trọng số 2)</b> byte đầu (<b>Mẹo: Byte đầu XOR <code>02₁₆</code></b>: <code>00→02</code>, <code>5C→5E</code>, <code>AA→A8</code>) → (3) Bỏ 0 đầu.</li>
-            </ul>
-            <table class="mini-tbl">
-              <thead><tr><th>Loại IPv6</th><th>Prefix</th><th>Ý nghĩa / Tương đương IPv4</th></tr></thead>
-              <tbody>
-                <tr><td><b>Global Unicast</b></td><td><code>2000::/3</code></td><td>IP Public toàn cầu (2001:, 2400:)</td></tr>
-                <tr><td><b>Link-Local</b></td><td><code>FE80::/10</code></td><td>Nội bộ 1 liên kết (không qua Router)</td></tr>
-                <tr><td><b>Unique Local</b></td><td><code>FC00::/7</code></td><td>IP Private nội bộ (FD00::/8)</td></tr>
-                <tr><td><b>Loop / Unspec / MC</b></td><td><code>::1</code> · <code>::</code> · <code>FF00::/8</code></td><td>127.0.0.1 · 0.0.0.0 · Multicast (Anycast: nút gần nhất)</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
-
-        <!-- CỘT 3: CHƯƠNG 3 -->
-        <article class="col">
-          <div class="ch-bar ch3"><span>CHƯƠNG 3: HẠ TẦNG MẠNG (ROUTING, VLAN, STP)</span><span>221 slides</span></div>
-
-          <div class="sec">
-            <div class="sec-h c3-t">1. Nguyên lý Định tuyến, LPM, Bảng AD &amp; Router IOS</div>
-            <ul>
-              <li><b>Đích lạ:</b> SW = <b>Flood</b>; Router = <b>Drop + ICMP Dest Unreachable</b>. Giảm <b>TTL−1</b> (TTL=0 → Drop + <b>ICMP Time Exceeded</b>). <code>show ip route</code>: <code>C,L,S,S*,R,O,D,B</code>.</li>
-              <li><b>AD mặc định:</b> <b>C=0 · S=1</b> · EIGRP Sum=5 · <b>eBGP=20 · EIGRP=90 · OSPF=110</b> · IS-IS=115 · <b>RIP=120</b> · EIGRP ext=170 · <b>iBGP=200</b> · 255=không tin. Cùng prefix: AD nhỏ → Metric nhỏ → <b>ECMP</b>.</li>
-              <li><b>Static Route:</b> Standard, Default (<code>0.0.0.0/0</code>), Summary, <b>Floating Static</b> (đặt AD lớn hơn tuyến chính).</li>
-              <li><b>Bộ nhớ Router:</b> <b>RAM</b> (<code>running-config</code>, bảng route/ARP — <i>mất khi tắt</i>), <b>NVRAM</b> (<code>startup-config</code>, lưu <code>copy run start</code> / <code>wr</code>), <b>Flash</b> (IOS, <code>vlan.dat</code>), <b>ROM</b> (POST/ROMMON). Mẹo CLI: <code>no ip domain-lookup</code>, <code>Ctrl+Shift+6</code>, <code>do</code>.</li>
-            </ul>
-            <div class="box-hl"><b>⚡ BẪY LPM vs AD:</b> Khi <b>chuyển gói</b>, <b>Longest Prefix Match thắng tuyệt đối!</b> Tuyến RIP <code>/26</code> (AD 120) luôn thắng Static <code>/24</code> (AD 1) nếu cùng khớp IP đích!</div>
-          </div>
-
-          <div class="sec">
-            <div class="sec-h c3-t">2. Định tuyến động: BGP, RIPv1/v2, OSPFv2 &amp; EIGRP</div>
-            <ul>
-              <li><b>EGP:</b> <b>BGP-4</b> (Path Vector, <b>TCP 179</b>, chống lặp bằng <code>AS_PATH</code>, eBGP=20 / iBGP=200).</li>
-              <li><b>RIP (UDP 520, AD 120, max 15 hop, 16=unreachable):</b> v1 Broadcast/classful vs <b>v2 Multicast <code>224.0.0.9</code></b>/classless/MD5 (<code>key chain</code>). Timers: <b>30 / 180 / 180 / 240s</b>. 6 chống loop: Max 16, <b>Split Horizon</b>, <b>Route Poisoning</b>, Poison Reverse, Triggered Update, Holddown. Lệnh: <code>version 2</code>, <code>no auto-summary</code>, <code>passive-interface</code>.</li>
-              <li><b>OSPFv2 (AD 110, Dijkstra, Area 0 Backbone):</b> <b>Cost = RefBW/BW</b> (mặc định 100M nên 100M=1G=10G=1 → chỉnh <code>auto-cost reference-bandwidth 10000</code>). <b>Router-ID:</b> <code>router-id</code> → Loopback cao nhất → IP cổng vật lý up cao nhất. <b>5 gói:</b> <code>Hello, DBD, LSR, LSU, LSAck</code> (<code>224.0.0.5/.6</code>). <b>7 trạng thái:</b> <code>Down→Init→2-Way(bầu DR/BDR)→ExStart→Exchange→Loading→Full</code>. Hello <b>10s</b>/Dead <b>40s</b>. <b>DR/BDR:</b> Pri <code>0–255</code> (mặc định 1, <code>0</code>=loại), <b>không chiếm quyền</b> (<code>clear ip ospf process</code>), <b>DROTHER–DROTHER dừng ở 2-Way</b>. Process ID <i>cục bộ</i>; Area/Timer/Mask <i>phải khớp</i>. Wildcard = <code>255.255.255.255 − Mask</code>. MD5 trên cổng: <code>ip ospf message-digest-key</code>.</li>
-              <li><b>EIGRP (AD 90):</b> BW+Delay, thuật toán <b>DUAL</b> (<b>FD, RD, Successor, Feasible Successor</b> <code>RD&lt;FD</code>), 3 bảng (Neighbor, Topology, Routing).</li>
-            </ul>
-          </div>
-
-          <div class="sec">
-            <div class="sec-h c3-t">3. VLAN, Trunk 802.1Q, Native VLAN &amp; Inter-VLAN</div>
-            <ul>
-              <li><b>VLAN ID:</b> <code>1</code> (mặc định, không xóa/đổi tên), <code>2–1001</code> (Normal, lưu <code>flash:vlan.dat</code> → reset nhớ <code>delete flash:vlan.dat</code>), <code>1002–1005</code> (FDDI/TR), <code>1006–4094</code> (Extended).</li>
-              <li><b>802.1Q:</b> Chèn <b>Tag 4 byte</b> (TPID <code>0x8100</code> + 12b VID, thay ISL 30B). Cẩn thận <code>allowed vlan X</code> <b>ghi đè</b> (phải dùng <code>add/remove</code>)! Tắt DTP: <code>switchport nonegotiate</code>.</li>
-              <li><b>Native VLAN</b> (mặc định 1): đi qua Trunk <b>KHÔNG tag</b>; mismatch gây lẫn dữ liệu &amp; <b>VLAN Hopping</b> → đổi sang VLAN riêng không user.</li>
-              <li><b>Inter-VLAN (3 cách):</b> Legacy (1 cáp/VLAN) · <b>ROAS</b> (subinterface <code>encapsulation dot1Q &lt;id&gt;</code>, cổng cha <code>no shutdown</code>) · <b>SW L3 SVI</b> (<code>ip routing</code> + <code>interface vlan X</code> + <code>no shut</code> — nhanh nhất).</li>
-            </ul>
-          </div>
-
-          <div class="sec">
-            <div class="sec-h c3-t">4. Chống lặp STP (802.1D) &amp; RSTP (802.1w) &amp; PVST+</div>
-            <ul>
-              <li>Vòng lặp L2 (không TTL) → <b>Broadcast Storm, Duplicate Frames, MAC Flapping</b>. BPDU mỗi <b>2s</b>.</li>
-              <li><b>BID = 4b Priority</b> (bước <b>4096</b>, mặc định <b>32768</b>) + <b>12b VLAN ID</b> + <b>48b MAC</b>. <b>Cost:</b> <code>10M=100 · 100M=19 · 1G=4 · 10G=2</code>.</li>
-              <li><b>3 bước bầu chọn:</b> (1) <b>Root Bridge</b>: BID nhỏ nhất (mọi cổng = DP) → (2) <b>Root Port</b> mỗi Non-Root: Cost nhỏ → Sender BID nhỏ → Sender Port ID nhỏ → (3) <b>DP</b> mỗi đoạn cáp, còn lại <b>BLK</b>.</li>
-              <li><b>802.1D (30–50s, 5 trạng thái):</b> Disabled → Blocking (<b>20s</b>) → Listening (<b>15s</b>) → <b>Learning (15s, học MAC chưa chuyển data)</b> → Forwarding.</li>
-              <li><b>RSTP 802.1w (1–2s, 3 trạng thái):</b> <b>Discarding · Learning · Forwarding</b>; mất 3 BPDU = <b>6s</b>; 5 vai trò (Root, DP, Alternate, Backup, <b>Edge/PortFast</b> cho PC). <code>root secondary</code> = Pri <b>28672</b>. Thay thế: <b>EtherChannel</b>, Stack, VXLAN.</li>
-            </ul>
-            <div class="box-formula"><b>⌨️ Lệnh kiểm tra Cisco IOS ruột:</b> <code>show ip route</code> · <code>show ip ospf neighbor</code> · <code>show vlan brief</code> · <code>show interfaces trunk</code> · <code>show spanning-tree vlan X</code> · <code>copy run start</code>.</div>
-          </div>
-        </article>
+      <div class="step-pill">
+        <strong>Vòng 2 · Tự kiểm tra Active Recall (20 phút)</strong>
+        <p>Bấm nút <b>🧠 Ẩn từ khóa</b> ở góc trên → tự đọc nhẩm rồi bấm từng ô để kiểm tra mình thực sự nhớ được bao nhiêu %.</p>
+      </div>
+      <div class="step-pill">
+        <strong>Vòng 3 · Thực chiến đề UTE (45 phút)</strong>
+        <p>Qua tab <b>Trắc nghiệm</b> → làm trọn bộ <b>🔥 78 câu sát đề thi thật HCM-UTE</b>, sau đó thi thử 50 câu/60p và quét sạch <b>Sổ tay câu từng sai</b>.</p>
       </div>
     </section>
 
-    <!-- ====================================================================
-         MẶT 2 (TRANG 2 A4 NGANG): CHƯƠNG 4 · CHƯƠNG 5 · CHƯƠNG 6
-         ==================================================================== -->
-    <section class="a4-sheet" id="mat-2" aria-label="Mặt 2 tờ A4: Chương 4, 5, 6">
-      <div class="sheet-head">
-        <strong>TỔNG HỢP KIẾN THỨC CUỐI KỲ · MẠNG MÁY TÍNH CĂN BẢN (NEES330380 · HCM-UTE · Ths. Đỗ Minh Hậu)</strong>
-        <span class="sheet-pill">MẶT 2 / 2 · CHƯƠNG 4 – 5 – 6</span>
+    <!-- ==================== 5 DẠNG BÀI TÍNH & SƠ ĐỒ RA NHIỀU NHẤT UTE ==================== -->
+    <details class="study-card" data-group="formulas" open>
+      <summary><span class="ch-dot hot-bg">TRỌNG TÂM</span> 5 Dạng bài tập tính toán &amp; đọc sơ đồ chiếm ~60% đề thi HCM-UTE</summary>
+      <div class="card-body">
+        <div class="grid-2">
+          <div class="sub-box">
+            <h3>Dạng 1 · Đổi Nhị phân ↔ Thập phân ↔ Hex &amp; Nhận diện MAC</h3>
+            <ul>
+              <li>8 trọng số cố định của 1 octet: <code>128 · 64 · 32 · 16 · 8 · 4 · 2 · 1</code>.</li>
+              <li>Đổi sang Hex siêu nhanh: <b>tách 8 bit làm 2 cụm 4 bit</b> (<code>8-4-2-1</code>). VD: <code>1001 1101₂</code> = <code>9</code> &amp; <code>13 (D)</code> → <button type="button" class="rk">0x9D = 157</button>.</li>
+              <li>Địa chỉ MAC = <button type="button" class="rk">48 bit (6 cặp Hex 0–9, A–F)</button>; 3 byte đầu = <button type="button" class="rk">OUI (nhà sản xuất)</button>. Thấy chữ <code>G, Q, S</code> → <b>loại ngay!</b></li>
+            </ul>
+          </div>
+
+          <div class="sub-box">
+            <h3>Dạng 2 · Subnet, Chọn Mask Lớp B &amp; Bẫy đuôi .0 / .255</h3>
+            <ul>
+              <li><b>Bước nhảy (Block Size):</b> <code>B = 256 − octet_mask</code>. Mọi <b>Network ID</b> phải chia hết cho <code>B</code>; <b>Broadcast</b> = Net kế tiếp − 1.</li>
+              <li><b>Chọn Mask Lớp B cho X subnets &amp; Y hosts:</b> Tìm <code>2ⁿ ≥ X</code> và <code>2ʰ − 2 ≥ Y</code> sao cho <code>n + h ≤ 16</code> → Prefix = <code>16 + n</code>. VD 500 subnets &amp; 100 hosts → <code>9 + 7 = 16</code> → <button type="button" class="rk">/25 (255.255.255.128)</button>.</li>
+              <li><b>Bẫy cực hay dính:</b> Đuôi <code>.0</code> hoặc <code>.255</code> <i>vẫn có thể là IP Host hợp lệ</i> nếu prefix &lt; /24! VD <code>172.16.18.255/22</code> thuộc dải <code>.16.1 → .19.254</code> → <button type="button" class="rk">Host hợp lệ</button>.</li>
+            </ul>
+          </div>
+
+          <div class="sub-box">
+            <h3>Dạng 3 · Truy vết MAC &amp; IP Hop-by-Hop qua 1–2 Router</h3>
+            <ul>
+              <li><b>Bước 1 (IP không đổi):</b> Nếu không có NAT, <b>Src IP = máy gửi gốc</b>, <b>Dst IP = máy đích cuối</b> <button type="button" class="rk">GIỮ NGUYÊN mọi chặng</button>.</li>
+              <li><b>Bước 2 (MAC đổi ở mỗi Router):</b>
+                <br>• Rời Host gửi (khác LAN): <code>Src MAC = Host</code>, <code>Dst MAC =</code> <button type="button" class="rk">MAC cổng Gateway Router gần nhất</button>.
+                <br>• Rời Router chặng cuối tới đích: <code>Src MAC =</code> <button type="button" class="rk">MAC cổng ra của Router</button>, <code>Dst MAC = MAC máy đích</code>.
+              </li>
+              <li><b>Switch L2:</b> KHÔNG bao giờ thay đổi IP hay MAC!</li>
+            </ul>
+          </div>
+
+          <div class="sub-box">
+            <h3>Dạng 4 · Đọc Bảng MAC, ROAS, route print &amp; show spanning-tree</h3>
+            <ul>
+              <li><b>Bảng MAC Switch:</b> Learn theo <button type="button" class="rk">MAC nguồn</button>; Forward/Filter theo <button type="button" class="rk">MAC đích</button> (cùng cổng → <b>Filter</b>; khác cổng đã biết → <b>Forward</b>; chưa biết → <b>Flood</b>).</li>
+              <li><b>Router-on-a-Stick:</b> Host ở VLAN nào thì lấy IP của <code>subinterface dot1q &lt;VLAN&gt;</code> làm <b>Default Gateway</b> và phải cùng subnet với cổng đó.</li>
+              <li><b><code>route print</code> Windows:</b> Dòng <code>0.0.0.0/0</code> → cột Gateway là <button type="button" class="rk">Default Gateway</button>; dòng <code>/32</code> trỏ <code>127.0.0.1</code> → cột Network Dest là <button type="button" class="rk">IP của máy X</button>.</li>
+              <li><b><code>show spanning-tree</code>:</b> Root Bridge có <button type="button" class="rk">Priority nhỏ nhất</button> (bằng nhau so MAC nhỏ nhất).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout callout-rule">
+          <strong class="c-title">Dạng 5 · Tính quyền NTFS &amp; Quy tắc vàng Copy vs Move (Thuộc 1 câu không bao giờ sai!)</strong>
+          1) <b>Qua mạng:</b> Cộng dồn tất cả <b>Allow NTFS</b> của các nhóm → lấy <b>GIAO (quyền chặt hơn)</b> với <b>Share Permission</b>. <b>Explicit Deny luôn thắng mọi Allow!</b> Ngồi trực tiếp tại máy chủ: chỉ áp dụng NTFS.<br>
+          2) <b>Copy vs Move NTFS:</b> <b><button type="button" class="rk">CHỈ CÓ MOVE (di chuyển) CÙNG PHÂN VÙNG</button> mới GIỮ NGUYÊN quyền cũ</b> — cả 3 trường hợp còn lại (Copy cùng ổ, Copy khác ổ, Move khác ổ) đều <button type="button" class="rk">kế thừa quyền thư mục đích</button>!
+        </div>
       </div>
+    </details>
 
-      <div class="grid-back">
-        <!-- CỘT 1: CHƯƠNG 4 -->
-        <article class="col">
-          <div class="ch-bar ch4"><span>CHƯƠNG 4: DỊCH VỤ MẠNG</span><span>59 slides</span></div>
+    <!-- ==================== CHƯƠNG 1 ==================== -->
+    <details class="study-card" data-group="c1" open>
+      <summary><span class="ch-dot c1-bg">CHƯƠNG 1</span> Tổng quan Mạng · Thiết bị · Độ trễ · FDM/TDM · OSI/TCP-IP · MAC/ARP/Wi-Fi</summary>
+      <div class="card-body">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Bảng so sánh thiết bị mạng và kích thước Header">
+          <table>
+            <thead>
+              <tr><th>Thiết bị / Khái niệm</th><th>Tầng OSI</th><th>Địa chỉ &amp; Nguyên lý cốt lõi</th><th>Miền va chạm (CD) / Quảng bá (BD)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>Hub / Repeater</b></td><td><button type="button" class="rk">Tầng 1 (Physical)</button></td><td>Khuếch đại &amp; phát tung mọi cổng (Half-duplex)</td><td>Toàn bộ Hub + Repeater nối nhau = <button type="button" class="rk">1 CD &amp; 1 BD</button></td></tr>
+              <tr><td><b>Switch L2 / Bridge / NIC</b></td><td><button type="button" class="rk">Tầng 2 (Data Link)</button></td><td>Học MAC nguồn, chuyển/lọc theo MAC đích; Full-duplex</td><td>Mỗi cổng = <button type="button" class="rk">1 CD riêng</button>; chung 1 BD (khi chưa VLAN)</td></tr>
+              <tr><td><b>Router</b></td><td><button type="button" class="rk">Tầng 3 (Network)</button></td><td>Định tuyến theo <b>Network Address</b> (IP), nối LAN–LAN/ISP</td><td>Mỗi cổng = <button type="button" class="rk">1 BD riêng</button> (chặn Broadcast!)</td></tr>
+            </tbody>
+          </table>
+        </div>
 
-          <div class="sec">
-            <div class="sec-h c4-t">1. Socket &amp; Bảng Port 16-bit (Bắt buộc thuộc 100%)</div>
-            <p><b>Socket = IP + Port.</b> 3 dải: Well-Known (<code>0–1023</code>), Registered (<code>1024–49151</code>), Dynamic (<code>49152–65535</code>).</p>
-            <table class="mini-tbl">
-              <thead><tr><th>Dịch vụ</th><th>L4</th><th>Port chuẩn</th><th>Bảo mật / Ghi chú</th></tr></thead>
-              <tbody>
-                <tr><td><b>DHCP</b></td><td>UDP</td><td>Srv <b>67</b> · Cli <b>68</b></td><td>Chống giả: DHCP Snooping</td></tr>
-                <tr><td><b>DNS</b></td><td>UDP/TCP</td><td><b>53</b> (TCP Zone Xfer)</td><td>DoT <b>853</b> · DoH <b>443</b> · DNSSEC</td></tr>
-                <tr><td><b>HTTP / S</b></td><td>TCP</td><td><b>80</b></td><td>HTTPS <b>443</b> (TLS + CA)</td></tr>
-                <tr><td><b>FTP</b></td><td>TCP</td><td>Ctrl <b>21</b> · Data <b>20</b></td><td>FTPS 21/990 · <b>SFTP 22</b> · <b>TFTP UDP 69</b></td></tr>
-                <tr><td><b>SMTP / POP3 / IMAP</b></td><td>TCP</td><td><b>25,587</b> · <b>110</b> · <b>143</b></td><td>SMTPS <b>465</b> · POP3S <b>995</b> · IMAPS <b>993</b></td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="sec">
-            <div class="sec-h c4-t">2. Dịch vụ DHCP (DORA, Gia hạn &amp; Relay)</div>
+        <div class="grid-2">
+          <div class="sub-box">
+            <h3>4 loại Độ trễ, Dồn kênh &amp; Tốc độ truyền</h3>
             <ul>
-              <li><b>Scope</b> (dải cấp), <b>Exclusion</b> (loại trừ IP tĩnh), <b>Reservation</b> (IP cố định theo <b>MAC</b>), Lease mặc định Windows = <b>8 ngày</b>.</li>
-              <li><b>DORA:</b> <b>D</b>iscover (BC) → <b>O</b>ffer → <b>R</b>equest (<b>BC</b> báo các Server khác) → <b>A</b>CK.</li>
-              <li><b>Gia hạn:</b> <b>T1 = 50%</b> (<b>Unicast</b> về Server cũ) · <b>T2 = 87.5%</b> (<b>Broadcast</b>). Khác: <code>DHCPRELEASE</code>, <code>DHCPNAK</code>. Hỏng DHCP → <b>APIPA 169.254.x.x/16</b>.</li>
-              <li><b>Khác Subnet/VLAN:</b> DHCP Relay <code>ip helper-address &lt;IP_DHCP&gt;</code> trên Gateway (đổi BC→UC). Chống Rogue/Starvation: <b>DHCP Snooping + Port Security</b>. Lệnh: <code>ipconfig /all</code>, <code>/release</code>, <code>/renew</code>.</li>
+              <li><b>4 Delay trong Packet-Switching:</b> <code>Processing</code> (xử lý header) · <code>Queueing</code> (chờ buffer) · <button type="button" class="rk">Transmission (L/R: đẩy gói lên liên kết)</button> · <button type="button" class="rk">Propagation (d/s: lan truyền tới Router kế)</button>.</li>
+              <li><b>Dồn kênh:</b> <b>FDM</b> = tần số (<button type="button" class="rk">Analog, mạng điện thoại cũ</button>) · <b>TDM</b> = khe thời gian (<button type="button" class="rk">Digital, truyền kênh băng thông khác nhau</button>) · <b>WDM</b> = bước sóng cáp quang.</li>
+              <li><b>Đơn vị thông lượng:</b> Dùng <code>bps / Kbps / Mbps</code> theo hệ <button type="button" class="rk">1000</button> (<code>2 Kbps = 2 × 1000 bit/s</code>).</li>
             </ul>
           </div>
 
-          <div class="sec">
-            <div class="sec-h c4-t">3. Dịch vụ DNS (Phân cấp, Truy vấn &amp; 8 Bản ghi)</div>
+          <div class="sub-box">
+            <h3>Chuẩn IEEE 802, Cáp mạng &amp; Mô hình Wi-Fi</h3>
             <ul>
-              <li><b>Cây (phải→trái):</b> <b>Root (.) 13 cụm A–M</b> → TLD (<code>.vn</code> ccTLD / <code>.com</code> gTLD) → Cấp 2 → Host.</li>
-              <li><b>4 bước tra:</b> <code>Cache Trình duyệt → Cache OS → file hosts (System32\drivers\etc\hosts) → Resolver</code>.</li>
-              <li><b>Đệ quy (Recursive):</b> Client→Resolver (tìm tới cùng). <b>Tương tác (Iterative):</b> Resolver→Root→TLD→Authoritative.</li>
-              <li><b>8 Bản ghi:</b> <b><code>A</code></b> (IPv4) · <b><code>AAAA</code></b> (IPv6) · <b><code>CNAME</code></b> (bí danh) · <b><code>MX</code></b> (Mail, <b>Priority nhỏ ưu tiên trước</b>) · <b><code>NS</code></b> (DNS thẩm quyền) · <b><code>PTR</code></b> (ngược IP→tên, <code>in-addr.arpa</code>) · <b><code>SOA</code></b> (<b>đầu tiên mỗi zone</b>) · <b><code>TXT</code></b> (SPF/DKIM/DMARC). Lệnh: <code>nslookup -type=mx</code>, <code>ipconfig /displaydns</code>, <code>/flushdns</code>.</li>
+              <li><b>Bộ 5 chuẩn IEEE:</b> Ethernet = <button type="button" class="rk">802.3</button> · Trunk = <button type="button" class="rk">802.1Q</button> · Wi-Fi 6 = <button type="button" class="rk">802.11ax</button> · Token Ring = <button type="button" class="rk">802.5</button> · RADIUS = <button type="button" class="rk">802.1X</button>. <b>FDDI</b> = vòng quang kép dự phòng tự sửa lỗi.</li>
+              <li><b>Cáp &amp; RJ-45:</b> Chữ <code>T</code> = cáp đồng tối đa <button type="button" class="rk">100 m</button> (<code>1000BASE-T</code> dùng 4 cặp Cat5e); chữ <code>X/FX/LX</code> = <b>cáp quang</b> (miễn EMI, SMF ~9µm Laser xa vs MMF 50/62.5µm LED). Bấm <b>Straight</b> (khác loại), <b>Cross</b> (cùng loại), <b>Rollover</b> (<button type="button" class="rk">1–8 ↔ 8–1, cáp Console</button>).</li>
+              <li><b>Wi-Fi 802.11 (CSMA/CA):</b> <b>Ad-hoc</b> (2 laptop trực tiếp) · <b>BSS</b> (1 AP) · <b>DS</b> (mạng phân phối) · <b>ESS</b> (nhiều BSS nối qua DS). Tốc độ <code>802.11b = 11 Mbps</code>, <code>802.11g = 54 Mbps</code>.</li>
             </ul>
           </div>
 
-          <div class="sec">
-            <div class="sec-h c4-t">4. Web (HTTP/HTTPS), FTP &amp; Email</div>
+          <div class="sub-box">
+            <h3>OSI ↔ TCP/IP (DoD), Kích thước Header &amp; TCP vs UDP</h3>
             <ul>
-              <li><b>Web (Apache, Nginx, IIS):</b> 6 phần URL: Scheme, Host, Port, Path, Query, <b><code>#Fragment</code> (KHÔNG gửi lên Server!)</b>. Methods: <code>GET, POST, PUT, PATCH, DELETE, HEAD</code> (chỉ lấy Header).</li>
-              <li><b>Status Codes:</b> <code>101</code> · <code>200</code> OK, <code>201</code> Created · <code>301</code> vĩnh viễn, <code>302</code> tạm, <code>304</code> dùng Cache · <code>400</code> Bad Req, <b><code>401</code> chưa đăng nhập</b>, <b><code>403</code> bị cấm quyền</b>, <code>404</code> Not Found · <code>500/502/503</code> lỗi Server.</li>
-              <li><b>FTP:</b> 2 kênh TCP (Ctrl 21 suốt phiên; Data mở theo lần). <b>Active (<code>PORT</code>):</b> Srv :20 gọi về Client → <i>dễ bị NAT/FW chặn</i>. <b>Passive (<code>PASV</code>):</b> Client gọi cả 2 kênh ra Srv → <i>vượt NAT tốt</i>. File ảnh/zip/exe dùng <code>binary</code> (không dùng <code>ascii</code>).</li>
-              <li><b>Email:</b> MUA → SMTP 587/465 → hỏi <b>DNS MX</b> → SMTP 25 → MDA/Mailbox → <b>POP3</b> (tải về 1 máy, offline) vs <b>IMAP</b> (giữ &amp; đồng bộ nhiều thiết bị). <b>MIME</b> (đính kèm/tiếng Việt), <b>Bcc</b> (ẩn người nhận), <b>SPF + DKIM + DMARC</b> (DNS TXT).</li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- CỘT 2: CHƯƠNG 5 -->
-        <article class="col">
-          <div class="ch-bar ch5"><span>CHƯƠNG 5: QUẢN TRỊ MẠNG (AD &amp; GPO)</span><span>44 slides</span></div>
-
-          <div class="sec">
-            <div class="sec-h c5-t">1. Workgroup (P2P) vs Domain (Active Directory)</div>
-            <ul>
-              <li><b>Workgroup (&lt;10–20 máy):</b> Tài khoản lưu phân tán ở <b>SAM</b> (<code>System32\config\SAM</code>), xác thực <b>NTLM</b>. 5 nhóm cục bộ: Administrators, Users, Guests, Remote Desktop Users, Backup Operators. Công cụ: <code>sysdm.cpl</code>, <code>lusrmgr.msc</code>, <code>gpedit.msc</code>, <code>secpol.msc</code>, <code>net user/localgroup/share/use</code>. <i>Bài toán: 150 người × (1+5) = 900 TK!</i></li>
-              <li><b>Domain (AD DS):</b> Lưu tập trung trong <b><code>C:\Windows\NTDS\NTDS.dit</code></b> (nên ≥2 DC chạy Multi-Master Replication). <b>LDAP (389/636)</b>, DN <code>CN=...,OU=...,DC=abc,DC=local</code>. <b>Windows Home KHÔNG join được Domain!</b></li>
-              <li><b>Bắt buộc DNS nội bộ (bản ghi <code>SRV</code>):</b> Lỗi join Domain số 1 là trỏ DNS <code>8.8.8.8</code>. <b>Kerberos:</b> KDC cấp <b>TGT</b> → đổi <b>Service Ticket</b> → <b>SSO</b> (lệch đồng hồ <b>≤ 5 phút</b>).</li>
+              <li><b>Đóng gói (7 → 1):</b> <button type="button" class="rk">Data → Segment → Packet → Frame → Bit</button> (L2 là tầng duy nhất gắn thêm Trailer <b>FCS</b> kiểm lỗi). Trong DoD: L4 = <b>Host-to-Host</b>, L3 = <b>Internet</b>.</li>
+              <li><b>Header Size:</b> UDP = <button type="button" class="rk">8 B</button> · TCP = <button type="button" class="rk">20–60 B</button> · IPv4 = <button type="button" class="rk">20–60 B</button> · IPv6 = <button type="button" class="rk">40 B cố định</button>.</li>
+              <li><b>TCP vs UDP:</b> Chung 3 trường: <button type="button" class="rk">Src Port, Dst Port, Checksum</button>. TCP mở bằng <code>SYN=1, ACK=0</code>, đóng đáp <code>ACK</code> cho <code>FIN</code>; 3 Flow Control: <button type="button" class="rk">Buffering, Windowing, Congestion avoidance</button>. UDP (VoIP) nhận sai thứ tự → <b>đẩy thẳng lên tầng trên</b>.</li>
             </ul>
           </div>
 
-          <div class="sec">
-            <div class="sec-h c5-t">2. Cấu trúc Logic/Vật lý &amp; 5 vai trò FSMO</div>
+          <div class="sub-box">
+            <h3>Chế độ Switch, CSMA/CD &amp; ARP / Proxy ARP</h3>
             <ul>
-              <li><b>Logic:</b> <b>Forest</b> (ranh giới bảo mật, chung Schema/Config/GC) → <b>Tree</b> (DNS liên tục) → <b>Domain</b> → <b>OU</b> (đơn vị nhỏ nhất để <b>Ủy quyền &amp; Gắn GPO</b>) → Object. <b>Trust</b> cùng Forest tự động <b>2 chiều, bắc cầu</b>.</li>
-              <li><b>Vật lý:</b> DC · <b>Global Catalog (GC)</b> (tìm toàn Forest &amp; kiểm tra Universal Group; DC đầu mặc định là GC) · <b>Site</b> (tập subnet LAN, đăng nhập DC gần &amp; tối ưu WAN; độc lập Domain).</li>
-              <li><b>5 FSMO (<code>netdom query fsmo</code>):</b> <b>2 cấp Forest:</b> <i>Schema Master</i> (cấu trúc) &amp; <i>Domain Naming Master</i> (thêm/xóa Domain). <b>3 cấp Domain:</b> <i>RID Master</i> (cấp RID tạo SID), <i>PDC Emulator</i> (đồng bộ giờ, ưu tiên đổi pass/khóa TK), <i>Infrastructure Master</i> (tham chiếu liên Domain — không đặt chung GC ở đa Domain).</li>
+              <li><b>3 chế độ Switch:</b> <b>Store-and-forward</b> (<button type="button" class="rk">kiểm FCS, không lỗi</button>) · <b>Cut-through</b> (nhanh nhất) · <b>FragmentFree</b> (<button type="button" class="rk">chờ 64 B cửa sổ va chạm</button>).</li>
+              <li><b>Full-Duplex</b> chạy trên: <code>Switch–Switch, Switch–Host, Host–Host</code> (KHÔNG dùng với Hub!).</li>
+              <li><b>ARP / RARP / Proxy ARP:</b> ARP tìm MAC từ IP (Request = Broadcast <code>FF:FF:FF:FF:FF:FF</code>, Reply = Unicast); RARP tìm IP từ MAC; <b>Proxy ARP</b> = Router trả lời ARP thay cho host ở mạng khác.</li>
             </ul>
           </div>
-
-          <div class="sec">
-            <div class="sec-h c5-t">3. User/Group, AGDLP &amp; Tính quyền Share ∩ NTFS</div>
-            <ul>
-              <li>Built-in: <code>Administrator, Guest, krbtgt</code> (lõi Kerberos, luôn Disabled). <b>Security Group</b> (có SID, cấp quyền) vs <b>Distribution Group</b> (chỉ gửi Email). Phạm vi: <b>Global (G), Domain Local (DL), Universal (U)</b>.</li>
-              <li><b>AGDLP:</b> <code>Account → Global (ai là ai) → Domain Local (quyền tài nguyên) → Permission</code>. Ủy quyền: <b>Delegation of Control</b> trên OU. PowerShell: <code>New-ADOrganizationalUnit</code>, <code>New-ADUser</code>, <code>New-ADGroup</code>, <code>Add-ADGroupMember</code>, <code>Disable-ADAccount</code>, <code>dsa.msc</code>.</li>
-            </ul>
-            <div class="box-hl"><b>⚡ QUY TẮC SHARE ∩ NTFS:</b> (1) Trong NTFS nhiều nhóm: <b>cộng dồn Allow</b> · (2) <b>Explicit Deny thắng mọi Allow</b> · (3) Ngồi trực tiếp tại máy: <b>chỉ tính NTFS</b> · (4) Qua mạng: <b>lấy quyền CHẶT HƠN (Share ∩ NTFS)</b>!</div>
-          </div>
-
-          <div class="sec">
-            <div class="sec-h c5-t">4. Chính sách nhóm GPO (LSDOU &amp; Ngoại lệ)</div>
-            <ul>
-              <li><b>Computer Config</b> (hiệu lực lúc khởi động) vs <b>User Config</b> (lúc đăng nhập). <b>Policies</b> (bắt buộc) vs <b>Preferences</b> (người dùng sửa được). <b>Default Domain Policy</b> chỉnh Password/Lockout toàn Domain.</li>
-              <li><b>Thứ tự LSDOU:</b> <code>Local → Site → Domain → OU cha → OU con</code> (<b>áp sau GHI ĐÈ áp trước</b>). Cùng cấp: <b>Link Order #1</b> ưu tiên cao nhất.</li>
-              <li><b>Ngoại lệ:</b> <b>Block Inheritance</b> (trên OU) chặn cấp trên — nhưng <b>Enforced / No Override</b> (trên Link GPO cấp trên) <b>THẮNG CẢ Block Inheritance &amp; OU con!</b> Lọc: <b>Security Filtering</b> (mặc định <code>Authenticated Users</code>) &amp; <b>WMI Filtering</b>.</li>
-              <li><b>Lệnh &amp; Bẫy:</b> Cài phần mềm file <b><code>.msi</code></b>. Tự làm mới <b>90 ± 30 phút</b> (DC: 5 phút) · ép ngay: <b><code>gpupdate /force</code></b> · kiểm tra: <b><code>gpresult /r</code></b>, <b><code>/h</code></b>, <b><code>rsop.msc</code></b>. <b>2 lỗi hay gặp:</b> gắn nhánh User vào OU Computer; để đối tượng ở <b>Container mặc định <code>Users</code>/<code>Computers</code></b> (không gắn GPO được!).</li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- CỘT 3: CHƯƠNG 6 -->
-        <article class="col">
-          <div class="ch-bar ch6"><span>CHƯƠNG 6: AN NINH MẠNG</span><span>46 slides</span></div>
-
-          <div class="sec">
-            <div class="sec-h c6-t">1. Nguyên lý, Bộ ba CIA, AAA &amp; 8 Nguyên tắc thiết kế</div>
-            <ul>
-              <li><b>Khái niệm:</b> Asset (tài sản), Vulnerability (lỗ hổng), Threat (mối đe dọa), Attack (tấn công), <b>Risk = Khả năng × Tác động</b>.</li>
-              <li><b>CIA:</b> <b>Confidentiality</b> (Bảo mật: lộ bảng điểm → mã hóa/ACL) · <b>Integrity</b> (Toàn vẹn: sửa điểm → Hash/ký số/log) · <b>Availability</b> (Sẵn sàng: DDoS/Ransomware → dự phòng/backup). Mở rộng: <b>Authenticity</b> &amp; <b>Non-repudiation</b> (chữ ký số + log).</li>
-              <li><b>AAA:</b> <b>Authentication</b> (Ai? + <b>MFA ≥2 yếu tố</b>) · <b>Authorization</b> (Làm gì? ACL/RBAC) · <b>Accounting</b> (Đã làm gì? Log). Giao thức: <b>RADIUS, TACACS+</b>.</li>
-              <li><b>8 Nguyên tắc:</b> (1) <b>Least Privilege</b>, (2) <b>Defense in Depth</b> (7 lớp: <i>Chính sách→Vật lý→Vành đai→LAN→Host→App→Dữ liệu</i>), (3) <b>Default Deny</b>, (4) <b>Separation of Duties</b>, (5) <b>Giảm bề mặt tấn công</b>, (6) <b>Fail-Safe</b>, (7) <b>No Security through Obscurity</b>, (8) <b>Zero Trust</b> (không tin mặc định kể cả trong LAN).</li>
-            </ul>
-          </div>
-
-          <div class="sec">
-            <div class="sec-h c6-t">2. Mối đe dọa, Malware, Tấn công L2–L7 &amp; Kill Chain</div>
-            <ul>
-              <li><b>Nguồn:</b> Bên trong (<i>khó phát hiện hơn vì có quyền sẵn</i>) vs ngoài. <b>Thụ động</b> (nghe lén → vi phạm C) vs <b>Chủ động</b> (sửa/gián đoạn → I, A). <b>6 Malware:</b> Virus (cần người chạy), Worm (tự lây qua mạng), Trojan (backdoor), Ransomware (mã hóa đòi chuộc), Botnet (C&amp;C để DDoS), Spyware/Keylogger. <b>Social Eng:</b> Phishing, Spear Phishing, Smishing (SMS), Vishing (gọi), Pretexting.</li>
-              <li><b>11 Tấn công L2–L7 ↔ Phòng chống:</b> <b>MAC Flood</b> (L2 tràn CAM→Hub) ↔ <b>Port Security</b> · <b>ARP Spoof</b> (L2 MITM) ↔ <b>DAI</b> · <b>DHCP Starv/Rogue</b> ↔ <b>DHCP Snooping</b> · <b>VLAN Hopping</b> ↔ tắt <b>DTP</b> + đổi Native · <b>IP Spoof / Smurf</b> (L3) · <b>Port Scan</b> (L4 trinh sát) · <b>SYN Flood</b> (L4 ngập <code>SYN_RECV</code>) ↔ <b>SYN Cookies</b> + rate-limit · <b>DNS Spoof</b> (L7) ↔ <b>DNSSEC</b> · <b>SSH Brute Force</b> ↔ VPN/SSH Key/<code>fail2ban</code> · <b>SQLi/XSS</b> ↔ <b>WAF</b>.</li>
-              <li><b>7 bước Cyber Kill Chain:</b> <code>1.Trinh sát → 2.Vũ khí hóa → 3.Phát tán (Phishing) → 4.Khai thác → 5.Cài đặt → 6.C&amp;C → 7.Hành động</code>.</li>
-            </ul>
-          </div>
-
-          <div class="sec">
-            <div class="sec-h c6-t">3. Firewall, DMZ, IDS/IPS, VPN &amp; Backup 3-2-1</div>
-            <ul>
-              <li><b>5 Firewall (Default Deny):</b> <b>Packet Filter/ACL</b> (L3–4, không biết phiên), <b>Stateful</b> (L3–4, bảng trạng thái), <b>Proxy</b> (L7), <b>NGFW</b> (L3–7 + app/user + IPS), <b>WAF</b> (L7 Web SQLi/XSS). <b>DMZ (FW 3 cổng):</b> cô lập Web/Mail công khai khỏi LAN nội bộ.</li>
-              <li><b>IDS vs IPS:</b> <b>IDS</b> đặt <b>song song (SPAN/TAP)</b>, chỉ cảnh báo (lỗi không rớt mạng); <b>IPS</b> đặt <b>nối tiếp (inline)</b>, chặn ngay (lỗi/chặn nhầm ảnh hưởng mạng). <b>NIDS</b> (Snort, Suricata) vs <b>HIDS</b> (Wazuh). <b>Signature</b> (mẫu cũ, sót zero-day) vs <b>Anomaly</b> (phát hiện mới, hay <b>False Positive</b>). <b>False Negative (bỏ sót thật) nguy hiểm hơn FP!</b></li>
-              <li><b>Khác:</b> TLS (HTTPS/Mail), SSH (thay Telnet), IPsec/SSL VPN, <b>802.1X/NAC</b>, <b>Sao lưu 3-2-1</b> (3 bản, 2 phương tiện, 1 bản offsite/offline chống Ransomware).</li>
-            </ul>
-          </div>
-
-          <div class="sec">
-            <div class="sec-h c6-t">4. Giám sát NSM, SIEM, SOC 3 tầng &amp; Ứng phó sự cố</div>
-            <ul>
-              <li><b>NSM:</b> Giảm <b>MTTD</b> (phát hiện) &amp; <b>MTTR</b> (ứng phó). <b>7 nguồn:</b> Syslog/Event Log · Log FW/IDS/VPN · Log App · <b>NetFlow/IPFIX/sFlow</b> (<i>không có nội dung gói</i>) · <b>PCAP</b> (Wireshark/tcpdump, chi tiết nhất, tốn đĩa) · <b>SNMP</b> (CPU/băng thông) · <b>EDR/HIDS</b>.</li>
-              <li><b>SIEM (6 bước: Thu thập→Chuẩn hóa→Lưu/chỉ mục→Tương quan→Cảnh báo→Điều tra):</b> Sức mạnh ở <b>tương quan</b> (VD &gt;20 lần sai 5p + 1 đúng → cảnh báo). Mở: <b>Wazuh, ELK, Security Onion</b> · Thương mại: <b>Splunk, QRadar, Sentinel</b>.</li>
-              <li><b>SOC (24/7, thuê ngoài MSSP):</b> <b>Tier 1</b> (phân loại, lọc FP) · <b>Tier 2</b> (điều tra, phạm vi) · <b>Tier 3</b> (Threat Hunting, phân tích mã độc, viết luật mới → SIEM).</li>
-              <li><b>4 bước Ứng phó sự cố:</b> <code>1.Chuẩn bị → 2.Phát hiện &amp; phân tích → 3.Ngăn chặn, loại bỏ &amp; khôi phục → 4.Hoạt động sau sự cố</code>.</li>
-            </ul>
-            <div class="box-hl"><b>⚡ Tình huống Web/SSH Khoa:</b> Ngập <code>SYN_RECV</code> → bật <b>SYN Cookies</b> + rate-limit · Dò SSH → chỉ cho qua <b>VPN</b> + <b>SSH Key</b> + <code>fail2ban</code> · Web chung LAN → tách sang <b>DMZ</b>!</div>
-          </div>
-        </article>
+        </div>
       </div>
-    </section>
+    </details>
+
+    <!-- ==================== CHƯƠNG 2 ==================== -->
+    <details class="study-card" data-group="c2" open>
+      <summary><span class="ch-dot c2-bg">CHƯƠNG 2</span> Địa chỉ IPv4 · NAT/PAT · Bảng Subnet/VLSM · IPv6 &amp; Thuật toán EUI-64</summary>
+      <div class="card-body">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Bảng tra nhanh Subnet Mask từ /24 đến /30">
+          <table>
+            <thead>
+              <tr><th>Prefix</th><th>/24</th><th>/25</th><th>/26</th><th>/27</th><th>/28</th><th>/29</th><th>/30 (WAN)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>Mask (.x)</b></td><td>.0</td><td><button type="button" class="rk">.128</button></td><td><button type="button" class="rk">.192</button></td><td><button type="button" class="rk">.224</button></td><td><button type="button" class="rk">.240</button></td><td><button type="button" class="rk">.248</button></td><td><button type="button" class="rk">.252</button></td></tr>
+              <tr><td><b>Block Size</b></td><td>256</td><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td></tr>
+              <tr><td><b>Host (2ʰ−2)</b></td><td>254</td><td><button type="button" class="rk">126</button></td><td><button type="button" class="rk">62</button></td><td><button type="button" class="rk">30</button></td><td><button type="button" class="rk">14</button></td><td><button type="button" class="rk">6</button></td><td><button type="button" class="rk">2</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="sub-box">
+            <h3>Phân lớp IPv4, Private RFC 1918 &amp; 4 thuật ngữ NAT</h3>
+            <ul>
+              <li><b>5 Lớp IPv4 (nhìn Octet 1):</b> A: <code>1–126</code> (<code>0xxxxxxx</code>, /8) · B: <code>128–191</code> (<button type="button" class="rk">10xxxxxx</button>, /16) · C: <code>192–223</code> (<code>110xxxxx</code>, /24) · D: <code>224–239</code> (Multicast) · E: <code>240–255</code>.</li>
+              <li><b>3 dải Private (RFC 1918):</b> <code>10.0.0.0/8</code> · <button type="button" class="rk">172.16.0.0 – 172.31.255.255 (/12)</button> (chú ý <code>172.32.x.x</code> là Public!) · <code>192.168.0.0/16</code>. <b>CGNAT (ISP):</b> <code>100.64.0.0/10</code>. <b>APIPA:</b> <code>169.254.0.0/16</code> (mất DHCP). <b>Loopback:</b> <code>127.0.0.1</code>.</li>
+              <li><b>NAT/PAT:</b> Static (1–1 cho Server), Dynamic (pool), <b>PAT/Overload</b> (nhiều Private → 1 Public phân biệt bằng <b>Port</b>). <b>Inside Global</b> = <button type="button" class="rk">IP Public đại diện cho máy nội bộ ra bên ngoài</button>.</li>
+              <li><b>VLSM &amp; Cisco:</b> Xếp phòng host <b>giảm dần</b> trước khi chia; lệnh <button type="button" class="rk">ip subnet-zero</button> cho phép dùng đủ <code>2ⁿ</code> subnets.</li>
+            </ul>
+          </div>
+
+          <div class="sub-box">
+            <h3>IPv6 128-bit · 2 Quy tắc rút gọn · Thuật toán EUI-64</h3>
+            <ul>
+              <li><b>Đặc trưng:</b> 128 bit = 8 nhóm × 4 Hex; Header cố định <button type="button" class="rk">40 bytes</button>; <b>KHÔNG NAT, KHÔNG Broadcast</b> (dùng Multicast/Anycast); hỗ trợ SLAAC.</li>
+              <li><b>2 Quy tắc rút gọn:</b> (1) Bỏ số 0 <b>đứng đầu</b> mỗi nhóm (cấm bỏ 0 cuối như <code>700</code>, <code>ff00</code>!); (2) Thay 1 chuỗi <code>0000</code> liên tiếp bằng <code>::</code> <b>tối đa 1 lần</b>.</li>
+              <li><b>EUI-64 từ MAC 48b:</b> (1) Tách đôi 24b + chèn <button type="button" class="rk">FFFE</button> vào giữa → (2) Đảo <button type="button" class="rk">bit thứ 7 (U/L, trọng số 2)</button> của byte đầu (mẹo: byte đầu XOR <code>02₁₆</code>: <code>00→02, 5C→5E, AA→A8</code>) → (3) Bỏ số 0 đầu.</li>
+              <li><b>4 Prefix IPv6 bắt buộc nhớ:</b> Global Unicast = <button type="button" class="rk">2000::/3</button> · Link-Local = <button type="button" class="rk">FE80::/10</button> · Unique Local (Private) = <button type="button" class="rk">FC00::/7</button> · Loopback = <button type="button" class="rk">::1</button> · Multicast = <code>FF00::/8</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ==================== CHƯƠNG 3 ==================== -->
+    <details class="study-card" data-group="c3" open>
+      <summary><span class="ch-dot c3-bg">CHƯƠNG 3</span> Định tuyến (LPM/AD) · RIP · OSPF · EIGRP · BGP · VLAN / VTP / 802.1Q · STP / RSTP</summary>
+      <div class="card-body">
+        <div class="grid-2">
+          <div class="sub-box">
+            <h3>Nguyên lý Định tuyến, LPM vs AD &amp; Bộ nhớ Router</h3>
+            <ul>
+              <li><b>Bảng AD mặc định (nhỏ hơn thắng khi cùng prefix):</b> Connected = <button type="button" class="rk">0</button> · Static = <button type="button" class="rk">1</button> · eBGP = <code>20</code> · EIGRP = <button type="button" class="rk">90</button> · OSPF = <button type="button" class="rk">110</button> · IS-IS = <code>115</code> · RIP = <button type="button" class="rk">120</button> · iBGP = <code>200</code>.</li>
+              <li><b>Bẫy LPM vs AD:</b> Khi <i>chuyển tiếp gói</i>, <button type="button" class="rk">Longest Prefix Match thắng tuyệt đối</button>! (RIP <code>/26</code> AD 120 vẫn thắng Static <code>/24</code> AD 1!). Không khớp tuyến nào &amp; không có Default Route → <b>Drop + ICMP Unreachable</b>.</li>
+              <li><b>4 Bộ nhớ Cisco:</b> <b>RAM</b> (<code>running-config</code>, mất khi tắt) · <b>NVRAM</b> (<code>startup-config</code>, lưu <code>copy run start</code>) · <b>Flash</b> (IOS, <code>vlan.dat</code>) · <b>ROM</b> (POST/ROMMON).</li>
+              <li><b>Lệnh cần thuộc:</b> <code>show ip route</code> · <code>ip route 0.0.0.0 0.0.0.0 &lt;next-hop&gt;</code> · Linux <code>route add -net ... netmask ... gw &lt;IP_cùng_LAN&gt;</code> · <code>tracert</code> mất ở hop 3 → lỗi <b>sau router2</b>.</li>
+            </ul>
+          </div>
+
+          <div class="sub-box">
+            <h3>RIPv2 · OSPFv2 · EIGRP · BGP-4</h3>
+            <ul>
+              <li><b>RIP (UDP 520, Distance Vector):</b> Max <button type="button" class="rk">15 hop</button>, <button type="button" class="rk">16 = unreachable</button>. RIPv1 (Classful, Broadcast) vs <b>RIPv2</b> (Classless/VLSM, Multicast <code>224.0.0.9</code>, MD5, cùng timers 30/180/180/240s). Chống lặp: Split Horizon, Route Poisoning, Holddown… Lệnh: <code>debug ip rip</code>, <code>passive-interface</code> (chặn gửi, <b>vẫn nhận</b>).</li>
+              <li><b>OSPFv2 (Link-State, Dijkstra, Area 0):</b> Cost = <code>RefBW/BW</code> (đổi <code>auto-cost reference-bandwidth 10000</code>). 5 gói: <code>Hello(10/40s), DBD, LSR, LSU, LSAck</code>. 7 trạng thái: <code>Down→Init→2-Way→ExStart→Exchange→Loading→Full</code>. Bầu DR/BDR (Priority 0–255 → Router-ID cao, <b>không chiếm quyền</b>; DROTHER dừng ở <code>2-Way</code>). Process ID cục bộ!</li>
+              <li><b>EIGRP (AD 90):</b> Lai DV/LS, thuật toán <b>DUAL</b> (Successor, Feasible Successor <code>RD &lt; FD</code>), Metric = Bandwidth + Delay. <b>BGP-4 (TCP 179):</b> Path Vector giữa các AS, chống lặp bằng <code>AS_PATH</code>.</li>
+            </ul>
+          </div>
+
+          <div class="sub-box">
+            <h3>VLAN · Trunk (802.1Q / ISL) · VTP · Inter-VLAN</h3>
+            <ul>
+              <li><b>VLAN:</b> Mỗi VLAN = <button type="button" class="rk">1 Broadcast Domain</button> (2 Switch nối Trunk có 3 VLAN → vẫn là <b>3 BD</b>!). Muốn nối các VLAN cần <b>Router (ROAS)</b> hoặc <b>Switch L3 (SVI)</b>.</li>
+              <li><b>Trunking:</b> 2 chuẩn đóng gói là <button type="button" class="rk">802.1Q (Tag 4B, chuẩn mở)</button> và <button type="button" class="rk">ISL (Cisco)</button>. 3 chế độ cổng Trunk: <button type="button" class="rk">On, Auto, Desirable</button>. Mới bật Trunk → <b>mặc định cho tất cả VLAN đi qua</b>. Đổi Native VLAN (untagged) khỏi VLAN 1 chống <b>VLAN Hopping</b>.</li>
+              <li><b>VTP:</b> Phân phối cấu hình VLAN trong cùng <b>VTP Domain</b>. Mặc định Switch Cisco là <button type="button" class="rk">VTP Server</button> (thêm/xóa/sửa VLAN); 2 chế độ còn lại là Client &amp; Transparent.</li>
+              <li><b>Lệnh kiểm tra:</b> <code>show vlan</code> (cổng thuộc VLAN nào) · <code>show interfaces trunk</code> (kiểm tra đường Trunk).</li>
+            </ul>
+          </div>
+
+          <div class="sub-box">
+            <h3>Chống vòng lặp lớp 2: STP (802.1D) &amp; RSTP (802.1w)</h3>
+            <ul>
+              <li><b>Vì sao cần STP:</b> Khung Ethernet không có TTL → <b>Broadcast Storm, Duplicate Frames, MAC Flapping</b>.</li>
+              <li><b>Bầu chọn 3 bước:</b> (1) <b>Root Bridge</b> = BID (<code>Priority + MAC</code>) <button type="button" class="rk">nhỏ nhất</button> (mặc định Priority <code>32768</code>, bước <code>4096</code>); (2) <b>Root Port</b> = tổng Cost nhỏ nhất (<code>10M=100, 100M=19, 1G=4, 10G=2</code>) → Sender BID → Sender Port ID; (3) <b>DP</b> mỗi đoạn cáp, còn lại <b>BLK</b>.</li>
+              <li><b>Trạng thái:</b> 802.1D (30–50s): <code>Disabled → Blocking(20s) → Listening(15s) → Learning(15s, học MAC chưa fwd) → Forwarding</code>. Khi hội tụ xong mọi cổng ở <b>Forwarding hoặc Blocking</b>.</li>
+              <li><b>RSTP 802.1w (1–2s):</b> 3 trạng thái (<button type="button" class="rk">Discarding, Learning, Forwarding</button>), phát hiện đứt sau 3 BPDU = <code>6s</code>, có PortFast (Edge Port).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ==================== CHƯƠNG 4 ==================== -->
+    <details class="study-card" data-group="c4" open>
+      <summary><span class="ch-dot c4-bg">CHƯƠNG 4</span> Dịch vụ mạng · Bảng Port · DHCP DORA · DNS · HTTP/HTTPS · FTP · Email</summary>
+      <div class="card-body">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Bảng tổng hợp các cổng dịch vụ chuẩn">
+          <table>
+            <thead>
+              <tr><th>Dịch vụ</th><th>Giao vận</th><th>Port chuẩn</th><th>Bản bảo mật / Ghi chú cực hay thi</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>FTP</b></td><td>TCP</td><td>Control <button type="button" class="rk">21</button> · Data <button type="button" class="rk">20</button></td><td><b>Active:</b> Server dùng port 20 gọi ngược · <b>Passive:</b> Client mở port <code>N+1</code> vượt NAT · SFTP = SSH 22 · TFTP = <button type="button" class="rk">UDP 69</button></td></tr>
+              <tr><td><b>SSH / Telnet</b></td><td>TCP</td><td>SSH <button type="button" class="rk">22</button> · Telnet <button type="button" class="rk">23</button></td><td>Quản trị từ xa: SSH có mã hóa, Telnet truyền rõ (plaintext)</td></tr>
+              <tr><td><b>SMTP / POP3 / IMAP</b></td><td>TCP</td><td>SMTP <button type="button" class="rk">25/587</button> · POP3 <button type="button" class="rk">110</button> · IMAP <button type="button" class="rk">143</button></td><td>Gửi = SMTP (hỏi DNS <b>MX</b>); Nhận = POP3 (tải 1 máy, 995) vs IMAP (đồng bộ nhiều máy, 993); chống giả = <code>SPF/DKIM/DMARC</code> (TXT)</td></tr>
+              <tr><td><b>DNS</b></td><td><b>UDP &amp; TCP</b></td><td><button type="button" class="rk">53</button></td><td><b>UDP 53</b> truy vấn trực tiếp · <b>TCP 53</b> Zone Transfer · Forward (<code>A/AAAA</code>) vs Reverse (<code>PTR</code>)</td></tr>
+              <tr><td><b>DHCP</b></td><td>UDP</td><td>Server <button type="button" class="rk">67</button> · Client <button type="button" class="rk">68</button></td><td>DORA; T1 = 50% (UC), T2 = 87.5% (BC); Relay = <code>ip helper-address</code>; Reservation gắn theo <b>MAC</b></td></tr>
+              <tr><td><b>HTTP / HTTPS</b></td><td>TCP</td><td>HTTP <button type="button" class="rk">80</button> · HTTPS <button type="button" class="rk">443</button></td><td><code>#Fragment</code> KHÔNG gửi lên Server; <b>HEAD</b> kiểm tra tồn tại; <b>401</b> chưa đăng nhập vs <b>403</b> bị cấm quyền</td></tr>
+              <tr><td><b>SNMP / LDAP</b></td><td>UDP / TCP</td><td>SNMP <button type="button" class="rk">UDP 161</button> · LDAP <button type="button" class="rk">389</button></td><td>SNMP giám sát Manager–Agent; LDAPS = 636</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-trap">
+          <strong class="c-title">⚡ 4 chi tiết nhỏ rất hay bị bẫy ở Chương 4</strong>
+          • <b>DHCPDISCOVER</b> dùng UDP, MAC nguồn = <b>Client</b>, MAC đích = <code>FF-FF-FF-FF-FF-FF</code>; <b>DHCPOFFER</b> có MAC nguồn = <b>DHCP Server</b>.<br>
+          • <b>Tham số Scope DHCP:</b> <code>IP &amp; Subnet Mask</code> là bắt buộc; <button type="button" class="rk">Default Gateway &amp; DNS</button> là tham số tùy chọn (Scope Options).<br>
+          • <b>8 bản ghi DNS:</b> <code>A</code> (IPv4), <code>AAAA</code> (IPv6), <code>CNAME</code> (bí danh), <code>MX</code> (Mail — <b>số ưu tiên nhỏ chạy trước</b>), <code>NS</code> (DNS thẩm quyền), <code>PTR</code> (IP → tên), <code>SOA</code> (<b>đầu tiên trong Zone</b>), <code>TXT</code> (SPF/DKIM/DMARC).<br>
+          • Không mở được <code>http://www.cisco.com/</code> → kiểm tra ngay <button type="button" class="rk">Default Gateway &amp; DNS Server</button>.
+        </div>
+      </div>
+    </details>
+
+    <!-- ==================== CHƯƠNG 5 ==================== -->
+    <details class="study-card" data-group="c5" open>
+      <summary><span class="ch-dot c5-bg">CHƯƠNG 5</span> Quản trị mạng Windows · Workgroup vs AD · 5 FSMO · Roaming · Share ∩ NTFS · GPO</summary>
+      <div class="card-body">
+        <div class="grid-2">
+          <div class="sub-box">
+            <h3>Workgroup vs Domain AD · Kiến trúc Logic vs Vật lý · 5 FSMO</h3>
+            <ul>
+              <li><b>Workgroup (&lt;10–20 máy):</b> Local user lưu trong <code>SAM</code>, xác thực <b>NTLM</b> (150 người × 6 máy = 900 TK). <b>Domain (AD DS):</b> Lưu tập trung <code>NTDS.dit</code>, <b>Windows Home KHÔNG join được</b>, bắt buộc <b>DNS SRV nội bộ</b> (lỗi số 1 do trỏ DNS về <code>8.8.8.8</code>!), xác thực <b>Kerberos SSO</b> (TGT → Service Ticket, lệch giờ ≤ 5 phút).</li>
+              <li><b>Logic vs Vật lý (Rất hay thi!):</b> Logic = <code>Object, OU (chứa Objects), Domain, Tree, Forest</code>; Vật lý = <button type="button" class="rk">Domain Controller (DC) &amp; Site</button>.</li>
+              <li><b>5 vai trò FSMO (<code>netdom query fsmo</code>):</b> 2 cấp Forest (<b>Schema</b>, <b>Domain Naming</b>) + 3 cấp Domain (<b>RID</b> cấp SID, <b>PDC Emulator</b> đồng bộ giờ/pass, <b>Infrastructure</b>).</li>
+            </ul>
+          </div>
+
+          <div class="sub-box">
+            <h3>Roaming Profile · Share ẩn · AGDLP · NTFS · GPO LSDOU</h3>
+            <ul>
+              <li><b>Roaming Profile:</b> Lưu trên <code>DC1</code> thư mục share <code>Homedir</code> → <button type="button" class="rk">\\DC1\Homedir\%Username%</button>. <b>Share ẩn:</b> thêm <button type="button" class="rk">dấu $ vào SAU tên chia sẻ</button> (truy cập <code>\\PC01\Data$</code>). Truy cập qua mạng dùng <b>Share Name</b> (<code>\\PC01\Shared_PC01</code>).</li>
+              <li><b>Phân quyền:</b> <b>AGDLP</b> (Account → Global → Domain Local → Permission; <i>Distribution Group</i> chỉ dùng Email). 3 quyền Share: <button type="button" class="rk">Read, Change, Full Control</button> (<code>Change</code> không đổi chủ sở hữu). NTFS Cơ bản (<button type="button" class="rk">Modify</button>) vs Đặc biệt (<button type="button" class="rk">Take Ownership</button>).</li>
+              <li><b>GPO LSDOU:</b> <code>Local → Site → Domain → OU cha → OU con</code> (sau đè trước; cùng cấp Link Order 1 thắng). <button type="button" class="rk">Enforced thắng Block Inheritance</button>! Refresh nền 90 ± 30p (<code>gpupdate /force</code>, <code>gpresult /r</code>). <code>Users / Computers</code> mặc định là <b>Container (không gắn được GPO!)</b>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ==================== CHƯƠNG 6 ==================== -->
+    <details class="study-card" data-group="c6" open>
+      <summary><span class="ch-dot c6-bg">CHƯƠNG 6</span> An ninh mạng · CIA / AAA · Tấn công L2–L7 · Firewall / DMZ / IDS-IPS · SIEM &amp; SOC</summary>
+      <div class="card-body">
+        <div class="grid-2">
+          <div class="sub-box">
+            <h3>CIA · AAA · 3 Trụ cột · 3 Mục tiêu thời gian · 8 Nguyên tắc</h3>
+            <ul>
+              <li><b>CIA:</b> <b>Bảo mật (C)</b> (Mã hóa bảo vệ C) · <b>Toàn vẹn (I)</b> (Hash/Chữ ký số) · <b>Sẵn sàng (A)</b> (Backup/Dự phòng). Chống chối bỏ = Chữ ký số + Log. <code>Rủi ro = Khả năng × Tác động</code>.</li>
+              <li><b>AAA:</b> Authentication (MFA ≥ 2 yếu tố) · Authorization (RBAC/ACL) · Accounting (Log · RADIUS/TACACS+).</li>
+              <li><b>3 Trụ cột đầu tư:</b> <button type="button" class="rk">Con người – Quy trình – Công nghệ</button>.</li>
+              <li><b>3 Mục tiêu thời gian:</b> <button type="button" class="rk">Tăng Time to compromise · Giảm Time to detect · Giảm Time to recover</button>.</li>
+              <li><b>Phân loại lỗ hổng:</b> Giữ cấu hình mặc định, mật khẩu yếu = lỗ hổng <button type="button" class="rk">về mặt quản trị hệ thống</button>. <b>8 Nguyên tắc:</b> Least Privilege, Defense in Depth (Physical=Camera, Application=Antivirus/WAF), Default Deny, Separation of Duties, Giảm bề mặt, Fail-Safe, No Obscurity, <b>Zero Trust</b>.</li>
+            </ul>
+          </div>
+
+          <div class="sub-box">
+            <h3>Tấn công (Passive/Active), Firewall/DMZ, IDS/IPS &amp; SIEM/SOC</h3>
+            <ul>
+              <li><b>Thụ động vs Chủ động:</b> <b>Passive</b> (nghe lén, <button type="button" class="rk">Scan port</button>) đánh vào <b>Bí mật</b>; <b>Active</b> (<b>DoS</b> chiếm băng thông/tài nguyên — <i>KHÔNG phải xóa dữ liệu</i>, sửa/mã hóa) đánh vào Toàn vẹn/Sẵn sàng. <b>Virus</b> (cần người chạy) vs <b>Worm</b> (tự lây qua mạng).</li>
+              <li><b>Ghép cặp Phòng thủ:</b> MAC Flood → <b>Port Security</b> · ARP Spoof → <b>DAI</b> · Rogue DHCP → <b>DHCP Snooping</b> · SYN Flood (<code>SYN_RECV</code>) → <b>SYN Cookies</b> · SQLi/XSS → <b>WAF</b> · Ransomware → <b>Backup 3-2-1</b> (3 bản, 2 phương tiện, 1 bản offsite).</li>
+              <li><b>DMZ &amp; IDS vs IPS:</b> Firewall 3 cổng tách Web/Mail vào <b>DMZ</b>. <b>IDS</b> đặt <button type="button" class="rk">song song (SPAN/TAP)</button> chỉ cảnh báo (lỗi không sập mạng); <b>IPS</b> đặt <button type="button" class="rk">nối tiếp (Inline)</button> chặn ngay. <b>False Negative</b> (bỏ sót thật) nguy hiểm hơn False Positive!</li>
+              <li><b>NSM/SIEM/SOC:</b> <b>SNMP</b> (Manager–Agent: lưu lượng + thiết bị), <b>NetFlow</b> (không có nội dung gói), <b>PCAP</b> (chi tiết nhất). <b>SIEM</b> mạnh ở <b>tương quan sự kiện</b> (Wazuh, ELK, Security Onion / Splunk, QRadar, Sentinel). <b>SOC 3 tầng</b> (T1 lọc → T2 điều tra → T3 Threat Hunting). <b>4 bước IR:</b> <code>Chuẩn bị → Phát hiện → Ngăn/Khôi phục → Sau sự cố</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ==================== ĐÍNH CHÍNH LỖI ĐÁP ÁN TRONG ĐỀ CŨ STUDOCU / MOODLE ==================== -->
+    <details class="study-card" data-group="fixes" open>
+      <summary><span class="ch-dot err-bg">CẢNH BÁO</span> Đính chính 12 lỗi đáp án trong bộ đề cũ Studocu / Moodle (Đừng học thuộc nhầm!)</summary>
+      <div class="card-body">
+        <div class="callout callout-fix">
+          <strong class="c-title">Tại sao phải xem bảng này?</strong>
+          Trong 4 file đề cương &amp; bài làm Moodle cũ trên Studocu có khá nhiều câu bị người đăng chọn nhầm hoặc lệch hàng đáp án khi xuất file. Nếu học vẹt theo đáp án sai đó, đi thi gặp đề chuẩn sẽ mất điểm oan — bảng dưới đây chỉ rõ đáp án <b>CHUẨN 100%</b>:
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Bảng đính chính 12 lỗi đáp án trong đề cũ Studocu">
+          <table>
+            <thead>
+              <tr><th>Chủ đề / Câu trong đề cũ</th><th>Đáp án SAI trên Studocu</th><th>Đáp án CHUẨN 100% (Cần nắm chắc)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>TCP và UDP hoạt động ở tầng nào?</td><td><s>Application</s></td><td><b>Tầng 4 – Transport (Giao vận)</b></td></tr>
+              <tr><td>Mạng có 88 PC, 10 Hub, 2 Repeater → bao nhiêu Collision Domain?</td><td><s>12</s></td><td><b>1 Collision Domain duy nhất</b> (Hub &amp; Repeater tầng 1 không chia miền va chạm)</td></tr>
+              <tr><td>ADSL là đường dây thuê bao truy nhập… / LAN phổ biến nhất?</td><td><s>Đối xứng / Token Ring</s></td><td><b>Bất đối xứng (Asymmetric)</b> / <b>Ethernet (IEEE 802.3)</b></td></tr>
+              <tr><td>Tốc độ 1 Mbps &amp; 100Base-FX?</td><td><s>1000 bit / 1000 Mbps</s></td><td><b>1 Mbps = 10⁶ bit/s</b> (1 Kbps = 1000 bit/s) · <b>100Base-FX = 100 Mbps</b></td></tr>
+              <tr><td>Cổng TCP 443 / HTTPS dùng port nào?</td><td><s>TFTP / 143</s></td><td><b>HTTPS = TCP 443</b> (còn TFTP = UDP 69, IMAP = TCP 143)</td></tr>
+              <tr><td>Địa chỉ IP lớp B dạng nhị phân bắt đầu bằng gì?</td><td><s>0xxxxxxx</s></td><td><b><code>10xxxxxx</code></b> (<code>0xxxxxxx</code> là Lớp A!)</td></tr>
+              <tr><td>IP thuộc mạng 192.168.20.19/28 đặt được cho máy tính?</td><td><s>192.168.20.16</s></td><td><b><code>.17</code> đến <code>.30</code></b> (<code>.16</code> là Network ID, <code>.31</code> là Broadcast — cấm đặt!)</td></tr>
+              <tr><td>Router sử dụng phần nào của địa chỉ IP để tìm đường?</td><td><s>Host address</s></td><td><b>Network address</b> (Địa chỉ mạng)</td></tr>
+              <tr><td>FTP Active dùng cổng nào để truyền dữ liệu?</td><td><s>21</s></td><td><b>TCP 20</b> (TCP 21 là kênh điều khiển Control!)</td></tr>
+              <tr><td>Copy file/thư mục cùng phân vùng NTFS?</td><td><s>Giữ nguyên quyền cũ</s></td><td><b>Kế thừa quyền thư mục đích</b> (CHỈ CÓ <b>Move cùng ổ</b> mới giữ quyền cũ!)</td></tr>
+              <tr><td>Share ẩn thư mục <code>Data</code> trên <code>PC01</code>?</td><td><s>Thêm chữ &amp; / \\Data$</s></td><td>Thêm <b><code>$</code> vào sau tên chia sẻ</b> → truy cập <b><code>\\PC01\Data$</code></b></td></tr>
+              <tr><td>3 quyền Share &amp; Quyền cơ bản/đặc biệt NTFS &amp; User bị Deny NTFS?</td><td><s>Read/Write/Full · u1 đọc được</s></td><td>3 quyền Share: <b>Read, Change, Full Control</b> · NTFS Basic: <b>Modify</b> · Special: <b>Take Ownership</b> · Bị <b>Deny NTFS</b> ⇒ <b>KHÔNG truy xuất được!</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
   </main>
 
   <script>
     if (window.self !== window.top) {
       document.body.classList.add("in-modal");
     }
+
+    const recallBtn = document.getElementById("btn-recall");
+    const meter = document.getElementById("recall-meter");
+    const recallItems = Array.from(document.querySelectorAll(".rk"));
+    const cards = Array.from(document.querySelectorAll(".study-card"));
+    const chips = Array.from(document.querySelectorAll(".chip"));
+    const expandBtn = document.getElementById("btn-expand-all");
+
+    function updateMeter() {
+      const shown = recallItems.filter((el) => el.classList.contains("revealed")).length;
+      meter.textContent = `Đã lật: ${shown} / ${recallItems.length}`;
+    }
+
+    recallBtn.addEventListener("click", () => {
+      const on = recallBtn.getAttribute("aria-pressed") !== "true";
+      recallBtn.setAttribute("aria-pressed", String(on));
+      document.body.classList.toggle("recall-mode", on);
+      meter.hidden = !on;
+      recallItems.forEach((el) => el.classList.remove("revealed"));
+      recallBtn.textContent = on ? "👁️ Hiện lại tất cả từ khóa" : "🧠 Chế độ Tự kiểm tra (Ẩn từ khóa)";
+      updateMeter();
+    });
+
+    recallItems.forEach((el) => {
+      el.addEventListener("click", () => {
+        if (!document.body.classList.contains("recall-mode")) return;
+        el.classList.toggle("revealed");
+        updateMeter();
+      });
+    });
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const target = chip.dataset.filter;
+        chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+        cards.forEach((card) => {
+          const show = target === "all" || card.dataset.group === target;
+          card.hidden = !show;
+          if (show) card.open = true;
+        });
+      });
+    });
+
+    expandBtn.addEventListener("click", () => {
+      const visible = cards.filter((c) => !c.hidden);
+      const anyOpen = visible.some((c) => c.open);
+      visible.forEach((c) => { c.open = !anyOpen; });
+    });
   </script>
 </body>
 </html>

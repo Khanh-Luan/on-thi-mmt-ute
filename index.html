@@ -13,8 +13,8 @@
     } catch (_) {}
   </script>
   <title>Ôn Thi Cuối Kỳ – Mạng Máy Tính Căn Bản (NEES330380 · HCM-UTE)</title>
-  <meta name="description" content="Hệ thống ôn thi trắc nghiệm cuối kỳ môn Mạng máy tính căn bản (NEES330380 - HCM-UTE): Tổng hợp đầy đủ lý thuyết 6 chương kèm video minh họa có giọng đọc, sơ đồ trực quan và ngân hàng 290 câu trắc nghiệm có giải thích chi tiết.">
-  <link rel="stylesheet" href="styles.css?v=20261228">
+  <meta name="description" content="Hệ thống ôn thi trắc nghiệm cuối kỳ môn Mạng máy tính căn bản (NEES330380 - HCM-UTE): Tổng hợp lý thuyết 6 chương kèm video minh họa 28net, sổ tay ôn nhanh Active Recall và ngân hàng 368 câu trắc nghiệm sát đề thi thật.">
+  <link rel="stylesheet" href="styles.css?v=20261229">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
@@ -38,14 +38,14 @@
         <button type="button" role="tab" id="tab-quiz" class="main-tab" aria-selected="false" data-panel="panel-quiz">
           <svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 2v14h16V5H4Zm3 3h10v2H7V8Zm0 4h10v2H7v-2Zm0 4h6v2H7v-2Z"/></svg>
           <span>Trắc nghiệm</span>
-          <span class="tab-count" id="header-q-count">290 câu</span>
+          <span class="tab-count" id="header-q-count">368 câu</span>
         </button>
       </div>
 
       <div class="header-actions">
-        <button type="button" id="btn-open-a4" class="btn btn-a4" title="Mở tờ A4 tổng hợp trọn bộ 6 chương (có thể in 2 mặt)">
-          <span aria-hidden="true">📄</span>
-          <span>Tờ A4</span>
+        <button type="button" id="btn-open-a4" class="btn btn-a4" title="Mở Sổ tay tổng hợp tư duy & tự kiểm tra 6 chương (Active Recall)">
+          <span aria-hidden="true">📘</span>
+          <span>Sổ tay ôn</span>
         </button>
         <button type="button" id="theme-toggle" class="icon-btn" aria-label="Chuyển đổi giao diện Sáng / Tối" title="Đổi chế độ Sáng / Tối">
           <span class="theme-ico-light" aria-hidden="true">☀️</span>
@@ -79,7 +79,7 @@
 
             <div class="sidebar-cta">
               <button type="button" id="btn-open-a4-side" class="btn btn-secondary btn-full">
-                📄 Mở Tờ A4 tổng hợp 6 chương
+                📘 Mở Sổ tay ôn nhanh &amp; Tự kiểm tra
               </button>
               <button type="button" id="btn-practice-chapter" class="btn btn-primary btn-full">
                 Làm trắc nghiệm chương này →
@@ -102,7 +102,7 @@
           <div class="setup-hero">
             <div>
               <h1>Ngân hàng Trắc nghiệm Cuối Kỳ – NEES330380</h1>
-              <p>Phủ kín 100% nội dung 6 chương bài giảng Ths. Đỗ Minh Hậu (HCM-UTE), bao gồm câu lý thuyết, câu bẫy, bài tập tính Subnet/VLSM/IPv6/EUI-64, tra bảng định tuyến, STP, phân quyền Share/NTFS/GPO và An ninh mạng (CIA, AAA, Firewall/DMZ, IDS/IPS, SIEM/SOC).</p>
+              <p>Phủ kín 100% nội dung 6 chương bài giảng Ths. Đỗ Minh Hậu (HCM-UTE) + <strong>78 câu sát đề thi thật Moodle HCM-UTE đã kiểm chứng &amp; đính chính</strong>: Delay/FDM-TDM/Header, Subnet/VLSM/IPv6/EUI-64, bảng MAC, Hop-by-Hop, <code>route print</code>, VTP/ROAS/STP, DHCP/DNS/FTP, AD/Roaming Profile/Copy-Move NTFS/GPO và An ninh mạng.</p>
             </div>
             <div class="stats-strip" id="quiz-stats-strip"></div>
           </div>
@@ -263,23 +263,23 @@
     </form>
   </dialog>
 
-  <!-- Native Modal Dialog for A4 Master Cheat Sheet (Modern Web Guidance) -->
+  <!-- Native Modal Dialog for Active-Recall Study Guide (Modern Web Guidance) -->
   <dialog id="a4-dialog" class="a4-dialog" aria-labelledby="a4-dialog-title" closedby="any">
     <div class="a4-dialog-bar">
       <div class="a4-dialog-heading">
-        <h1 id="a4-dialog-title" class="a4-dialog-title">📄 Tờ A4 Tổng Hợp Trọn Bộ 6 Chương (2 Mặt · Không học tủ)</h1>
-        <span class="a4-dialog-sub">Đầy đủ 100% công thức, bảng Port, IPv4/IPv6, Routing/VLAN/STP, AD/GPO &amp; An ninh mạng</span>
+        <h1 id="a4-dialog-title" class="a4-dialog-title">📘 Sổ Tay Tổng Hợp Tư Duy &amp; Ôn Nhanh 6 Chương (Active Recall)</h1>
+        <span class="a4-dialog-sub">Học hiểu bản chất · Bật chế độ Ẩn từ khóa tự kiểm tra · 5 công thức giải nhanh đề UTE &amp; Đính chính lỗi đề cũ</span>
       </div>
       <div class="a4-dialog-actions">
-        <button type="button" id="btn-print-a4" class="btn btn-primary">🖨️ In / Lưu PDF A4</button>
-        <a href="a4.html?v=20261228" target="_blank" rel="noopener" class="btn btn-secondary">↗ Toàn màn hình</a>
+        <button type="button" id="btn-print-a4" class="btn btn-primary">🖨️ In / Lưu PDF</button>
+        <a href="a4.html?v=20261229" target="_blank" rel="noopener" class="btn btn-secondary">↗ Toàn màn hình</a>
         <form method="dialog" style="margin:0;">
-          <button type="submit" value="close" class="btn btn-ghost" aria-label="Đóng tờ A4">✕ Đóng</button>
+          <button type="submit" value="close" class="btn btn-ghost" aria-label="Đóng sổ tay ôn nhanh">✕ Đóng</button>
         </form>
       </div>
     </div>
     <div class="a4-dialog-body">
-      <iframe id="a4-iframe" class="a4-iframe" title="Tờ A4 tổng hợp kiến thức Mạng Máy Tính Căn Bản"></iframe>
+      <iframe id="a4-iframe" class="a4-iframe" title="Sổ tay tổng hợp kiến thức Mạng Máy Tính Căn Bản"></iframe>
     </div>
   </dialog>
 
@@ -287,9 +287,9 @@
     <p>Ôn thi cuối kỳ <strong>Mạng Máy Tính Căn Bản (NEES330380)</strong> · Bám sát 6 chương bài giảng Ths. Đỗ Minh Hậu (HCM-UTE)</p>
   </footer>
 
-  <script src="data/diagrams.js?v=20261228"></script>
-  <script src="data/theory.js?v=20261228"></script>
-  <script src="data/questions.js?v=20261228"></script>
-  <script src="app.js?v=20261228"></script>
+  <script src="data/diagrams.js?v=20261229"></script>
+  <script src="data/theory.js?v=20261229"></script>
+  <script src="data/questions.js?v=20261229"></script>
+  <script src="app.js?v=20261229"></script>
 </body>
 </html>
